@@ -116,16 +116,6 @@ img[data-zoom]:focus-visible{outline-offset:-3px}
 .copy-dialog .btn{width:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
-@media(max-width:740px){
-  nav.more-left{--fade-left:22px}
-  nav.more-right{--fade-right:22px}
-  nav.more-left,nav.more-right{
-    --nav-mask:linear-gradient(to right,transparent,#000 var(--fade-left,0px),#000 calc(100% - var(--fade-right,0px)),transparent);
-    -webkit-mask-image:var(--nav-mask);
-    mask-image:var(--nav-mask);
-    scroll-padding-inline:22px;
-  }
-}
 
 /* v14: regular-guest review cards — minimal native .review-item look (design ref 2026-12-23) */
 .regular-reviews{margin-top:30px}
@@ -148,3 +138,23 @@ img[data-zoom]:focus-visible{outline-offset:-3px}
 #reviewForm input[type=checkbox]{min-height:0;width:18px;height:18px;vertical-align:middle;accent-color:var(--gold)}
 #reviewForm label{cursor:pointer}
 #reviewForm button:disabled{opacity:.6}
+
+/* Keep all navigation destinations visible on smaller screens. */
+@media(max-width:1000px){
+  html{scroll-padding-top:180px}
+  header{gap:8px;padding:10px 14px}
+  header .brand img{width:112px}
+  #nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;
+    flex:0 0 100%;order:3;overflow:visible;white-space:normal}
+  #nav a{justify-content:center;text-align:center;min-width:0;min-height:36px;
+    padding:4px 2px;font-size:clamp(11px,2.8vw,14px);line-height:1.25;
+    overflow-wrap:anywhere;border:1px solid var(--line-soft);border-radius:8px}
+}
+.hero > h1,.hero > p{
+  width:fit-content;max-width:min(100%,720px);margin-left:auto;margin-right:auto;
+  background:rgba(15,12,18,.94);color:#fff;border-radius:10px;
+  padding:6px 14px;text-shadow:none
+}
+.hero > p{padding:9px 14px}
+.hero > .eyebrow{width:fit-content;margin-left:auto;margin-right:auto;
+  background:#0f0c12;border-radius:8px;padding:3px 10px}
