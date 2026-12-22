@@ -449,23 +449,10 @@
     </div>
   </div>
   <!-- regular-reviews:end -->
-  <p id="reviewEmpty">No review drafts are saved on this device yet.</p>
-  <div class="review-list" id="reviewList" hidden></div>
-  <h3 style="margin-top:26px">Leave a review draft (saved on this device only)</h3>
-  <form id="reviewForm">
-    <input name="nickname" placeholder="Nickname" aria-label="Nickname" required maxlength="30">
-    <select name="rating" aria-label="Rating">
-      <option value="5">★★★★★</option>
-      <option value="4">★★★★</option>
-      <option value="3">★★★</option>
-      <option value="2">★★</option>
-      <option value="1">★</option>
-    </select>
-    <textarea name="body" placeholder="Write your review" aria-label="Write your review" required maxlength="1000" rows="3"></textarea>
-    <button class="btn" type="submit">Save</button>
-    <p class="note">Reviews stay on this device only and are not published automatically.</p>
-    <output id="reviewStatus" class="note"></output>
-  </form>
+  <div class="cta-row" style="margin-top:26px">
+    <a class="btn btn-ghost" href="https://github.com/jeonyechu/audi-karaoke/issues/new?title=%EB%B0%A9%EB%AC%B8%20%ED%9B%84%EA%B8%B0&amp;body=%EB%8B%89%EB%84%A4%EC%9E%84%3A%0A%EB%B3%84%EC%A0%90%20(1~5)%3A%0A%EB%B0%A9%EB%AC%B8%20%ED%9B%84%EA%B8%B0%3A%0A" target="_blank" rel="noopener noreferrer">Submit a review on GitHub</a>
+  </div>
+  <p class="note">GitHub sign-in required. Issues are public. Do not include personal information.</p>
 </section>
 
 <section id="news">
