@@ -157,6 +157,17 @@ async function handle(req, env, path, headers) {
   )
     reject(401);
   setCookie(token);
+  if (path === "/api/create") {
+    const [author, rating, text] = fields();
+    if (!["pending", "published", "hidden"].includes(input.state) || input.consent !== true)
+      reject(400);
+    const fingerprint = await digest(text.normalize("NFKC").toLowerCase().replace(/\s/g, ""));
+    await db(
+      "INSERT INTO guest_reviews(id,author,rating,body,state,created,fingerprint) VALUES (?,?,?,?,?,?,?)",
+      crypto.randomUUID(), author, rating, text, input.state, now, fingerprint
+    ).run();
+    return { state: input.state };
+  }
   if (path === "/api/list") {
     if (!["pending", "published", "hidden"].includes(input.state)) reject(400);
     const offset =
