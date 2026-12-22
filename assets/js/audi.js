@@ -112,61 +112,25 @@
   var reviewText = REVIEW_I18N[langKey] || REVIEW_I18N.ko;
   var detailNames = DETAIL_NAMES[langKey] || DETAIL_NAMES.ko;
 
-  /* Regular-guest gold cards (data/reviews.json -> regularReviews). Tags are translated; guest text stays in Korean. */
+  /* Regular-guest minimal review cards (data/reviews.json -> regularReviews). Guest text stays in Korean. */
   var REGULAR_I18N = {
     ko: {
       heading: '단골 고객들이 전하는 아우디 이야기',
-      starsAria: function (rating) { return '별점 ' + rating + ' / 5'; },
-      tags: {}
+      starsAria: function (rating) { return '별점 ' + rating + ' / 5'; }
     },
     en: {
       heading: 'Stories from regular guests',
-      starsAria: function (rating) { return 'Rated ' + rating + ' out of 5'; },
-      tags: {
-        '친절한 서비스': 'Friendly Service',
-        '15인 단체 방문': 'Group of 15',
-        '눈꽃빙수 맛집': 'Snow Bingsu Favorite',
-        '고급스러운 시설': 'Upscale Interior',
-        '빵빵한 사운드': 'Powerful Sound',
-        '청결하고 쾌적한 환경': 'Clean & Comfortable'
-      }
+      starsAria: function (rating) { return 'Rated ' + rating + ' out of 5'; }
     },
     ja: {
       heading: '常連のお客様の声',
-      starsAria: function (rating) { return '評価 ' + rating + ' / 5'; },
-      tags: {
-        '친절한 서비스': '親切なサービス',
-        '15인 단체 방문': '15名の団体利用',
-        '눈꽃빙수 맛집': '雪花かき氷の人気店',
-        '고급스러운 시설': '上質な設備',
-        '빵빵한 사운드': '迫力のサウンド',
-        '청결하고 쾌적한 환경': '清潔で快適な空間'
-      }
+      starsAria: function (rating) { return '評価 ' + rating + ' / 5'; }
     },
     zh: {
       heading: '老顾客真实分享',
-      starsAria: function (rating) { return '评分 ' + rating + ' / 5'; },
-      tags: {
-        '친절한 서비스': '亲切的服务',
-        '15인 단체 방문': '15人团体到访',
-        '눈꽃빙수 맛집': '雪花刨冰名店',
-        '고급스러운 시설': '高档设施',
-        '빵빵한 사운드': '震撼音效',
-        '청결하고 쾌적한 환경': '干净舒适的环境'
-      }
+      starsAria: function (rating) { return '评分 ' + rating + ' / 5'; }
     }
   };
-
-  var REGULAR_ICON_SVG = {
-    crown: '<path d="M3.4 8.3 7.7 11.6 12 5.2l4.3 6.4 4.3-3.3-1.7 9.9H5.1L3.4 8.3z"/><path d="M5.6 18.2h12.8v1.5H5.6z"/>',
-    users: '<circle cx="9" cy="8.3" r="3.1"/><path d="M3.2 19.2c0-3.2 2.6-5.3 5.8-5.3s5.8 2.1 5.8 5.3v.6H3.2z"/><circle cx="17.2" cy="9.4" r="2.4"/><path d="M16 14.1c2.7.3 4.6 2 4.6 4.6v.6h-3.3c.1-1.9-.4-3.6-1.3-5.2z"/>',
-    bingsu: '<path d="M5.4 14h13.2l-1.1 4.3a2 2 0 0 1-1.9 1.4H8.4a2 2 0 0 1-1.9-1.4L5.4 14z"/><path d="M8 14a4 4 0 0 1 8 0z"/><path d="M12 3.6v2.2M9.4 4.8l.9 2M14.6 4.8l-.9 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
-    gem: '<path d="M7.6 4.5h8.8L20.5 9.4 12 20 3.5 9.4 7.6 4.5zM3.5 9.4h17M9.3 4.5 7.7 9.4 12 20l4.3-10.6-1.6-4.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
-    headphones: '<path d="M4.2 14.2v-1.9a7.8 7.8 0 0 1 15.6 0v1.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="13.2" width="4.6" height="7.2" rx="2.2"/><rect x="16.4" y="13.2" width="4.6" height="7.2" rx="2.2"/>',
-    leaf: '<path d="M20.2 4.2C11.4 4.1 5 8.6 5 15.4c0 1.6.4 3 1.1 4.3 2-3.9 5.4-6.7 9.8-8.1-3.6 2.1-6.4 4.8-8.1 8.6 1.2.5 2.5.7 3.8.7 6.4 0 9.2-5.1 8.6-16.7z"/>'
-  };
-
-  var REGULAR_AVATAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.6"/><path d="M4.3 19.7c0-3.8 3.4-6.1 7.7-6.1s7.7 2.3 7.7 6.1v.8H4.3z"/></svg>';
 
   /* Local event buffer. No external request is made here. */
   window.dataLayer = window.dataLayer || [];
@@ -549,68 +513,45 @@
     }
 
     function renderRegularReviews(data) {
-      var goldList = document.getElementById('regularReviewList');
-      if (!goldList || !data || !Array.isArray(data.regularReviews)) return;
+      var list = document.getElementById('regularReviewList');
+      if (!list || !data || !Array.isArray(data.regularReviews)) return;
       var regular = REGULAR_I18N[langKey] || REGULAR_I18N.ko;
       var title = document.getElementById('regularReviewsTitle');
       if (title) title.textContent = regular.heading;
 
-      while (goldList.firstChild) goldList.removeChild(goldList.firstChild);
+      while (list.firstChild) list.removeChild(list.firstChild);
 
       data.regularReviews.forEach(function (item) {
         if (!item) return;
         var author = String(item.author || '');
-        var tag = String(item.tag || '');
         var guestText = String(item.text || '').trim();
         var rating = Math.max(0, Math.min(5, Math.round(Number(item.rating) || 0)));
-        var iconName = String(item.icon || 'crown');
-        if (!REGULAR_ICON_SVG[iconName]) iconName = 'crown';
 
         var card = document.createElement('article');
-        card.className = 'gold-review';
+        card.className = 'regular-review';
 
-        var avatar = document.createElement('span');
-        avatar.className = 'gold-review-avatar';
-        avatar.setAttribute('aria-hidden', 'true');
-        avatar.innerHTML = REGULAR_AVATAR_SVG;
-        card.appendChild(avatar);
-
-        var body = document.createElement('div');
-        body.className = 'gold-review-body';
         var head = document.createElement('div');
-        head.className = 'gold-review-head';
-
-        var name = document.createElement('span');
-        name.className = 'gold-review-name';
+        head.className = 'regular-review-head';
+        var name = document.createElement('strong');
+        name.className = 'regular-review-name';
         name.textContent = author;
         head.appendChild(name);
-
+        head.appendChild(document.createTextNode(' · '));
         var stars = document.createElement('span');
-        stars.className = 'gold-review-stars';
+        stars.className = 'regular-review-stars';
         stars.textContent = '★'.repeat(rating);
         stars.setAttribute('role', 'img');
         stars.setAttribute('aria-label', regular.starsAria(rating));
         head.appendChild(stars);
-
-        if (tag) {
-          var tagEl = document.createElement('span');
-          tagEl.className = 'gold-review-tag';
-          tagEl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + REGULAR_ICON_SVG[iconName] + '</svg>';
-          var tagLabel = document.createElement('span');
-          tagLabel.textContent = (regular.tags && regular.tags[tag]) || tag;
-          tagEl.appendChild(tagLabel);
-          head.appendChild(tagEl);
-        }
-        body.appendChild(head);
+        card.appendChild(head);
 
         if (guestText) {
           var textEl = document.createElement('p');
-          textEl.className = 'gold-review-text';
+          textEl.className = 'regular-review-text';
           textEl.textContent = guestText;
-          body.appendChild(textEl);
+          card.appendChild(textEl);
         }
-        card.appendChild(body);
-        goldList.appendChild(card);
+        list.appendChild(card);
       });
     }
 
