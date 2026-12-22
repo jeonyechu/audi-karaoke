@@ -155,3 +155,7 @@ img[data-zoom]:focus-visible{outline-offset:-3px}
 @media(max-width:740px){
   .hero{background-color:#0f0c12;background-image:linear-gradient(180deg,rgba(15,12,18,.08) 0,rgba(15,12,18,.12) 48vw,#0f0c12 82vw),url("../images/audi-hallway-ai.webp");background-position:center top,center top;background-size:100% 100%,100% auto;background-repeat:no-repeat}
 }
+
+/* Site backdrop stays visible while scrolling. The hero retains its hallway image. */
+body{isolation:isolate;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#0f0c12 url("../images/site-backdrop.webp") center center/cover no-repeat}
