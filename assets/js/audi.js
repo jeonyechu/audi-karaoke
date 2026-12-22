@@ -260,19 +260,6 @@
     });
   }
 
-  function setupNavHints() {
-    var nav = document.getElementById('nav');
-    if (!nav) return;
-    function update() {
-      nav.classList.toggle('more-left', nav.scrollLeft > 1);
-      nav.classList.toggle('more-right', nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 1);
-    }
-    nav.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    if (document.fonts) document.fonts.ready.then(update);
-    update();
-  }
-
   function setupLanguageSwitch() {
     var select = document.getElementById('lang');
     if (!select) return;
@@ -556,7 +543,6 @@
     setupGa4();
     setupLanguageSwitch();
     setupSmsLinks();
-    setupNavHints();
     setupTrackedClicks();
     setupLightbox();
     setupCopyButton();
