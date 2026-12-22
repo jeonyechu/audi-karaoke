@@ -340,7 +340,7 @@
   }
 
   // Set by the review Worker setup after verifying the assigned public hostname.
-  var reviewOrigin = '';
+  var reviewOrigin = 'https://audi-manager.younhee123451.workers.dev';
 
   function setupReviewSubmission() {
     var form = document.getElementById('reviewForm');
