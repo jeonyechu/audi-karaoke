@@ -449,23 +449,10 @@
     </div>
   </div>
   <!-- regular-reviews:end -->
-  <p id="reviewEmpty">この端末に保存された口コミ下書きはまだありません。</p>
-  <div class="review-list" id="reviewList" hidden></div>
-  <h3 style="margin-top:26px">口コミ下書き（この端末に一時保存）</h3>
-  <form id="reviewForm">
-    <input name="nickname" placeholder="ニックネーム" aria-label="ニックネーム" required maxlength="30">
-    <select name="rating" aria-label="評価">
-      <option value="5">★★★★★</option>
-      <option value="4">★★★★</option>
-      <option value="3">★★★</option>
-      <option value="2">★★</option>
-      <option value="1">★</option>
-    </select>
-    <textarea name="body" placeholder="口コミをご入力ください" aria-label="口コミをご入力ください" required maxlength="1000" rows="3"></textarea>
-    <button class="btn" type="submit">保存</button>
-    <p class="note">入力した口コミは外部に公開されず、この端末にのみ一時保存されます。</p>
-    <output id="reviewStatus" class="note"></output>
-  </form>
+  <div class="cta-row" style="margin-top:26px">
+    <a class="btn btn-ghost" href="https://github.com/jeonyechu/audi-karaoke/issues/new?title=%EB%B0%A9%EB%AC%B8%20%ED%9B%84%EA%B8%B0&amp;body=%EB%8B%89%EB%84%A4%EC%9E%84%3A%0A%EB%B3%84%EC%A0%90%20(1~5)%3A%0A%EB%B0%A9%EB%AC%B8%20%ED%9B%84%EA%B8%B0%3A%0A" target="_blank" rel="noopener noreferrer">GitHubで口コミを送る</a>
+  </div>
+  <p class="note">GitHubへのログインが必要です。投稿は公開されます。個人情報は記載しないでください。</p>
 </section>
 
 <section id="news">
