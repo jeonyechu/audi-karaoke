@@ -122,7 +122,7 @@ async function handle(req, env, path, headers) {
     )
       reject(401);
     const remembered = input.remember === true;
-    const expires = now + (remembered ? 30 * 86400000 : 1800000);
+    const expires = now + (remembered ? 365 * 86400000 : 1800000);
     const token = (remembered ? "r" : "s") + hex(crypto.getRandomValues(new Uint8Array(32)));
     await env.DB.batch([
       db("DELETE FROM attempts WHERE ip=?", key),
@@ -149,8 +149,8 @@ async function handle(req, env, path, headers) {
     return {};
   }
   const active = await db(
-    "UPDATE sessions SET expiry=CASE WHEN ?=1 THEN expiry ELSE ? END WHERE id=? AND expiry>? RETURNING expiry",
-    token.startsWith("r") ? 1 : 0, now + 1800000, id, now
+    "UPDATE sessions SET expiry=? WHERE id=? AND expiry>? RETURNING expiry",
+    now + (token.startsWith("r") ? 365 * 86400000 : 1800000), id, now
   ).first();
   if (!active) reject(401);
   setCookie(token, active.expiry);
