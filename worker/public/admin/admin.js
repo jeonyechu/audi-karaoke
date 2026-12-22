@@ -10,6 +10,8 @@ function session(on) {
   else {
     serial++;
     $("section").replaceChildren();
+    $("#manualReview").hidden = true;
+    $("#manualReview").reset();
     $("#password").value = "";
     state = "pending";
     offset = 0;
@@ -172,3 +174,37 @@ $("#next").onclick = () =>
     offset += 20;
     return list();
   });
+
+$("#addReview").onclick = () => {
+  $("#manualReview").hidden = false;
+  $("#manualReview").elements.author.focus();
+};
+$("#cancelReview").onclick = () => {
+  $("#manualReview").reset();
+  $("#manualReview").hidden = true;
+};
+$("#manualReview").onsubmit = (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const fields = new FormData(form);
+  const save = form.querySelector('[type="submit"]');
+  if (save.disabled) return;
+  save.disabled = true;
+  run(async () => {
+    try {
+      await api("create", {
+        author: fields.get("author"), rating: Number(fields.get("rating")),
+        text: fields.get("text"), state: fields.get("state"),
+        consent: fields.has("consent")
+      });
+      state = fields.get("state");
+      offset = 0;
+      form.reset();
+      form.hidden = true;
+      await list();
+      statusText("후기를 등록했습니다.");
+    } finally {
+      save.disabled = false;
+    }
+  });
+};
