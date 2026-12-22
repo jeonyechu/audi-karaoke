@@ -355,6 +355,13 @@
     if (!form || !list) return;
     var key = 'audi-review-drafts-' + langKey;
 
+    var removeText = {
+      ko: ['초안 삭제', '이 기기에서 이 초안을 삭제할까요?'],
+      en: ['Delete draft', 'Delete this draft from this device?'],
+      ja: ['下書きを削除', 'この端末からこの下書きを削除しますか？'],
+      zh: ['删除草稿', '从此设备删除这条草稿吗？']
+    }[langKey];
+
     function getDrafts() {
       try {
         var parsed = JSON.parse(localStorage.getItem(key) || '[]');
@@ -367,7 +374,7 @@
     function renderDrafts() {
       var drafts = getDrafts();
       while (list.firstChild) list.removeChild(list.firstChild);
-      drafts.slice().reverse().forEach(function (draft) {
+      drafts.slice().reverse().forEach(function (draft, index) {
         var item = document.createElement('div');
         item.className = 'review-item';
         var strong = document.createElement('strong');
@@ -378,6 +385,27 @@
         var body = document.createElement('p');
         body.textContent = String(draft.body || '');
         item.appendChild(body);
+        var remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'btn btn-ghost';
+        remove.textContent = removeText[0];
+        remove.addEventListener('click', function () {
+          if (!window.confirm(strong.textContent + ' · ' + removeText[1])) return;
+          var current = getDrafts();
+          if (JSON.stringify(current) !== JSON.stringify(drafts)) {
+            renderDrafts();
+            return;
+          }
+          current.splice(current.length - 1 - index, 1);
+          try {
+            localStorage.setItem(key, JSON.stringify(current));
+            if (status) status.textContent = '';
+            renderDrafts();
+          } catch (err) {
+            if (status) status.textContent = text.storageUnavailable;
+          }
+        });
+        item.appendChild(remove);
         list.appendChild(item);
       });
       list.hidden = drafts.length === 0;
@@ -514,7 +542,8 @@
 
     function renderRegularReviews(data) {
       var list = document.getElementById('regularReviewList');
-      if (!list || !data || !Array.isArray(data.regularReviews)) return;
+      var section = document.getElementById('regularReviews');
+      if (!section || !list || !data || !Array.isArray(data.regularReviews)) return;
       var regular = REGULAR_I18N[langKey] || REGULAR_I18N.ko;
       var title = document.getElementById('regularReviewsTitle');
       if (title) title.textContent = regular.heading;
@@ -522,7 +551,9 @@
       while (list.firstChild) list.removeChild(list.firstChild);
 
       data.regularReviews.forEach(function (item) {
-        if (!item) return;
+        if (!item || typeof item.author !== 'string' || !item.author.trim() ||
+            typeof item.text !== 'string' || !item.text.trim() ||
+            !Number.isInteger(item.rating) || item.rating < 1 || item.rating > 5) return;
         var author = String(item.author || '');
         var guestText = String(item.text || '').trim();
         var rating = Math.max(0, Math.min(5, Math.round(Number(item.rating) || 0)));
@@ -553,6 +584,7 @@
         }
         list.appendChild(card);
       });
+      section.hidden = !list.childElementCount;
     }
 
     window.fetch(path, { cache: 'no-cache' })
@@ -562,7 +594,7 @@
       })
       .then(renderReviews)
       .catch(function () {
-        /* Keep the static review HTML when the data file cannot be loaded. */
+        /* Keep the Google fallback. Never revive deleted guest reviews. */
       });
   }
 

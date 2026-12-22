@@ -16,7 +16,7 @@ zh/index.html           中文 (/zh/)
 assets/css/audi.css     공통 스타일
 assets/js/audi.js       언어 전환·번호 복사·라이트박스·후기 초안·실후기 렌더링·클릭 추적
 assets/images/          매장 사진·로고 (webp)
-data/reviews.json       실제 Google Maps 후기 데이터 (정적 HTML은 fetch 실패 시 폴백)
+data/reviews.json       Google 지도 후기와 단골 방문후기 (regularReviews)
 sitemap.xml             4개 언어 URL + hreflang
 robots.txt              크롤링 허용 + 사이트맵 위치
 .nojekyll               Jekyll 처리 방지용 빈 파일
@@ -37,3 +37,23 @@ robots.txt              크롤링 허용 + 사이트맵 위치
 
 - 예약: 010-4873-5070
 - 매장: 051-867-5233
+
+
+## GitHub에서 단골 후기 관리
+
+저장소 쓰기 권한이 있는 GitHub 계정으로 로그인합니다. 홈페이지 맨 아래 오른쪽 **후기 관리 ↗** 또는 [운영 후기 편집](https://github.com/jeonyechu/audi-karaoke/edit/main/data/reviews.json)을 엽니다. 누구나 링크를 볼 수 있지만 권한 없는 사용자는 운영 파일을 직접 변경할 수 없습니다.
+
+1. **regularReviews** 배열만 편집합니다. 위쪽 reviews, rating, reviewCount 등은 Google 지도 영역에 사용됩니다.
+2. 등록하려면 아래 형식으로 항목을 추가합니다. 수정은 해당 값만 바꾸고, 삭제는 해당 중괄호 묶음과 인접한 쉼표 하나를 지웁니다. 배열 순서대로 표시되며 모두 지울 때는 []로 둡니다.
+3. 공개에 동의한 닉네임, 실제 별점(정수 1~5)과 후기만 넣습니다. tag와 icon은 선택 사항입니다. 비공개 정보는 삭제해도 Git 기록에 남습니다.
+4. GitHub에서 변경 내용을 확인하고 **Commit changes**를 누릅니다. main에 저장되거나 작업 브랜치의 변경이 main으로 병합되면 GitHub Pages가 자동 배포합니다. 검토 중에는 작업 브랜치에만 저장하세요. [배포 기록](https://github.com/jeonyechu/audi-karaoke/actions)에서 완료를 확인하고 네 언어 페이지를 새로고침합니다.
+
+```json
+{
+  "author": "공개 동의한 닉네임",
+  "rating": 5,
+  "text": "실제 후기 첫 줄\n두 번째 줄"
+}
+```
+
+항목 사이에만 쉼표를 넣고 마지막 항목 뒤에는 넣지 않습니다. JSON 문법이 잘못되면 단골 후기 전체가 숨겨집니다. 파일의 History에서 이전 정상 내용을 찾아 수정 커밋을 추가하세요. JavaScript와 JSON을 불러와야 카드가 표시됩니다. 방문자 기기에 저장된 후기 초안은 공개되지 않습니다.
