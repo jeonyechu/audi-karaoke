@@ -31,6 +31,20 @@
         ><button data-filter="published">공개</button
         ><button data-filter="hidden">비공개</button>
       </nav>
+      <button id="addReview" class="gold" type="button">＋ 후기 추가</button>
+      <form id="manualReview" hidden>
+        <h2>받은 후기 등록</h2>
+        <label>닉네임<input name="author" required maxlength="30" /></label>
+        <label>별점<select name="rating" required>
+          <option value="5">★★★★★</option><option value="4">★★★★</option>
+          <option value="3">★★★</option><option value="2">★★</option><option value="1">★</option>
+        </select></label>
+        <label>후기 내용<textarea name="text" rows="6" required maxlength="1000"></textarea></label>
+        <label>저장 상태<select name="state"><option value="pending">승인 대기</option><option value="published">바로 공개</option><option value="hidden">비공개</option></select></label>
+        <label><input name="consent" type="checkbox" required /> 실제 고객에게 받은 후기이며 공개 동의를 확인했습니다.</label>
+        <button class="gold" type="submit">후기 저장</button>
+        <button id="cancelReview" type="button">취소</button>
+      </form>
       <section></section>
       <footer>
         <button id="prev">이전</button><button id="next">다음</button>
