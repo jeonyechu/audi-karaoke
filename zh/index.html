@@ -449,23 +449,10 @@
     </div>
   </div>
   <!-- regular-reviews:end -->
-  <p id="reviewEmpty">本设备尚未保存评价草稿。</p>
-  <div class="review-list" id="reviewList" hidden></div>
-  <h3 style="margin-top:26px">填写评价草稿（仅临时保存在本设备）</h3>
-  <form id="reviewForm">
-    <input name="nickname" placeholder="昵称" aria-label="昵称" required maxlength="30">
-    <select name="rating" aria-label="评分">
-      <option value="5">★★★★★</option>
-      <option value="4">★★★★</option>
-      <option value="3">★★★</option>
-      <option value="2">★★</option>
-      <option value="1">★</option>
-    </select>
-    <textarea name="body" placeholder="请输入您的评价" aria-label="请输入您的评价" required maxlength="1000" rows="3"></textarea>
-    <button class="btn" type="submit">保存</button>
-    <p class="note">填写的评价不会对外发布，仅临时保存在本设备。</p>
-    <output id="reviewStatus" class="note"></output>
-  </form>
+  <div class="cta-row" style="margin-top:26px">
+    <a class="btn btn-ghost" href="https://github.com/jeonyechu/audi-karaoke/issues/new?title=%EB%B0%A9%EB%AC%B8%20%ED%9B%84%EA%B8%B0&amp;body=%EB%8B%89%EB%84%A4%EC%9E%84%3A%0A%EB%B3%84%EC%A0%90%20(1~5)%3A%0A%EB%B0%A9%EB%AC%B8%20%ED%9B%84%EA%B8%B0%3A%0A" target="_blank" rel="noopener noreferrer">通过 GitHub 提交评价</a>
+  </div>
+  <p class="note">需要登录 GitHub。议题公开可见，请勿填写个人信息。</p>
 </section>
 
 <section id="news">
