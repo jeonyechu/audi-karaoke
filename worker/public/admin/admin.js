@@ -10,7 +10,7 @@ function session(on) {
   else {
     serial++;
     $("section").replaceChildren();
-    $("#manualReview").hidden = true;
+    compose(false);
     $("#manualReview").reset();
     $("#password").value = "";
     state = "pending";
@@ -175,13 +175,20 @@ $("#next").onclick = () =>
     return list();
   });
 
+function compose(on) {
+  $("#manualReview").hidden = !on;
+  $("#addReview").hidden = on;
+  $("main nav").hidden = on;
+  $("main section").hidden = on;
+  $("main footer").hidden = on;
+}
 $("#addReview").onclick = () => {
-  $("#manualReview").hidden = false;
+  compose(true);
   $("#manualReview").elements.author.focus();
 };
 $("#cancelReview").onclick = () => {
   $("#manualReview").reset();
-  $("#manualReview").hidden = true;
+  compose(false);
 };
 $("#manualReview").onsubmit = (event) => {
   event.preventDefault();
@@ -200,7 +207,7 @@ $("#manualReview").onsubmit = (event) => {
       state = fields.get("state");
       offset = 0;
       form.reset();
-      form.hidden = true;
+      compose(false);
       await list();
       statusText("후기를 등록했습니다.");
     } finally {

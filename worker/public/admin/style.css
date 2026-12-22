@@ -117,3 +117,5 @@ footer {
 #manualReview { margin: 14px 0; max-width: none; }
 #manualReview[hidden] { display: none; }
 #manualReview input[type="checkbox"] { display: inline-block; width: auto; min-height: auto; margin: 0 6px 0 0; }
+
+[hidden] { display: none !important; }
