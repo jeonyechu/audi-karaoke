@@ -347,67 +347,6 @@
     if (copyBtn) copyBtn.addEventListener('click', copyPhone);
   }
 
-  function setupReviewDrafts() {
-    var form = document.getElementById('reviewForm');
-    var list = document.getElementById('reviewList');
-    var empty = document.getElementById('reviewEmpty');
-    var status = document.getElementById('reviewStatus');
-    if (!form || !list) return;
-    var key = 'audi-review-drafts-' + langKey;
-
-    function getDrafts() {
-      try {
-        var parsed = JSON.parse(localStorage.getItem(key) || '[]');
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (err) {
-        return [];
-      }
-    }
-
-    function renderDrafts() {
-      var drafts = getDrafts();
-      while (list.firstChild) list.removeChild(list.firstChild);
-      drafts.slice().reverse().forEach(function (draft) {
-        var item = document.createElement('div');
-        item.className = 'review-item';
-        var strong = document.createElement('strong');
-        strong.textContent = String(draft.nickname || '');
-        var rating = Math.min(5, Math.max(1, Number(draft.rating) || 5));
-        item.appendChild(strong);
-        item.appendChild(document.createTextNode(' · ' + '★'.repeat(rating)));
-        var body = document.createElement('p');
-        body.textContent = String(draft.body || '');
-        item.appendChild(body);
-        list.appendChild(item);
-      });
-      list.hidden = drafts.length === 0;
-      if (empty) empty.hidden = drafts.length > 0;
-    }
-
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-      var data = new FormData(form);
-      var draft = {
-        nickname: String(data.get('nickname') || '').trim().slice(0, 30),
-        rating: Number(data.get('rating')) || 5,
-        body: String(data.get('body') || '').trim().slice(0, 1000)
-      };
-      if (!draft.nickname || !draft.body) return;
-      try {
-        var drafts = getDrafts();
-        drafts.push(draft);
-        localStorage.setItem(key, JSON.stringify(drafts));
-        form.reset();
-        if (status) status.textContent = '';
-        renderDrafts();
-        showToast(text.draftSaved);
-      } catch (err) {
-        if (status) status.textContent = text.storageUnavailable;
-      }
-    });
-
-    renderDrafts();
-  }
 
   function setupLiveReviews() {
     var badge = document.getElementById('reviewBadge');
@@ -574,7 +513,6 @@
     setupTrackedClicks();
     setupLightbox();
     setupCopyButton();
-    setupReviewDrafts();
     setupLiveReviews();
   }
 
