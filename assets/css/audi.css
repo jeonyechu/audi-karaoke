@@ -150,4 +150,8 @@ img[data-zoom]:focus-visible{outline-offset:-3px}
     padding:4px 2px;font-size:clamp(11px,2.8vw,14px);line-height:1.25;
     overflow-wrap:anywhere;border:1px solid var(--line-soft);border-radius:8px}
 }
-.hero .hero-scene-caption{font-size:12px;line-height:1.4;margin:12px auto 0;color:var(--muted);text-shadow:0 1px 3px rgba(0,0,0,.7);background:transparent}
+
+/* Show the full hallway photograph on narrow screens. */
+@media(max-width:740px){
+  .hero{background-color:#0f0c12;background-image:linear-gradient(180deg,rgba(15,12,18,.08) 0,rgba(15,12,18,.12) 48vw,#0f0c12 82vw),url("../images/audi-hallway-ai.webp");background-position:center top,center top;background-size:100% 100%,100% auto;background-repeat:no-repeat}
+}
