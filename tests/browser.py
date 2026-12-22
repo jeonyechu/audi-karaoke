@@ -50,5 +50,8 @@ with sync_playwright() as pw:
   p.click('#save');p.get_by_text("GitHub 저장 완료").wait_for()
   assert saved[0]['uploads'] and saved[0]['data']['phone']=='010-0000-0000'
   p.click('#logout')
+  p.wait_for_selector('#login')
+  p.unroute_all(behavior='wait')
+  p.close()
   assert not errors,errors
   print(w,'OK')
