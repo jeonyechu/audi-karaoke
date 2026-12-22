@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>蓮山洞 アウディ歌広場 | 蓮山駅12番出口 徒歩5分・最大20名の団体ルーム</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/images/favicon.svg">
-<meta name="description" content="釜山・蓮山洞のアウディ歌広場は、蓮山駅12番出口から徒歩約5分、ウソンビル（우성빌딩）1階。最大20名の団体ルーム、プライベートルーム、全室かき氷サービス、深夜営業、駐車案内。ご予約・料金はお電話またはメッセージで。">
+<meta name="description" content="釜山・蓮山洞のアウディ歌広場は、蓮山駅12番出口から徒歩約5分、ウソンビル（우성빌딩）1階。最大20名の団体ルーム、プライベートルーム、深夜営業、駐車案内。ご予約・料金はお電話またはメッセージで。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0f0c12">
 <link rel="canonical" href="https://jeonyechu.github.io/audi-karaoke/ja/">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="蓮山洞 アウディ歌広場">
 <meta property="og:title" content="蓮山洞 アウディ歌広場 | 蓮山駅12番出口 徒歩5分">
-<meta property="og:description" content="蓮山駅12番出口 徒歩5分 · 1階店舗 · 最大20名の団体ルーム · 全室かき氷サービス · 無料駐車のご案内。">
+<meta property="og:description" content="蓮山駅12番出口 徒歩5分 · 1階店舗 · 最大20名の団体ルーム · プライベートルーム · 無料駐車のご案内。">
 <meta property="og:url" content="https://jeonyechu.github.io/audi-karaoke/ja/">
 <meta property="og:image" content="https://jeonyechu.github.io/audi-karaoke/assets/images/120121.webp">
 <meta property="og:image:width" content="1600">
@@ -29,7 +29,7 @@
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="蓮山洞 アウディ歌広場 | 蓮山駅12番出口 徒歩5分">
-<meta name="twitter:description" content="蓮山駅12番出口 徒歩5分 · 1階店舗 · 最大20名の団体ルーム · 全室かき氷サービス · 無料駐車のご案内。">
+<meta name="twitter:description" content="蓮山駅12番出口 徒歩5分 · 1階店舗 · 最大20名の団体ルーム · プライベートルーム · 無料駐車のご案内。">
 <meta name="twitter:image" content="https://jeonyechu.github.io/audi-karaoke/assets/images/120121.webp">
 <meta name="twitter:image:alt" content="蓮山洞 アウディ歌広場 店内イメージ">
 <meta name="google-site-verification" content="REPLACE_WITH_GSC_TOKEN">
@@ -49,7 +49,7 @@
   "name": "蓮山洞 アウディ歌広場",
   "alternateName": "연산동 아우디 노래방",
   "url": "https://jeonyechu.github.io/audi-karaoke/ja/",
-  "description": "釜山・蓮山洞のアウディ歌広場は、蓮山駅12番出口から徒歩約5分、ウソンビル（우성빌딩）1階。最大20名の団体ルーム、プライベートルーム、全室かき氷サービス、深夜営業、駐車案内。ご予約・料金はお電話またはメッセージで。",
+  "description": "釜山・蓮山洞のアウディ歌広場は、蓮山駅12番出口から徒歩約5分、ウソンビル（우성빌딩）1階。最大20名の団体ルーム、プライベートルーム、深夜営業、駐車案内。ご予約・料金はお電話またはメッセージで。",
   "image": [
     "https://jeonyechu.github.io/audi-karaoke/assets/images/120121.webp",
     "https://jeonyechu.github.io/audi-karaoke/assets/images/room-20a.webp",
@@ -206,7 +206,7 @@
 </script>
 <script src="../assets/js/audi.js" defer></script>
 </head>
-<body>
+<body data-reviews-path="../data/reviews.json">
 <a class="skip-link" href="#main">本文へスキップ</a>
 <header>
   <a class="brand" href="#home"><img src="../assets/images/brand-logo.webp" width="800" height="284" alt="蓮山洞 アウディ歌広場 ロゴ" loading="eager" decoding="async"></a>
@@ -393,11 +393,12 @@
 <section id="reviews">
   <span class="eyebrow">REVIEWS</span>
   <h2>口コミ</h2>
-  <div class="rating-badge">
+  <div class="rating-badge" id="reviewBadge">
     <span class="stars" aria-hidden="true">★★★★★</span>
-    <strong>5.0</strong>
-    <span class="note">Googleマップ確認の評価 · 口コミ1件</span>
+    <strong data-review-rating>5.0</strong>
+    <span class="note" data-review-count>Googleマップ確認の評価 · 口コミ1件</span>
   </div>
+  <div id="realReviewList">
   <div class="real-review">
     <div class="real-review-head">
       <span class="avatar" aria-hidden="true">이</span>
@@ -411,6 +412,7 @@
 <span class="score-chip">口コミ1件</span>
 <span class="score-chip">テキストなし</span>
     </div>
+  </div>
   </div>
   <div class="cta-row" style="margin-bottom:20px">
     <a class="btn btn-ghost" href="https://maps.google.com/?cid=11080338676864861862&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" data-track="map_click" data-track-provider="google" data-track-location="reviews">Googleマップの口コミを見る</a>

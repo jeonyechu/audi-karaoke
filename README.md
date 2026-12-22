@@ -14,8 +14,9 @@ ja/index.html           日本語 (/ja/)
 zh/index.html           中文 (/zh/)
 404.html                오류 페이지 (GitHub Pages에서 HTTP 404로 서빙)
 assets/css/audi.css     공통 스타일
-assets/js/audi.js       언어 전환·번호 복사·라이트박스·후기 초안·클릭 추적
+assets/js/audi.js       언어 전환·번호 복사·라이트박스·후기 초안·실후기 렌더링·클릭 추적
 assets/images/          매장 사진·로고 (webp)
+data/reviews.json       실제 Google Maps 후기 데이터 (정적 HTML은 fetch 실패 시 폴백)
 sitemap.xml             4개 언어 URL + hreflang
 robots.txt              크롤링 허용 + 사이트맵 위치
 .nojekyll               Jekyll 처리 방지용 빈 파일

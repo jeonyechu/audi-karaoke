@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Audi Karaoke Yeonsan-dong">
 <meta property="og:title" content="Audi Karaoke Yeonsan-dong | 5 Min from Yeonsan Station">
-<meta property="og:description" content="5 min from Yeonsan Station Exit 12 · 1st floor · 20-guest group room · Snow bingsu in every room · Free parking guidance.">
+<meta property="og:description" content="5 min from Yeonsan Station Exit 12 · 1st floor · 20-guest group room · Private rooms · Free parking guidance.">
 <meta property="og:url" content="https://jeonyechu.github.io/audi-karaoke/en/">
 <meta property="og:image" content="https://jeonyechu.github.io/audi-karaoke/assets/images/120121.webp">
 <meta property="og:image:width" content="1600">
@@ -29,7 +29,7 @@
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Audi Karaoke Yeonsan-dong | 5 Min from Yeonsan Station">
-<meta name="twitter:description" content="5 min from Yeonsan Station Exit 12 · 1st floor · 20-guest group room · Snow bingsu in every room · Free parking guidance.">
+<meta name="twitter:description" content="5 min from Yeonsan Station Exit 12 · 1st floor · 20-guest group room · Private rooms · Free parking guidance.">
 <meta name="twitter:image" content="https://jeonyechu.github.io/audi-karaoke/assets/images/120121.webp">
 <meta name="twitter:image:alt" content="Audi Karaoke Yeonsan-dong venue image">
 <meta name="google-site-verification" content="REPLACE_WITH_GSC_TOKEN">
@@ -49,7 +49,7 @@
   "name": "Audi Karaoke Yeonsan-dong",
   "alternateName": "연산동 아우디 노래방",
   "url": "https://jeonyechu.github.io/audi-karaoke/en/",
-  "description": "Audi Karaoke in Yeonsan-dong, Busan, 5 minutes on foot from Yeonsan Station Exit 12, 1F Woosung Building. Private rooms, a 20-guest group room, complimentary snow bingsu in every room, late-night hours, and parking guidance. Call or text to book.",
+  "description": "Audi Karaoke in Yeonsan-dong, Busan, 5 minutes on foot from Yeonsan Station Exit 12, 1F Woosung Building. Private rooms, a 20-guest group room, late-night hours, and parking guidance. Call or text to book.",
   "image": [
     "https://jeonyechu.github.io/audi-karaoke/assets/images/120121.webp",
     "https://jeonyechu.github.io/audi-karaoke/assets/images/room-20a.webp",
@@ -206,7 +206,7 @@
 </script>
 <script src="../assets/js/audi.js" defer></script>
 </head>
-<body>
+<body data-reviews-path="../data/reviews.json">
 <a class="skip-link" href="#main">Skip to content</a>
 <header>
   <a class="brand" href="#home"><img src="../assets/images/brand-logo.webp" width="800" height="284" alt="Audi Karaoke Yeonsan-dong logo" loading="eager" decoding="async"></a>
@@ -393,11 +393,12 @@
 <section id="reviews">
   <span class="eyebrow">REVIEWS</span>
   <h2>Reviews</h2>
-  <div class="rating-badge">
+  <div class="rating-badge" id="reviewBadge">
     <span class="stars" aria-hidden="true">★★★★★</span>
-    <strong>5.0</strong>
-    <span class="note">Verified on Google Maps · 1 review</span>
+    <strong data-review-rating>5.0</strong>
+    <span class="note" data-review-count>Verified on Google Maps · 1 review</span>
   </div>
+  <div id="realReviewList">
   <div class="real-review">
     <div class="real-review-head">
       <span class="avatar" aria-hidden="true">이</span>
@@ -411,6 +412,7 @@
 <span class="score-chip">1 review</span>
 <span class="score-chip">No text</span>
     </div>
+  </div>
   </div>
   <div class="cta-row" style="margin-bottom:20px">
     <a class="btn btn-ghost" href="https://maps.google.com/?cid=11080338676864861862&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" data-track="map_click" data-track-provider="google" data-track-location="reviews">View Google reviews</a>

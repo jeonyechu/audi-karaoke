@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>莲山洞 奥迪KTV | 莲山站12号口 · 20人团体包厢 · 私人包厢</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/images/favicon.svg">
-<meta name="description" content="釜山莲山洞奥迪KTV位于莲山站12号口步行约5分钟处、友成大厦（우성빌딩）1楼。设有20人团体包厢和私人包厢，全包厢赠送雪花冰，夜间及凌晨营业，并提供停车指引。欢迎电话或短信咨询预订及费用。">
+<meta name="description" content="釜山莲山洞奥迪KTV位于莲山站12号口步行约5分钟处、友成大厦（우성빌딩）1楼。设有20人团体包厢和私人包厢，夜间及凌晨营业，并提供停车指引。欢迎电话或短信咨询预订及费用。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0f0c12">
 <link rel="canonical" href="https://jeonyechu.github.io/audi-karaoke/zh/">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="莲山洞 奥迪KTV">
 <meta property="og:title" content="莲山洞 奥迪KTV | 莲山站12号口步行5分钟">
-<meta property="og:description" content="莲山站12号口步行5分钟 · 1楼门店 · 20人团体包厢 · 全包厢雪花冰 · 免费停车指引。">
+<meta property="og:description" content="莲山站12号口步行5分钟 · 1楼门店 · 20人团体包厢 · 私人包厢 · 免费停车指引。">
 <meta property="og:url" content="https://jeonyechu.github.io/audi-karaoke/zh/">
 <meta property="og:image" content="https://jeonyechu.github.io/audi-karaoke/assets/images/120121.webp">
 <meta property="og:image:width" content="1600">
@@ -29,7 +29,7 @@
 <meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="莲山洞 奥迪KTV | 莲山站12号口步行5分钟">
-<meta name="twitter:description" content="莲山站12号口步行5分钟 · 1楼门店 · 20人团体包厢 · 全包厢雪花冰 · 免费停车指引。">
+<meta name="twitter:description" content="莲山站12号口步行5分钟 · 1楼门店 · 20人团体包厢 · 私人包厢 · 免费停车指引。">
 <meta name="twitter:image" content="https://jeonyechu.github.io/audi-karaoke/assets/images/120121.webp">
 <meta name="twitter:image:alt" content="莲山洞奥迪KTV门店图片">
 <meta name="google-site-verification" content="REPLACE_WITH_GSC_TOKEN">
@@ -49,7 +49,7 @@
   "name": "莲山洞 奥迪KTV",
   "alternateName": "연산동 아우디 노래방",
   "url": "https://jeonyechu.github.io/audi-karaoke/zh/",
-  "description": "釜山莲山洞奥迪KTV位于莲山站12号口步行约5分钟处、友成大厦（우성빌딩）1楼。设有20人团体包厢和私人包厢，全包厢赠送雪花冰，夜间及凌晨营业，并提供停车指引。欢迎电话或短信咨询预订及费用。",
+  "description": "釜山莲山洞奥迪KTV位于莲山站12号口步行约5分钟处、友成大厦（우성빌딩）1楼。设有20人团体包厢和私人包厢，夜间及凌晨营业，并提供停车指引。欢迎电话或短信咨询预订及费用。",
   "image": [
     "https://jeonyechu.github.io/audi-karaoke/assets/images/120121.webp",
     "https://jeonyechu.github.io/audi-karaoke/assets/images/room-20a.webp",
@@ -206,7 +206,7 @@
 </script>
 <script src="../assets/js/audi.js" defer></script>
 </head>
-<body>
+<body data-reviews-path="../data/reviews.json">
 <a class="skip-link" href="#main">跳到正文</a>
 <header>
   <a class="brand" href="#home"><img src="../assets/images/brand-logo.webp" width="800" height="284" alt="莲山洞奥迪KTV标志" loading="eager" decoding="async"></a>
@@ -393,11 +393,12 @@
 <section id="reviews">
   <span class="eyebrow">REVIEWS</span>
   <h2>评价</h2>
-  <div class="rating-badge">
+  <div class="rating-badge" id="reviewBadge">
     <span class="stars" aria-hidden="true">★★★★★</span>
-    <strong>5.0</strong>
-    <span class="note">Google 地图已验证评分 · 1条评价</span>
+    <strong data-review-rating>5.0</strong>
+    <span class="note" data-review-count>Google 地图已验证评分 · 1条评价</span>
   </div>
+  <div id="realReviewList">
   <div class="real-review">
     <div class="real-review-head">
       <span class="avatar" aria-hidden="true">이</span>
@@ -411,6 +412,7 @@
 <span class="score-chip">1条评价</span>
 <span class="score-chip">无文字</span>
     </div>
+  </div>
   </div>
   <div class="cta-row" style="margin-bottom:20px">
     <a class="btn btn-ghost" href="https://maps.google.com/?cid=11080338676864861862&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" data-track="map_click" data-track-provider="google" data-track-location="reviews">查看 Google 地图评价</a>

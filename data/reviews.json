@@ -1,0 +1,17 @@
+{
+  "googleMapsUrl": "https://maps.google.com/?cid=11080338676864861862&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "kakaoMapUrl": "https://place.map.kakao.com/164845742",
+  "rating": 5.0,
+  "reviewCount": 1,
+  "checkedAt": "2026-12-22",
+  "reviews": [
+    {
+      "author": "이현",
+      "source": "Google Maps",
+      "rating": 5,
+      "dateLabel": "2개월 전",
+      "detail": "음식 5 · 서비스 5 · 분위기 5",
+      "text": ""
+    }
+  ]
+}

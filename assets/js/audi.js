@@ -55,6 +55,63 @@
 
   var text = I18N[langKey] || I18N.ko;
 
+  /* Live review data (data/reviews.json). Static HTML in each page stays as the fallback. */
+  var REVIEWS_FALLBACK_PATH = {
+    ko: 'data/reviews.json',
+    en: '../data/reviews.json',
+    ja: '../data/reviews.json',
+    zh: '../data/reviews.json'
+  };
+
+  var REVIEW_I18N = {
+    ko: {
+      sourceGoogle: 'Google 지도',
+      badgeNote: function (count) { return 'Google 지도 확인 별점 · 리뷰 ' + count + '건'; },
+      metaNoText: '텍스트 리뷰 없음',
+      scoreRating: function (rating) { return '별점 ' + rating + ' / 5'; },
+      scoreCount: function (count) { return '리뷰 ' + count + '건'; },
+      scoreNoText: '텍스트 없음',
+      scoreDetail: function (name, score) { return name + ' ' + score + ' / 5'; }
+    },
+    en: {
+      sourceGoogle: 'Google Maps',
+      badgeNote: function (count) { return 'Verified on Google Maps · ' + count + (count === 1 ? ' review' : ' reviews'); },
+      metaNoText: 'No text review',
+      scoreRating: function (rating) { return 'Rating ' + rating + ' / 5'; },
+      scoreCount: function (count) { return count + (count === 1 ? ' review' : ' reviews'); },
+      scoreNoText: 'No text',
+      scoreDetail: function (name, score) { return name + ' ' + score + ' / 5'; }
+    },
+    ja: {
+      sourceGoogle: 'Googleマップ',
+      badgeNote: function (count) { return 'Googleマップ確認の評価 · 口コミ' + count + '件'; },
+      metaNoText: 'テキストなし',
+      scoreRating: function (rating) { return '評価 ' + rating + ' / 5'; },
+      scoreCount: function (count) { return '口コミ' + count + '件'; },
+      scoreNoText: 'テキストなし',
+      scoreDetail: function (name, score) { return name + ' ' + score + ' / 5'; }
+    },
+    zh: {
+      sourceGoogle: 'Google 地图',
+      badgeNote: function (count) { return 'Google 地图已验证评分 · ' + count + '条评价'; },
+      metaNoText: '无文字评价',
+      scoreRating: function (rating) { return '评分 ' + rating + ' / 5'; },
+      scoreCount: function (count) { return count + '条评价'; },
+      scoreNoText: '无文字',
+      scoreDetail: function (name, score) { return name + ' ' + score + ' / 5'; }
+    }
+  };
+
+  var DETAIL_NAMES = {
+    ko: { '음식': '음식', '서비스': '서비스', '분위기': '분위기' },
+    en: { '음식': 'Food', '서비스': 'Service', '분위기': 'Atmosphere' },
+    ja: { '음식': '料理', '서비스': 'サービス', '분위기': '雰囲気' },
+    zh: { '음식': '食物', '서비스': '服务', '분위기': '氛围' }
+  };
+
+  var reviewText = REVIEW_I18N[langKey] || REVIEW_I18N.ko;
+  var detailNames = DETAIL_NAMES[langKey] || DETAIL_NAMES.ko;
+
   /* Local event buffer. No external request is made here. */
   window.dataLayer = window.dataLayer || [];
 
@@ -332,6 +389,118 @@
     renderDrafts();
   }
 
+  function setupLiveReviews() {
+    var badge = document.getElementById('reviewBadge');
+    var list = document.getElementById('realReviewList');
+    if (!badge || !list || typeof window.fetch !== 'function') return;
+
+    var body = document.body;
+    var path = (body && body.dataset && body.dataset.reviewsPath) ||
+      REVIEWS_FALLBACK_PATH[langKey] || 'data/reviews.json';
+
+    function formatStars(value) {
+      var n = Math.max(0, Math.min(5, Math.round(Number(value) || 0)));
+      return '★'.repeat(n);
+    }
+
+    function addChip(parent, label) {
+      var chip = document.createElement('span');
+      chip.className = 'score-chip';
+      chip.textContent = label;
+      parent.appendChild(chip);
+    }
+
+    function renderReviews(data) {
+      if (!data || !Array.isArray(data.reviews)) return;
+      var rating = Number(data.rating);
+      var hasRating = isFinite(rating);
+      var count = typeof data.reviewCount === 'number' ? data.reviewCount : data.reviews.length;
+
+      var ratingEl = badge.querySelector('[data-review-rating]');
+      var countEl = badge.querySelector('[data-review-count]');
+      var starsEl = badge.querySelector('.stars');
+      if (ratingEl && hasRating) ratingEl.textContent = rating.toFixed(1);
+      if (countEl) countEl.textContent = reviewText.badgeNote(count);
+      if (starsEl && hasRating) starsEl.textContent = formatStars(rating);
+
+      while (list.firstChild) list.removeChild(list.firstChild);
+
+      data.reviews.forEach(function (review) {
+        if (!review) return;
+        var author = String(review.author || '');
+        var reviewBody = String(review.text || '').trim();
+        var reviewRating = Math.max(0, Math.min(5, Math.round(Number(review.rating) || 0)));
+        var source = String(review.source || '');
+        var sourceLabel = /google/i.test(source) ? reviewText.sourceGoogle : source;
+
+        var card = document.createElement('div');
+        card.className = 'real-review';
+
+        var head = document.createElement('div');
+        head.className = 'real-review-head';
+        var avatar = document.createElement('span');
+        avatar.className = 'avatar';
+        avatar.setAttribute('aria-hidden', 'true');
+        avatar.textContent = author ? author.charAt(0) : '★';
+        var info = document.createElement('div');
+        var name = document.createElement('strong');
+        name.style.color = 'var(--gold-soft)';
+        name.textContent = author;
+        var meta = document.createElement('div');
+        meta.className = 'real-review-meta';
+        var metaParts = [formatStars(reviewRating) || '★'];
+        if (sourceLabel) metaParts.push(sourceLabel);
+        if (reviewBody) {
+          if (review.dateLabel) metaParts.push(String(review.dateLabel));
+        } else if (review.dateLabel) {
+          metaParts.push(reviewText.metaNoText);
+        }
+        meta.textContent = metaParts.join(' · ');
+        info.appendChild(name);
+        info.appendChild(meta);
+        head.appendChild(avatar);
+        head.appendChild(info);
+        card.appendChild(head);
+
+        var scores = document.createElement('div');
+        scores.className = 'real-review-scores';
+        if (hasRating) addChip(scores, reviewText.scoreRating(rating.toFixed(1)));
+        addChip(scores, reviewText.scoreCount(count));
+        if (!reviewBody) addChip(scores, reviewText.scoreNoText);
+        if (review.detail) {
+          String(review.detail).split('·').forEach(function (token) {
+            var part = token.trim();
+            if (!part) return;
+            var match = part.match(/^(\S+)\s+(\d+(?:\.\d+)?)$/);
+            if (match) {
+              addChip(scores, reviewText.scoreDetail(detailNames[match[1]] || match[1], match[2]));
+            } else {
+              addChip(scores, part);
+            }
+          });
+        }
+        card.appendChild(scores);
+
+        if (reviewBody) {
+          var paragraph = document.createElement('p');
+          paragraph.textContent = reviewBody;
+          card.appendChild(paragraph);
+        }
+        list.appendChild(card);
+      });
+    }
+
+    window.fetch(path, { cache: 'no-cache' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('reviews fetch failed');
+        return response.json();
+      })
+      .then(renderReviews)
+      .catch(function () {
+        /* Keep the static review HTML when the data file cannot be loaded. */
+      });
+  }
+
   function init() {
     setupGa4();
     setupLanguageSwitch();
@@ -341,6 +510,7 @@
     setupLightbox();
     setupCopyButton();
     setupReviewDrafts();
+    setupLiveReviews();
   }
 
   if (document.readyState === 'loading') {
