@@ -159,3 +159,36 @@ img[data-zoom]:focus-visible{outline-offset:-3px}
 /* Site backdrop stays visible while scrolling. The hero retains its hallway image. */
 body{isolation:isolate;background:var(--bg)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#0f0c12 url("../images/site-backdrop.webp") center center/cover no-repeat}
+
+
+/* Keep hero text transparent. */
+footer{background:rgba(15,12,18,.9);color:#e1d3c3}
+footer a{color:#f3d59b}
+@media(max-width:740px){
+  .hero{display:flex;flex-direction:column;align-items:center}
+  .hero .cta-row{order:1;margin-bottom:12px}
+  .hero .hero-banner{order:2}
+  .hero h1,.hero p,.hero .eyebrow{background:transparent}
+}
+@media(max-width:740px){
+  .hero .pills{order:2}
+  .hero .hero-banner{order:3}
+}
+
+/* Hallway above, purple/gold artwork behind the introduction. */
+.hero{
+  background:#0f0c12 url("../images/site-backdrop.webp") center center/cover no-repeat;
+  isolation:isolate;
+}
+.hero::before{
+  content:"";position:absolute;top:0;left:0;width:100%;
+  height:min(75vw,600px);pointer-events:none;z-index:0;
+  background:url("../images/audi-hallway-ai.webp") center top/cover no-repeat;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 68%,transparent 100%);
+}
+.hero > *{position:relative;z-index:1}
+.hero h1,.hero p,.hero .eyebrow{background:transparent}
+@media(max-width:740px){
+  .hero{background:#0f0c12 url("../images/site-backdrop.webp") center center/cover no-repeat}
+  .hero::before{height:75vw;background-size:100% auto}
+}
