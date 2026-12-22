@@ -1,0 +1,326 @@
+(function () {
+  'use strict';
+
+  var cfg = Object.assign(
+    {
+      phone: '010-4873-5070',
+      phoneRaw: '01048735070',
+      ga4Id: 'REPLACE_WITH_GA4_ID',
+      language: 'ko',
+      languageUrls: {}
+    },
+    window.AUDI_CONFIG || {}
+  );
+
+  function normalizeLanguage(value) {
+    var v = String(value || 'ko').toLowerCase();
+    if (v.indexOf('zh') === 0) return 'zh';
+    if (v.indexOf('ja') === 0) return 'ja';
+    if (v.indexOf('en') === 0) return 'en';
+    return 'ko';
+  }
+
+  var langKey = normalizeLanguage(cfg.language || document.documentElement.lang || 'ko');
+
+  var I18N = {
+    ko: {
+      copied: '전화번호를 복사했어요: ',
+      copyFallbackHint: '번호를 길게 눌러 선택한 뒤 복사해 주세요.',
+      close: '닫기',
+      draftSaved: '후기 초안을 이 기기에 저장했어요.',
+      storageUnavailable: '이 브라우저에서는 기기 저장을 사용할 수 없어요.'
+    },
+    en: {
+      copied: 'Phone number copied: ',
+      copyFallbackHint: 'Press and hold to select the number, then copy it.',
+      close: 'Close',
+      draftSaved: 'Review draft saved on this device.',
+      storageUnavailable: 'This browser cannot save to local storage.'
+    },
+    ja: {
+      copied: '電話番号をコピーしました: ',
+      copyFallbackHint: '番号を長押しして選択し、コピーしてください。',
+      close: '閉じる',
+      draftSaved: '口コミ下書きをこの端末に保存しました。',
+      storageUnavailable: 'このブラウザでは端末内保存を利用できません。'
+    },
+    zh: {
+      copied: '已复制电话号码：',
+      copyFallbackHint: '请长按选择号码后复制。',
+      close: '关闭',
+      draftSaved: '评价草稿已保存在本设备。',
+      storageUnavailable: '此浏览器无法使用本地存储。'
+    }
+  };
+
+  var text = I18N[langKey] || I18N.ko;
+
+  /* Local event buffer. No external request is made here. */
+  window.dataLayer = window.dataLayer || [];
+
+  function isValidGa4Id(id) {
+    return typeof id === 'string' && /^G-[A-Z0-9]{4,20}$/.test(id.trim());
+  }
+
+  function trackEvent(name, params) {
+    if (!name) return;
+    var payload = Object.assign({ page_language: langKey }, params || {});
+    if (isValidGa4Id(cfg.ga4Id) && typeof window.gtag === 'function') {
+      window.gtag('event', name, payload);
+    } else {
+      window.dataLayer.push(Object.assign({ event: name }, payload));
+    }
+  }
+
+  /* GA4 is injected only when a real, valid G-... ID is configured. */
+  function setupGa4() {
+    if (!isValidGa4Id(cfg.ga4Id) || window.__audiGa4Loaded) return;
+    window.__audiGa4Loaded = true;
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', cfg.ga4Id.trim(), { send_page_view: true });
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.ga4Id.trim());
+    document.head.appendChild(script);
+  }
+
+  function showToast(message) {
+    var toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('show');
+    window.clearTimeout(window.__audiToastTimer);
+    window.__audiToastTimer = window.setTimeout(function () {
+      toast.classList.remove('show');
+    }, 2400);
+  }
+
+  function legacyCopy(value) {
+    try {
+      var area = document.createElement('textarea');
+      area.value = value;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.top = '0';
+      area.style.left = '-9999px';
+      document.body.appendChild(area);
+      area.focus();
+      area.select();
+      area.setSelectionRange(0, value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(area);
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function showCopyFallback(value) {
+    var dialog = document.getElementById('copyFallback');
+    if (!dialog) {
+      dialog = document.createElement('dialog');
+      dialog.id = 'copyFallback';
+      dialog.className = 'copy-dialog';
+      var hint = document.createElement('p');
+      hint.textContent = text.copyFallbackHint;
+      var input = document.createElement('input');
+      input.type = 'text';
+      input.readOnly = true;
+      input.className = 'copy-fallback-input';
+      input.setAttribute('aria-label', value);
+      input.addEventListener('focus', function () { input.select(); });
+      var close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'btn';
+      close.textContent = text.close;
+      close.addEventListener('click', function () { dialog.close(); });
+      dialog.appendChild(hint);
+      dialog.appendChild(input);
+      dialog.appendChild(close);
+      dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) dialog.close();
+      });
+      document.body.appendChild(dialog);
+    }
+    var field = dialog.querySelector('input');
+    if (field) field.value = value;
+    if (typeof dialog.showModal === 'function') {
+      if (!dialog.open) dialog.showModal();
+      if (field) {
+        field.focus();
+        field.select();
+      }
+    } else if (typeof window.prompt === 'function') {
+      window.prompt(text.copyFallbackHint, value);
+    }
+  }
+
+  function copyPhone() {
+    var value = cfg.phone || '010-4873-5070';
+    function done() {
+      showToast(text.copied + value);
+    }
+    function fallback() {
+      if (legacyCopy(value)) done();
+      else showCopyFallback(value);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        var pending = navigator.clipboard.writeText(value);
+        if (pending && typeof pending.then === 'function') {
+          pending.then(done).catch(fallback);
+        } else {
+          fallback();
+        }
+      } catch (err) {
+        fallback();
+      }
+      return;
+    }
+    fallback();
+  }
+
+  function setupLanguageSwitch() {
+    var select = document.getElementById('lang');
+    if (!select) return;
+    select.value = langKey;
+    select.addEventListener('change', function () {
+      var next = normalizeLanguage(select.value);
+      trackEvent('lang_switch', { from_language: langKey, to_language: next });
+      var target = cfg.languageUrls && cfg.languageUrls[next];
+      if (target) window.location.href = target;
+    });
+  }
+
+  function setupTrackedClicks() {
+    document.addEventListener('click', function (event) {
+      var el = event.target.closest('a[data-track], button[data-track]');
+      if (!el) return;
+      var params = {};
+      if (el.dataset.trackLocation) params.link_location = el.dataset.trackLocation;
+      if (el.dataset.trackProvider) params.provider = el.dataset.trackProvider;
+      trackEvent(el.dataset.track, params);
+    });
+  }
+
+  function setupLightbox() {
+    var light = document.getElementById('light');
+    var large = document.getElementById('large');
+    if (!light || !large) return;
+
+    function openLight(img) {
+      large.src = img.currentSrc || img.src;
+      large.alt = img.alt || '';
+      if (!light.open) {
+        if (typeof light.showModal === 'function') light.showModal();
+        else light.setAttribute('open', '');
+      }
+    }
+
+    document.addEventListener('click', function (event) {
+      var img = event.target.closest('img[data-zoom]');
+      if (img) openLight(img);
+      var closer = event.target.closest('[data-close-dialog]');
+      if (closer) {
+        var dialog = document.getElementById(closer.dataset.closeDialog);
+        if (dialog && dialog.close) dialog.close();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      var img = event.target.closest && event.target.closest('img[data-zoom]');
+      if (img && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        openLight(img);
+      }
+      if (event.key === 'Escape' && light.open) light.close();
+    });
+
+    light.addEventListener('click', function (event) {
+      if (event.target === light) light.close();
+    });
+  }
+
+  function setupCopyButton() {
+    var copyBtn = document.getElementById('copyBtn');
+    if (copyBtn) copyBtn.addEventListener('click', copyPhone);
+  }
+
+  function setupReviewDrafts() {
+    var form = document.getElementById('reviewForm');
+    var list = document.getElementById('reviewList');
+    var empty = document.getElementById('reviewEmpty');
+    var status = document.getElementById('reviewStatus');
+    if (!form || !list) return;
+    var key = 'audi-review-drafts-' + langKey;
+
+    function getDrafts() {
+      try {
+        var parsed = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function renderDrafts() {
+      var drafts = getDrafts();
+      while (list.firstChild) list.removeChild(list.firstChild);
+      drafts.slice().reverse().forEach(function (draft) {
+        var item = document.createElement('div');
+        item.className = 'review-item';
+        var strong = document.createElement('strong');
+        strong.textContent = String(draft.nickname || '');
+        var rating = Math.min(5, Math.max(1, Number(draft.rating) || 5));
+        item.appendChild(strong);
+        item.appendChild(document.createTextNode(' · ' + '★'.repeat(rating)));
+        var body = document.createElement('p');
+        body.textContent = String(draft.body || '');
+        item.appendChild(body);
+        list.appendChild(item);
+      });
+      list.hidden = drafts.length === 0;
+      if (empty) empty.hidden = drafts.length > 0;
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var data = new FormData(form);
+      var draft = {
+        nickname: String(data.get('nickname') || '').trim().slice(0, 30),
+        rating: Number(data.get('rating')) || 5,
+        body: String(data.get('body') || '').trim().slice(0, 1000)
+      };
+      if (!draft.nickname || !draft.body) return;
+      try {
+        var drafts = getDrafts();
+        drafts.push(draft);
+        localStorage.setItem(key, JSON.stringify(drafts));
+        form.reset();
+        if (status) status.textContent = '';
+        renderDrafts();
+        showToast(text.draftSaved);
+      } catch (err) {
+        if (status) status.textContent = text.storageUnavailable;
+      }
+    });
+
+    renderDrafts();
+  }
+
+  function init() {
+    setupGa4();
+    setupLanguageSwitch();
+    setupTrackedClicks();
+    setupLightbox();
+    setupCopyButton();
+    setupReviewDrafts();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

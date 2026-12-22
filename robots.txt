@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jeonyechu.github.io/audi-karaoke/sitemap.xml
