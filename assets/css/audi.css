@@ -25,7 +25,7 @@ h1{font-size:clamp(29px,5.2vw,52px);line-height:1.18;margin:8px 0 10px}
 h2{font-size:clamp(22px,4vw,34px);line-height:1.26;margin:0 0 14px}
 h3{margin:0 0 6px;font-size:17px;color:var(--gold-soft)}
 p{color:var(--muted);margin:0 auto 12px;max-width:720px}
-.hero{position:relative;max-width:none;padding:34px 18px 54px;background:linear-gradient(180deg,rgba(15,12,18,.52) 0%,rgba(15,12,18,.44) 42%,rgba(15,12,18,.88) 84%,#0f0c12 100%),url("../images/hero-bg.webp") center 18%/cover no-repeat;overflow:hidden}
+.hero{position:relative;max-width:none;padding:0 18px 54px;background:none;overflow:hidden}
 .hero h1,.hero p,.hero .eyebrow{text-shadow:0 2px 14px rgba(0,0,0,.78)}
 .hero .pill{background:rgba(15,12,18,.68);backdrop-filter:blur(4px)}
 .hero-logo{width:min(70%,340px);margin:0 auto 6px;filter:drop-shadow(0 4px 16px rgba(0,0,0,.65))}
@@ -151,3 +151,11 @@ img[data-zoom]:focus-visible{outline-offset:-3px}
     overflow-wrap:anywhere;border:1px solid var(--line-soft);border-radius:8px}
 }
 
+
+/* Full-width AI hallway artwork, with the venue copy below the image. */
+.hero-scene{margin:0 -18px;aspect-ratio:2 / 1;max-height:620px;
+  background:url("../images/audi-hallway-ai.webp") center 32% / cover no-repeat}
+.hero .hero-scene-caption{font-size:12px;line-height:1.4;margin:6px auto 16px;color:var(--muted);text-shadow:none;background:transparent}
+@media(max-width:740px){
+  .hero-scene{aspect-ratio:4 / 3;max-height:none;background-position:center center}
+}
