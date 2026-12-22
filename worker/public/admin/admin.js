@@ -166,6 +166,7 @@ document.querySelectorAll("nav button").forEach(
   (b) =>
     (b.onclick = () =>
       run(() => {
+        compose(false);
         state = b.dataset.filter;
         offset = 0;
         return list();
@@ -184,8 +185,6 @@ $("#next").onclick = () =>
 
 function compose(on) {
   $("#manualReview").hidden = !on;
-  $("#addReview").hidden = on;
-  $("main nav").hidden = on;
   $("main section").hidden = on;
   $("main footer").hidden = on;
 }
