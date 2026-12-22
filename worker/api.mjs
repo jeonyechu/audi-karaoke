@@ -84,14 +84,13 @@ async function handle(req, env, path, headers) {
     return { state: "pending" };
   }
   const cookie = "__Host-audi=";
-  function setCookie(value) {
+  function setCookie(value, expires = now + 1800000) {
     headers.set(
       "Set-Cookie",
-      cookie +
-        value +
-        "; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age=" +
-        (value ? 1800 : 0),
+      cookie + value + "; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age=" +
+        (value ? Math.max(0, Math.ceil((expires - now) / 1000)) : 0),
     );
+    if (value) headers.set("X-Session-Expires", String(expires));
   }
   const sessionId = (token) =>
     digest("audi-review:" + token + env.PASSWORD_HASH);
@@ -122,17 +121,19 @@ async function handle(req, env, path, headers) {
       !crypto.subtle.timingSafeEqual(enc.encode(actual), enc.encode(expected))
     )
       reject(401);
-    const token = hex(crypto.getRandomValues(new Uint8Array(32)));
+    const remembered = input.remember === true;
+    const expires = now + (remembered ? 30 * 86400000 : 1800000);
+    const token = (remembered ? "r" : "s") + hex(crypto.getRandomValues(new Uint8Array(32)));
     await env.DB.batch([
       db("DELETE FROM attempts WHERE ip=?", key),
       db("DELETE FROM sessions WHERE expiry<=?", now),
       db(
         "INSERT INTO sessions VALUES (?,?)",
         await sessionId(token),
-        now + 1800000,
+        expires,
       ),
     ]);
-    setCookie(token);
+    setCookie(token, expires);
     return {};
   }
   const token = req.headers
@@ -147,16 +148,12 @@ async function handle(req, env, path, headers) {
     setCookie("");
     return {};
   }
-  if (
-    !(await db(
-      "UPDATE sessions SET expiry=? WHERE id=? AND expiry>? RETURNING id",
-      now + 1800000,
-      id,
-      now,
-    ).first())
-  )
-    reject(401);
-  setCookie(token);
+  const active = await db(
+    "UPDATE sessions SET expiry=CASE WHEN ?=1 THEN expiry ELSE ? END WHERE id=? AND expiry>? RETURNING expiry",
+    token.startsWith("r") ? 1 : 0, now + 1800000, id, now
+  ).first();
+  if (!active) reject(401);
+  setCookie(token, active.expiry);
   if (path === "/api/create") {
     const [author, rating, text] = fields();
     if (!["pending", "published", "hidden"].includes(input.state) || input.consent !== true)

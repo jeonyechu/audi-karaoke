@@ -4,9 +4,16 @@ let state = "pending",
   offset = 0,
   expiry,
   serial = 0;
-function session(on) {
+function session(on, expires = Date.now() + 1800000) {
   clearTimeout(expiry);
-  if (on) expiry = setTimeout(() => session(false), 1800000);
+  if (on) {
+    const checkExpiry = () => {
+      const remaining = expires - Date.now();
+      if (remaining <= 0) session(false);
+      else expiry = setTimeout(checkExpiry, Math.min(remaining, 2147483647));
+    };
+    checkExpiry();
+  }
   else {
     serial++;
     $("section").replaceChildren();
@@ -36,7 +43,7 @@ async function api(path, body = {}) {
         503: "비밀번호 설정이 필요합니다.",
       }[res.status] || "연결 실패. 다시 시도하세요.",
     );
-  session(path !== "logout");
+  session(path !== "logout", Number(res.headers.get("X-Session-Expires")) || Date.now() + 1800000);
   return res.json();
 }
 async function run(fn) {
@@ -145,7 +152,7 @@ $("#login").onsubmit = (e) => {
   e.preventDefault();
   const password = $("#password").value;
   run(async () => {
-    await api("login", { password });
+    await api("login", { password, remember: $("#remember").checked });
     $("#password").value = "";
     await list();
   });
@@ -215,3 +222,6 @@ $("#manualReview").onsubmit = (event) => {
     }
   });
 };
+
+// Restore a valid server-side session when this page is reopened.
+list().catch(() => {});
