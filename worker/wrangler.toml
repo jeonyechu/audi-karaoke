@@ -1,10 +1,10 @@
 name = "audi-manager"
-main = "api.mjs"
+main = "wrapper.mjs"
 compatibility_date = "2025-06-01"
 workers_dev = true
 preview_urls = false
-[assets]
-directory = "./public"
+[build]
+command = "node build-wrapper.mjs"
 [vars]
 SITE = "https://jeonyechu.github.io"
 [[d1_databases]]

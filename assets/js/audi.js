@@ -519,13 +519,52 @@
     }
 
     if (reviewOrigin) {
-      window.fetch(reviewOrigin + '/api/reviews', {cache: 'no-store', credentials: 'omit'})
-        .then(function (response) {
-          if (!response.ok) throw new Error('reviews unavailable');
-          return response.json();
-        })
-        .then(function (rows) { renderRegularReviews({regularReviews: rows}); })
-        .catch(function () { /* Never expose a hidden review from the old JSON. */ });
+      var regularList = document.getElementById('regularReviewList');
+      var regularSection = document.getElementById('regularReviews');
+      var moreLabels = {
+        ko: ['후기 더 보기', '다시 시도'],
+        en: ['More stories', 'Try again'],
+        ja: ['口コミをもっと見る', '再試行'],
+        zh: ['查看更多评价', '重试']
+      };
+      var labels = moreLabels[langKey] || moreLabels.ko;
+      var cursor = null, loading = false;
+      if (regularList && regularSection) {
+        var more = document.createElement('button');
+        more.type = 'button';
+        more.className = 'btn btn-ghost regular-reviews-more';
+        more.textContent = labels[0];
+        more.hidden = true;
+        regularSection.appendChild(more);
+        async function loadRegular(first) {
+          if (loading) return;
+          loading = true;
+          more.disabled = true;
+          try {
+            var url = reviewOrigin + '/api/reviews?limit=20';
+            if (cursor) url += '&cursor=' + encodeURIComponent(cursor);
+            var response = await window.fetch(url, {cache:'no-store', credentials:'omit'});
+            if (!response.ok) throw new Error('reviews unavailable');
+            var page = await response.json();
+            if (!page || !Array.isArray(page.reviews)) throw new Error('invalid reviews');
+            if (first) renderRegularReviews({regularReviews: page.reviews});
+            else {
+              var oldCards = Array.from(regularList.children);
+              renderRegularReviews({regularReviews: page.reviews});
+              var newCards = Array.from(regularList.children);
+              regularList.replaceChildren.apply(regularList, oldCards.concat(newCards));
+              regularSection.hidden = !regularList.childElementCount;
+            }
+            cursor = page.nextCursor || null;
+            more.textContent = labels[0];
+            more.hidden = !cursor;
+          } catch (_) {
+            if (!first) { more.textContent = labels[1]; more.hidden = false; }
+          } finally { loading = false; more.disabled = false; }
+        }
+        more.addEventListener('click', function () { loadRegular(false); });
+        loadRegular(true);
+      }
     }
 
     window.fetch(path, { cache: 'no-cache' })

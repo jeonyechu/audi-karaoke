@@ -4,6 +4,31 @@ const hex = (bytes) =>
     n.toString(16).padStart(2, "0"),
   ).join("");
 const digest = (s) => crypto.subtle.digest("SHA-256", enc.encode(s)).then(hex);
+const fingerprintOf = (text) => digest(text.normalize("NFKC").toLowerCase().replace(/\s/g, ""));
+async function readJson(req) {
+  const declared = req.headers.get("Content-Length");
+  if (declared !== null && (!/^\d+$/.test(declared) || Number(declared) > 12000)) reject(413);
+  if (!req.body) reject(400);
+  const reader = req.body.getReader();
+  const chunks = [];
+  let size = 0;
+  try {
+    for (;;) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > 12000) { await reader.cancel(); reject(413); }
+      chunks.push(value);
+    }
+    const bytes = new Uint8Array(size);
+    let offset = 0;
+    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+    return JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(bytes));
+  } catch (e) {
+    if (e.status) throw e;
+    reject(400);
+  }
+}
 function reject(status) {
   throw Object.assign(Error(), { status });
 }
@@ -17,24 +42,45 @@ async function handle(req, env, path, headers) {
   const db = (sql, ...args) => env.DB.prepare(sql).bind(...args);
   const query = async (...args) => (await db(...args).all()).results;
   if (path === "/api/reviews" && req.method === "GET") {
-    return query(
-      "SELECT author,rating,body AS text FROM guest_reviews WHERE state='published' ORDER BY created DESC LIMIT 100",
+    const params = new URL(req.url).searchParams;
+    // Keep the old array response for existing clients during deployment.
+    if (!params.has("limit") && !params.has("cursor")) return query(
+      "SELECT author,rating,body AS text FROM guest_reviews WHERE state='published' ORDER BY created DESC,id DESC LIMIT 100"
     );
+    const limit = Math.min(50, Math.max(1, Number(params.get("limit")) || 20));
+    if (!Number.isSafeInteger(limit)) reject(400);
+    let cursor = null;
+    if (params.has("cursor")) {
+      try {
+        cursor = JSON.parse(atob(params.get("cursor")));
+        if (!Array.isArray(cursor) || cursor.length !== 2 ||
+            !Number.isSafeInteger(cursor[0]) || typeof cursor[1] !== "string" ||
+            !/^[a-zA-Z0-9_-]{1,64}$/.test(cursor[1])) reject(400);
+      } catch { reject(400); }
+    }
+    const rows = cursor
+      ? await query("SELECT id,created,author,rating,body AS text FROM guest_reviews WHERE state='published' AND (created<? OR (created=? AND id<?)) ORDER BY created DESC,id DESC LIMIT ?", cursor[0], cursor[0], cursor[1], limit+1)
+      : await query("SELECT id,created,author,rating,body AS text FROM guest_reviews WHERE state='published' ORDER BY created DESC,id DESC LIMIT ?", limit+1);
+    const more = rows.length > limit;
+    const page = rows.slice(0, limit);
+    const last = page[page.length-1];
+    return {reviews: page.map(({author,rating,text}) => ({author,rating,text})),
+      nextCursor: more ? btoa(JSON.stringify([last.created,last.id])) : null};
+  }
+  if (path === "/api/session" && req.method === "GET") {
+    const token = req.headers.get("Cookie")?.split(/; */).find(c => c.startsWith("__Host-audi="))?.slice("__Host-audi=".length);
+    if (!token || !env.PASSWORD_HASH) return {authenticated:false};
+    const id = await digest("audi-review:" + token + env.PASSWORD_HASH);
+    const row = await db("SELECT expiry FROM sessions WHERE id=? AND expiry>?", id, now).first();
+    return {authenticated:!!row, expires:row?.expiry || null};
   }
   if (
     req.method !== "POST" ||
-    req.headers.get("Content-Type") !== "application/json"
+    req.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase() !== "application/json"
   )
     reject(405);
   if (!/^[a-f0-9]{48}:[a-f0-9]{64}$/.test(env.PASSWORD_HASH || "")) reject(503);
-  const size = Number(req.headers.get("Content-Length"));
-  if (!size || size > 12000) reject(413);
-  let input;
-  try {
-    input = await req.json();
-  } catch {
-    reject(400);
-  }
+  const input = await readJson(req);
   if (!input || typeof input !== "object") reject(400);
   const key = await digest(
     path + env.PASSWORD_HASH + (req.headers.get("CF-Connecting-IP") || "local"),
@@ -66,9 +112,7 @@ async function handle(req, env, path, headers) {
       /https?:|www\.|<[^>]+>/i.test(author + text)
     )
       reject(400);
-    const fp = await digest(
-      text.normalize("NFKC").toLowerCase().replace(/\s/g, ""),
-    );
+    const fp = await fingerprintOf(text);
     const result = await db(
       "INSERT INTO guest_reviews(id,author,rating,body,created,fingerprint) SELECT ?,?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM guest_reviews WHERE fingerprint=? AND created>?)",
       crypto.randomUUID(),
@@ -158,11 +202,12 @@ async function handle(req, env, path, headers) {
     const [author, rating, text] = fields();
     if (!["pending", "published", "hidden"].includes(input.state) || input.consent !== true)
       reject(400);
-    const fingerprint = await digest(text.normalize("NFKC").toLowerCase().replace(/\s/g, ""));
-    await db(
-      "INSERT INTO guest_reviews(id,author,rating,body,state,created,fingerprint) VALUES (?,?,?,?,?,?,?)",
-      crypto.randomUUID(), author, rating, text, input.state, now, fingerprint
+    const fingerprint = await fingerprintOf(text);
+    const result = await db(
+      "INSERT INTO guest_reviews(id,author,rating,body,state,created,fingerprint) SELECT ?,?,?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM guest_reviews WHERE fingerprint=? AND created>?)",
+      crypto.randomUUID(), author, rating, text, input.state, now, fingerprint, fingerprint, now-86400000
     ).run();
+    if (!result.meta.changes) reject(409);
     return { state: input.state };
   }
   if (path === "/api/list") {
@@ -182,12 +227,13 @@ async function handle(req, env, path, headers) {
   let change;
   if (path === "/api/delete")
     change = db("DELETE FROM guest_reviews WHERE id=? AND version=?", ...ref);
-  else if (path === "/api/edit")
+  else if (path === "/api/edit") {
+    const [author, rating, body] = fields();
     change = db(
-      "UPDATE guest_reviews SET author=?,rating=?,body=?,version=version+1 WHERE id=? AND version=?",
-      ...fields(),
-      ...ref,
+      "UPDATE guest_reviews SET author=?,rating=?,body=?,fingerprint=?,version=version+1 WHERE id=? AND version=?",
+      author, rating, body, await fingerprintOf(body), ...ref
     );
+  }
   else if (path === "/api/publish" || path === "/api/hide")
     change = db(
       "UPDATE guest_reviews SET state=?,version=version+1 WHERE id=? AND version=?",
@@ -209,6 +255,7 @@ export default {
       "X-Content-Type-Options": "nosniff",
     });
     if (
+      !(url.pathname === "/api/session" && req.method === "GET" && !origin) &&
       origin !== url.origin &&
       !(
         guest &&

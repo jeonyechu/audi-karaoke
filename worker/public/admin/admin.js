@@ -38,7 +38,7 @@ async function api(path, body = {}) {
       {
         400: "닉네임과 내용을 확인하세요.",
         401: "비밀번호를 확인하고 다시 로그인하세요.",
-        409: "다른 변경이 있습니다. 목록을 다시 여세요.",
+        409: path === "create" ? "최근 24시간 내 같은 후기가 있습니다." : "다른 변경이 있습니다. 목록을 다시 여세요.",
         429: "시도 횟수를 초과했습니다. 15분 후 다시 시도하세요.",
         503: "비밀번호 설정이 필요합니다.",
       }[res.status] || "연결 실패. 다시 시도하세요.",
@@ -112,15 +112,16 @@ function card(row) {
     save.className = "gold";
     save.onclick = () =>
       run(async () => {
-        await api("edit", {
-          id: row.id,
-          version: row.version,
-          author: author.value,
-          text: text.value,
-          rating: Number(rating.value),
-        });
-        await list();
-        statusText("수정 완료");
+        if (save.disabled) return;
+        save.disabled = true;
+        try {
+          await api("edit", {
+            id: row.id, version: row.version, author: author.value,
+            text: text.value, rating: Number(rating.value),
+          });
+          await list();
+          statusText("수정 완료");
+        } finally { save.disabled = false; }
       });
     add(buttons, "button", "취소").onclick = () => run(list);
   }
@@ -184,6 +185,7 @@ $("#next").onclick = () =>
   });
 
 function compose(on) {
+  if (on) statusText("");
   $("#manualReview").hidden = !on;
   $("main section").hidden = on;
   $("main footer").hidden = on;
@@ -222,5 +224,8 @@ $("#manualReview").onsubmit = (event) => {
   });
 };
 
-// Restore a valid server-side session when this page is reopened.
-list().catch(() => {});
+// Check the existing cookie without issuing an unauthorized list request.
+fetch("/api/session", {cache:"no-store"}).then(r => r.json()).then(info => {
+  if (info.authenticated) { session(true, info.expires); return run(list); }
+  session(false);
+}).catch(() => session(false));
