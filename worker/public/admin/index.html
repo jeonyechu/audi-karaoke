@@ -14,15 +14,25 @@
       <h1>방문후기 관리</h1>
       <button id="logout" hidden>로그아웃</button>
     </header>
-    <form id="login" method="post">
+    <form id="login" method="post" action="/admin/" autocomplete="on">
+      <input
+        type="text"
+        name="username"
+        autocomplete="username"
+        value="audi-admin"
+        readonly
+        tabindex="-1"
+        class="sr-only"
+      />
       <label
         >관리자 비밀번호<input
           type="password"
+          name="password"
           autocomplete="current-password"
           id="password"
           required
           maxlength="256" /></label
-      ><button class="gold">로그인</button>
+      ><button type="submit" class="gold">로그인</button>
     </form>
     <output role="status"></output>
     <main hidden>

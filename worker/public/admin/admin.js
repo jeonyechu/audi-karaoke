@@ -144,9 +144,9 @@ async function list() {
 $("#login").onsubmit = (e) => {
   e.preventDefault();
   const password = $("#password").value;
-  $("#password").value = "";
   run(async () => {
     await api("login", { password });
+    $("#password").value = "";
     await list();
   });
 };
