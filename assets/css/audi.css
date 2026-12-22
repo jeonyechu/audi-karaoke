@@ -130,3 +130,27 @@ img[data-zoom]:focus-visible{outline-offset:-3px}
     scroll-padding-inline:22px;
   }
 }
+
+/* v13: regular-guest gold review cards (design ref 2026-12-23) */
+.regular-reviews{margin-top:30px}
+.regular-reviews-title{margin:0 0 14px;font-size:clamp(19px,3vw,24px);line-height:1.35;color:var(--gold-soft);font-weight:800;letter-spacing:-.2px}
+.gold-review-list{display:grid;grid-template-columns:1fr;gap:14px;max-width:760px;margin:0 auto;text-align:left}
+.gold-review{position:relative;display:flex;align-items:flex-start;gap:16px;padding:18px 20px;border-radius:18px;border:1.5px solid #d4af37;background:linear-gradient(160deg,rgba(30,22,36,.96) 0%,rgba(16,12,20,.96) 100%);box-shadow:0 0 16px rgba(212,175,55,.16),inset 0 0 22px rgba(212,175,55,.05)}
+.gold-review-avatar{flex:0 0 56px;width:56px;height:56px;border-radius:50%;border:2px solid #d4af37;background:radial-gradient(circle at 32% 28%,rgba(236,207,152,.34),rgba(212,175,55,.14) 62%,rgba(15,12,18,.85));box-shadow:0 0 14px rgba(212,175,55,.32),inset 0 0 10px rgba(212,175,55,.22);display:flex;align-items:center;justify-content:center;color:#eccf98}
+.gold-review-avatar svg{width:32px;height:32px;fill:currentColor;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.gold-review-body{flex:1;min-width:0}
+.gold-review-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-bottom:8px}
+.gold-review-name{background:linear-gradient(180deg,#f7e2ab 0%,#d4af37 58%,#b68f2a 100%);color:#1c1307;font-weight:800;font-size:14px;line-height:1;padding:7px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(212,175,55,.3)}
+.gold-review-stars{color:#f5c542;font-size:15px;line-height:1;letter-spacing:2px;white-space:nowrap;text-shadow:0 0 8px rgba(245,197,66,.5)}
+.gold-review-tag{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(212,175,55,.78);background:rgba(212,175,55,.09);color:#f0d68f;font-size:12.5px;font-weight:700;line-height:1;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.gold-review-tag svg{width:15px;height:15px;flex:0 0 15px;fill:currentColor}
+.gold-review-text{margin:0;max-width:none;color:#f7f0e8;font-size:15px;line-height:1.64;white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:520px){
+  .gold-review{padding:15px 14px;gap:12px}
+  .gold-review-avatar{flex-basis:46px;width:46px;height:46px}
+  .gold-review-avatar svg{width:26px;height:26px}
+  .gold-review-name{font-size:13px;padding:6px 12px}
+  .gold-review-stars{font-size:13.5px;letter-spacing:1.5px}
+  .gold-review-tag{font-size:12px;padding:5px 10px}
+  .gold-review-text{font-size:14.5px;line-height:1.6}
+}
