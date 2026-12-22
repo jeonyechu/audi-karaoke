@@ -204,7 +204,6 @@
   ]
 }
 </script>
-<script src="../assets/js/audi.js" defer></script>
 </head>
 <body data-reviews-path="../data/reviews.json">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -404,55 +403,15 @@
     <a class="btn btn-ghost" href="https://place.map.kakao.com/164845742" target="_blank" rel="noopener" data-track="map_click" data-track-provider="kakao" data-track-location="reviews">在 KakaoMap 写评价</a>
   </div>
 <!-- regular-reviews:start -->
-  <div class="regular-reviews" id="regularReviews">
+  <div class="regular-reviews" id="regularReviews" hidden>
     <h3 class="regular-reviews-title" id="regularReviewsTitle">老顾客真实分享</h3>
     <div class="regular-review-list" id="regularReviewList">
-    <article class="regular-review">
-      <div class="regular-review-head"><strong class="regular-review-name">오예주</strong> · <span class="regular-review-stars" role="img" aria-label="评分 5 / 5">★★★★★</span></div>
-      <p class="regular-review-text">사장님이 정말 친절합니다!
-외로운 여자손님들도 알아서 잘 맞춰주십니다ㅋㅋ
-방 안내부터 서비스까지 세심하게 챙겨주셔서
-기분 좋게 놀다 왔어요. 단골인 이유~ ♡</p>
-    </article>
-    <article class="regular-review">
-      <div class="regular-review-head"><strong class="regular-review-name">민석</strong> · <span class="regular-review-stars" role="img" aria-label="评分 5 / 5">★★★★★</span></div>
-      <p class="regular-review-text">단체 15명이 함께 방문.
-방이 넓고 쾌적해서 너무 편하게 놀았어요!
-연산동에서 이렇게 큰 단체룸은 아우디가 최고~!!!!</p>
-    </article>
-    <article class="regular-review">
-      <div class="regular-review-head"><strong class="regular-review-name">지연이</strong> · <span class="regular-review-stars" role="img" aria-label="评分 5 / 5">★★★★★</span></div>
-      <p class="regular-review-text">노래방에 눈꽃빙수가 이렇게 맛있다고요?!
-진짜 빙수 맛집이에요ㅋㅋ
-노래 부르다 중간에 빙수로 완전 힐링했어요♡
-사장님 화이팅입니다!</p>
-    </article>
-    <article class="regular-review">
-      <div class="regular-review-head"><strong class="regular-review-name">이도현</strong> · <span class="regular-review-stars" role="img" aria-label="评分 5 / 5">★★★★★</span></div>
-      <p class="regular-review-text">시설이 연산동 중에 진짜 깨끗하고 관리가 잘 되어있음^^
-사장님 추천에 대화 잘 통하는 언니들이랑 잘 놀다 갔습니다.
-인테리어도 고급스러워서 최고임당^^</p>
-    </article>
-    <article class="regular-review">
-      <div class="regular-review-head"><strong class="regular-review-name">수빈</strong> · <span class="regular-review-stars" role="img" aria-label="评分 5 / 5">★★★★★</span></div>
-      <p class="regular-review-text">사운드가 진짜 빵빵해서 자꾸 가자나요~
-마이크 음질도 좋고 에코도 딱 맞아서
-노래 부르는 맛이 제대로!
-오늘도 스트레스 확 풀고 왔습니다! 사장님 픽 최고. ♡</p>
-    </article>
-    <article class="regular-review">
-      <div class="regular-review-head"><strong class="regular-review-name">정지훈</strong> · <span class="regular-review-stars" role="img" aria-label="评分 5 / 5">★★★★★</span></div>
-      <p class="regular-review-text">청결도가 정말 좋고, 방마다 정리도 깔끔하고
-담배 냄새도 없어서 쾌적하게 놀았어요.
-언니들도 최고ㅎ</p>
-    </article>
     </div>
   </div>
   <!-- regular-reviews:end -->
-  <p id="reviewEmpty">本设备尚未保存评价草稿。</p>
-  <div class="review-list" id="reviewList" hidden></div>
-  <h3 style="margin-top:26px">填写评价草稿（仅临时保存在本设备）</h3>
-  <form id="reviewForm">
+  <div id="guestEntry" hidden>
+  <h3 style="margin-top:26px">撰写评价</h3>
+  <form id="reviewForm" method="post" autocomplete="off">
     <input name="nickname" placeholder="昵称" aria-label="昵称" required maxlength="30">
     <select name="rating" aria-label="评分">
       <option value="5">★★★★★</option>
@@ -462,10 +421,12 @@
       <option value="1">★</option>
     </select>
     <textarea name="body" placeholder="请输入您的评价" aria-label="请输入您的评价" required maxlength="1000" rows="3"></textarea>
-    <button class="btn" type="submit">保存</button>
-    <p class="note">填写的评价不会对外发布，仅临时保存在本设备。</p>
-    <output id="reviewStatus" class="note"></output>
+    <input name="website" tabindex="-1" aria-hidden="true" autocomplete="off" class="guest-trap">
+    <label class="note"><input type="checkbox" name="consent" required> 同意审核通过后公开昵称、评分和评价。请勿填写个人信息。</label>
+    <button class="btn" type="submit">提交</button>
+    <output id="reviewStatus" role="status" class="note"></output>
   </form>
+  </div>
 </section>
 
 <section id="news">
@@ -495,7 +456,9 @@
 </section>
 </main>
 
-<footer id="footer">莲山洞 奥迪KTV · 釜山广域市莲堤区盘松路32-8 友成大厦（우성빌딩）1楼（韩昌信息城旁）<br>© 2026 Audi Karaoke. All rights reserved.</footer>
+<footer id="footer">莲山洞 奥迪KTV · 釜山广域市莲堤区盘松路32-8 友成大厦（우성빌딩）1楼（韩昌信息城旁）<br>© 2026 Audi Karaoke. All rights reserved.
+  <a id="reviewAdmin" href="https://audi-manager.younhee123451.workers.dev/admin/" target="_blank" rel="noopener noreferrer">管理员模式 ↗</a>
+</footer>
 
 <div class="dock">
   <a class="btn" id="callBtn" href="tel:+821048735070" data-track="call_click" data-track-location="dock">电话预约</a>
@@ -511,6 +474,7 @@
 </dialog>
 
 <script>window.AUDI_CONFIG = {
+  "reviewMessages": ["已提交，审核通过后将公开。", "请检查内容和网络连接。", "已提交过此评价。", "提交次数过多，请一小时后重试。"],
   "language": "zh",
   "languageUrls": {
     "ko": "../",

@@ -214,7 +214,6 @@
   ]
 }
 </script>
-<script src="assets/js/audi.js" defer></script>
 </head>
 <body data-reviews-path="data/reviews.json">
 <a class="skip-link" href="#main">본문 바로가기</a>
@@ -414,55 +413,15 @@
     <a class="btn btn-ghost" href="https://place.map.kakao.com/164845742" target="_blank" rel="noopener" data-track="map_click" data-track-provider="kakao" data-track-location="reviews">카카오맵 후기 남기기</a>
   </div>
 <!-- regular-reviews:start -->
-  <div class="regular-reviews" id="regularReviews">
+  <div class="regular-reviews" id="regularReviews" hidden>
     <h3 class="regular-reviews-title" id="regularReviewsTitle">단골 고객들이 전하는 아우디 이야기</h3>
     <div class="regular-review-list" id="regularReviewList">
-    <article class="regular-review">
-      <div class="regular-review-head"><strong class="regular-review-name">오예주</strong> · <span class="regular-review-stars" role="img" aria-label="별점 5 / 5">★★★★★</span></div>
-      <p class="regular-review-text">사장님이 정말 친절합니다!
-외로운 여자손님들도 알아서 잘 맞춰주십니다ㅋㅋ
-방 안내부터 서비스까지 세심하게 챙겨주셔서
-기분 좋게 놀다 왔어요. 단골인 이유~ ♡</p>
-    </article>
-    <article class="regular-review">
-      <div class="regular-review-head"><strong class="regular-review-name">민석</strong> · <span class="regular-review-stars" role="img" aria-label="별점 5 / 5">★★★★★</span></div>
-      <p class="regular-review-text">단체 15명이 함께 방문.
-방이 넓고 쾌적해서 너무 편하게 놀았어요!
-연산동에서 이렇게 큰 단체룸은 아우디가 최고~!!!!</p>
-    </article>
-    <article class="regular-review">
-      <div class="regular-review-head"><strong class="regular-review-name">지연이</strong> · <span class="regular-review-stars" role="img" aria-label="별점 5 / 5">★★★★★</span></div>
-      <p class="regular-review-text">노래방에 눈꽃빙수가 이렇게 맛있다고요?!
-진짜 빙수 맛집이에요ㅋㅋ
-노래 부르다 중간에 빙수로 완전 힐링했어요♡
-사장님 화이팅입니다!</p>
-    </article>
-    <article class="regular-review">
-      <div class="regular-review-head"><strong class="regular-review-name">이도현</strong> · <span class="regular-review-stars" role="img" aria-label="별점 5 / 5">★★★★★</span></div>
-      <p class="regular-review-text">시설이 연산동 중에 진짜 깨끗하고 관리가 잘 되어있음^^
-사장님 추천에 대화 잘 통하는 언니들이랑 잘 놀다 갔습니다.
-인테리어도 고급스러워서 최고임당^^</p>
-    </article>
-    <article class="regular-review">
-      <div class="regular-review-head"><strong class="regular-review-name">수빈</strong> · <span class="regular-review-stars" role="img" aria-label="별점 5 / 5">★★★★★</span></div>
-      <p class="regular-review-text">사운드가 진짜 빵빵해서 자꾸 가자나요~
-마이크 음질도 좋고 에코도 딱 맞아서
-노래 부르는 맛이 제대로!
-오늘도 스트레스 확 풀고 왔습니다! 사장님 픽 최고. ♡</p>
-    </article>
-    <article class="regular-review">
-      <div class="regular-review-head"><strong class="regular-review-name">정지훈</strong> · <span class="regular-review-stars" role="img" aria-label="별점 5 / 5">★★★★★</span></div>
-      <p class="regular-review-text">청결도가 정말 좋고, 방마다 정리도 깔끔하고
-담배 냄새도 없어서 쾌적하게 놀았어요.
-언니들도 최고ㅎ</p>
-    </article>
     </div>
   </div>
   <!-- regular-reviews:end -->
-  <p id="reviewEmpty">이 기기에 저장된 후기 초안이 아직 없습니다.</p>
-  <div class="review-list" id="reviewList" hidden></div>
-  <h3 style="margin-top:26px">방문 후기 초안 남기기 (이 기기 임시 저장)</h3>
-  <form id="reviewForm">
+  <div id="guestEntry" hidden>
+  <h3 style="margin-top:26px">방문후기 남기기</h3>
+  <form id="reviewForm" method="post" autocomplete="off">
     <input name="nickname" placeholder="닉네임" aria-label="닉네임" required maxlength="30">
     <select name="rating" aria-label="별점">
       <option value="5">★★★★★</option>
@@ -472,10 +431,12 @@
       <option value="1">★</option>
     </select>
     <textarea name="body" placeholder="방문 후기를 적어 주세요" aria-label="방문 후기를 적어 주세요" required maxlength="1000" rows="3"></textarea>
+    <input name="website" tabindex="-1" aria-hidden="true" autocomplete="off" class="guest-trap">
+    <label class="note"><input type="checkbox" name="consent" required> 승인 후 닉네임·별점·후기가 공개되는 것에 동의합니다. 개인정보는 적지 마세요.</label>
     <button class="btn" type="submit">등록</button>
-    <p class="note">작성한 후기는 외부에 게시되지 않고 이 기기에만 임시 저장됩니다.</p>
-    <output id="reviewStatus" class="note"></output>
+    <output id="reviewStatus" role="status" class="note"></output>
   </form>
+  </div>
 </section>
 
 <section id="news">
@@ -506,7 +467,9 @@
 </section>
 </main>
 
-<footer id="footer">연산동 아우디 노래방 · 부산광역시 연제구 반송로 32-8 우성빌딩 1층 (한창정보타운 옆)<br>© 2026 Audi Karaoke. All rights reserved.</footer>
+<footer id="footer">연산동 아우디 노래방 · 부산광역시 연제구 반송로 32-8 우성빌딩 1층 (한창정보타운 옆)<br>© 2026 Audi Karaoke. All rights reserved.
+  <a id="reviewAdmin" href="https://audi-manager.younhee123451.workers.dev/admin/" target="_blank" rel="noopener noreferrer">관리자 모드 ↗</a>
+</footer>
 
 <div class="dock">
   <a class="btn" id="callBtn" href="tel:01048735070" data-track="call_click" data-track-location="dock">전화 예약</a>
@@ -522,6 +485,7 @@
 </dialog>
 
 <script>window.AUDI_CONFIG = {
+  "reviewMessages": ["접수됐습니다. 관리자 승인 후 공개됩니다.", "등록하지 못했습니다. 내용과 연결을 확인해 주세요.", "이미 접수된 후기입니다.", "등록 횟수를 초과했습니다. 한 시간 후 다시 시도해 주세요."],
   "language": "ko",
   "languageUrls": {
     "ko": "./",

@@ -1,0 +1,115 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --gold: #f0cc83;
+  --line: #493a32;
+}
+body {
+  margin: auto;
+  max-width: 700px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 20% 0, #331e24, transparent 460px), #100d12;
+  color: #f8eee3;
+  padding: 24px 16px 72px;
+  font:
+    16px/1.6 system-ui,
+    sans-serif;
+}
+header {
+  position: relative;
+  margin-bottom: 24px;
+}
+small,
+output,
+strong {
+  color: var(--gold);
+}
+header small {
+  letter-spacing: 0.22em;
+}
+h1 {
+  font-size: 25px;
+  margin: 2px 0;
+}
+#logout {
+  position: absolute;
+  right: 0;
+  top: 10px;
+}
+form,
+article {
+  background: #1c171e;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin: 14px 0;
+  padding: 18px;
+  overflow-wrap: anywhere;
+}
+form {
+  max-width: 400px;
+  margin: 12vh auto;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #120e14;
+  color: inherit;
+  border: 1px solid #59464a;
+  min-height: 46px;
+}
+input,
+textarea,
+select,
+form button {
+  display: block;
+  width: 100%;
+  margin: 8px 0 14px;
+}
+button {
+  cursor: pointer;
+  font-weight: 600;
+}
+button.gold,
+button[aria-pressed="true"] {
+  color: #241809;
+  background: var(--gold);
+  border-color: var(--gold);
+}
+button:disabled {
+  opacity: 0.45;
+}
+nav,
+footer,
+div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+nav {
+  position: sticky;
+  top: 0;
+  padding: 12px 0;
+  background: #100d12;
+}
+nav button,
+div button {
+  flex: auto;
+}
+output {
+  display: block;
+  white-space: pre-line;
+}
+p {
+  white-space: pre-wrap;
+  margin: 12px 0 20px;
+}
+footer {
+  justify-content: space-between;
+}
