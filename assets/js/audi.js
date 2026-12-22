@@ -181,6 +181,29 @@
     fallback();
   }
 
+  function setupSmsLinks() {
+    // Apple Messages uses &body while Android uses ?body.
+    var appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (!appleMobile) return;
+    document.querySelectorAll('a[href^="sms:"]').forEach(function (link) {
+      link.href = link.getAttribute('href').replace('?body=', '&body=');
+    });
+  }
+
+  function setupNavHints() {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    function update() {
+      nav.classList.toggle('more-left', nav.scrollLeft > 1);
+      nav.classList.toggle('more-right', nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 1);
+    }
+    nav.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    if (document.fonts) document.fonts.ready.then(update);
+    update();
+  }
+
   function setupLanguageSwitch() {
     var select = document.getElementById('lang');
     if (!select) return;
@@ -312,6 +335,8 @@
   function init() {
     setupGa4();
     setupLanguageSwitch();
+    setupSmsLinks();
+    setupNavHints();
     setupTrackedClicks();
     setupLightbox();
     setupCopyButton();
