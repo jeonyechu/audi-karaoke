@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: https://jeonyechu.github.io; connect-src 'self' https://*.workers.dev; style-src 'self' 'unsafe-inline'; object-src 'none'; form-action 'none'"
+    />
+    <title>아우디 노래방 · 매장 관리</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img
+          width="116"
+          src="../assets/images/brand-logo.webp"
+          alt="아우디 노래방"
+        /><span>매장 관리</span><button hidden id="logout">로그아웃</button>
+      </header>
+      <form id="login">
+        <small>AUDI KARAOKE</small>
+        <h1>관리자 로그인</h1>
+        <label
+          >비밀번호<input
+            type="password"
+            id="password"
+            autocomplete="current-password"
+            required
+        /></label>
+        <button class="gold">로그인</button><a href="../">홈페이지 돌아가기</a>
+      </form>
+      <div id="desk" hidden>
+        <p id="ref"></p>
+        <nav>
+          <button>후기</button><button>사진</button><button>매장 정보</button
+          ><button>공지</button><button>변경 이력</button>
+        </nav>
+        <section id="panel"></section>
+        <div class="bar">
+          <select aria-label="미리보기 및 공지 언어" id="language">
+            <option value="ko">한국어</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option></select
+          ><button id="preview">미리보기</button
+          ><button class="gold" id="save">저장</button>
+        </div>
+      </div>
+      <output id="status" role="status"></output>
+      <dialog>
+        <button id="close">미리보기 닫기</button
+        ><iframe sandbox title="홈페이지 미리보기"></iframe>
+      </dialog>
+    </main>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

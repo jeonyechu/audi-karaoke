@@ -1,0 +1,11 @@
+name = "audi-manager"
+main = "api.mjs"
+compatibility_date = "2025-06-01"
+workers_dev = true
+[vars]
+ORIGIN = "https://jeonyechu.github.io"
+BRANCH = "feature/audi-admin"
+[[d1_databases]]
+binding = "DB"
+database_name = "audi-admin"
+database_id = "REPLACE_WITH_D1_ID"

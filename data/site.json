@@ -1,0 +1,135 @@
+{
+  "phone": "010-4873-5070",
+  "store": "051-867-5233",
+  "opens": "18:00",
+  "weekday": "04:00",
+  "weekend": "05:00",
+  "notices": {
+    "ko": [
+      {
+        "title": "후기 이벤트",
+        "text": "후기 남겨 주시면 안주 하나 서비스 (2시간 이상 이용 시 · 1인 1회)"
+      },
+      {
+        "title": "사전 예약 안내",
+        "text": "주말 저녁·단체룸은 미리 연락 주시면 원활히 준비해 드립니다."
+      },
+      {
+        "title": "주차 안내",
+        "text": "우성빌딩 건물 주차장 무료 이용 가능 (현장 조건은 방문 전 확인)"
+      },
+      {
+        "title": "매장 문의",
+        "text": "예약 010-4873-5070 · 매장 051-867-5233"
+      }
+    ],
+    "en": [
+      {
+        "title": "Review Event",
+        "text": "Free side dish with a review (2+ hrs stay, once per guest)"
+      },
+      {
+        "title": "Advance Booking",
+        "text": "Contact us ahead for weekends, evenings, and group rooms."
+      },
+      {
+        "title": "Parking",
+        "text": "Free Woosung Building parking (confirm on-site conditions before visiting)"
+      },
+      {
+        "title": "Contact",
+        "text": "Reservations +82-10-4873-5070 · Store +82-51-867-5233"
+      }
+    ],
+    "ja": [
+      {
+        "title": "口コミ特典",
+        "text": "口コミ投稿でおつまみ1品サービス（2時間以上利用時・お一人様1回）"
+      },
+      {
+        "title": "事前予約案内",
+        "text": "週末の夜・団体ルームは事前連絡がおすすめです。"
+      },
+      {
+        "title": "駐車場",
+        "text": "ウソンビル駐車場の無料案内あり（現地条件は来店前にご確認ください）"
+      },
+      {
+        "title": "お問い合わせ",
+        "text": "予約 +82-10-4873-5070 · 店舗 +82-51-867-5233"
+      }
+    ],
+    "zh": [
+      {
+        "title": "评价活动",
+        "text": "消费满2小时留评价送小吃一份（每人限1次）"
+      },
+      {
+        "title": "提前预约",
+        "text": "周末晚间及团体包厢建议提前联系。"
+      },
+      {
+        "title": "停车",
+        "text": "友成大厦停车场免费（现场条件请于到店前确认）"
+      },
+      {
+        "title": "联系我们",
+        "text": "预约 +82-10-4873-5070 · 门店 +82-51-867-5233"
+      }
+    ]
+  },
+  "photos": {
+    "120121.webp": "120121.webp",
+    "entrance.webp": "entrance.webp",
+    "counter.webp": "counter.webp",
+    "hall.webp": "hall.webp",
+    "120120.webp": "120120.webp",
+    "120118.webp": "120118.webp",
+    "120117.webp": "120117.webp",
+    "120119.webp": "120119.webp",
+    "room-1.webp": "room-1.webp",
+    "room-leather.webp": "room-leather.webp",
+    "room-pink.webp": "room-pink.webp",
+    "room-4.webp": "room-4.webp",
+    "room-black.webp": "room-black.webp",
+    "room-red.webp": "room-red.webp",
+    "room-20a.webp": "room-20a.webp",
+    "room-20b.webp": "room-20b.webp",
+    "bingsu2.webp": "bingsu2.webp",
+    "fruit.webp": "fruit.webp"
+  },
+  "details": {
+    "ko": {
+      "address": "부산광역시 연제구 반송로 32-8 우성빌딩 1층 (한창정보타운 옆)",
+      "route": "연산역 12번 출구 도보 약 5분",
+      "price": "인원·시간·구성별 안내 (사전 전화·문자 문의)",
+      "service": "전 룸 눈꽃빙수 서비스",
+      "parking": "우성빌딩 건물 주차장 무료 이용 (현장 조건은 방문 전 확인)",
+      "sms": "안녕하세요, 연산동 아우디 노래방 예약 문의드립니다. 인원: / 방문 시간: "
+    },
+    "en": {
+      "address": "1F Woosung Building, 32-8 Bansong-ro, Yeonje-gu, Busan (next to Hanchang Information Town)",
+      "route": "About 5 min on foot from Yeonsan Station Exit 12",
+      "price": "Quoted by group size, time, and package (call or text ahead)",
+      "service": "Snow bingsu in every room",
+      "parking": "Free Woosung Building parking (confirm on-site conditions before visiting)",
+      "sms": "Hello, I would like to ask about a booking at Audi Karaoke Yeonsan-dong. Guests: / Time: "
+    },
+    "ja": {
+      "address": "釜山広域市蓮堤区盤松路32-8 ウソンビル1階（ハンチャン情報タウン隣）",
+      "route": "蓮山駅12番出口から徒歩約5分",
+      "price": "人数・時間・内容により案内（事前にお電話・メッセージで）",
+      "service": "全室かき氷サービス",
+      "parking": "ウソンビル駐車場を無料案内（現地条件は来店前にご確認ください）",
+      "sms": "こんにちは。蓮山洞アウディ歌広場の予約についてお問い合わせです。人数： / 時間："
+    },
+    "zh": {
+      "address": "釜山广域市莲堤区盘松路32-8 友成大厦（우성빌딩）1楼（韩昌信息城旁）",
+      "route": "莲山站12号口步行约5分钟",
+      "price": "按人数、时长及套餐报价（请提前电话或短信咨询）",
+      "service": "全包厢雪花冰",
+      "parking": "友成大厦停车场免费（现场条件请于到店前确认）",
+      "sms": "您好，想咨询莲山洞奥迪KTV的预订。人数： / 到店时间："
+    }
+  }
+}
