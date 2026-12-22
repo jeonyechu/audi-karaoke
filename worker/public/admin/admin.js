@@ -1,0 +1,174 @@
+const $ = (q) => document.querySelector(q);
+const statusText = (msg) => ($("output").textContent = msg);
+let state = "pending",
+  offset = 0,
+  expiry,
+  serial = 0;
+function session(on) {
+  clearTimeout(expiry);
+  if (on) expiry = setTimeout(() => session(false), 1800000);
+  else {
+    serial++;
+    $("section").replaceChildren();
+    $("#password").value = "";
+    state = "pending";
+    offset = 0;
+  }
+  $("main").hidden = $("#logout").hidden = !on;
+  $("#login").hidden = on;
+}
+async function api(path, body = {}) {
+  const res = await fetch("/api/" + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (res.status === 401) session(false);
+  if (!res.ok)
+    throw Error(
+      {
+        400: "닉네임과 내용을 확인하세요.",
+        401: "비밀번호를 확인하고 다시 로그인하세요.",
+        409: "다른 변경이 있습니다. 목록을 다시 여세요.",
+        429: "시도 횟수를 초과했습니다. 15분 후 다시 시도하세요.",
+        503: "비밀번호 설정이 필요합니다.",
+      }[res.status] || "연결 실패. 다시 시도하세요.",
+    );
+  session(path !== "logout");
+  return res.json();
+}
+async function run(fn) {
+  try {
+    statusText("");
+    await fn();
+  } catch (e) {
+    statusText(e.message);
+  }
+}
+function add(parent, tag, text = "") {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  parent.append(node);
+  return node;
+}
+function card(row) {
+  const article = add($("section"), "article");
+  add(article, "strong", row.author + " · " + "★".repeat(row.rating));
+  if (row.created > 0)
+    add(
+      article,
+      "small",
+      "　" + new Date(row.created).toLocaleDateString("ko-KR"),
+    );
+  add(article, "p", row.text);
+  const controls = add(article, "div");
+  function action(label, path, style = "") {
+    const button = add(controls, "button", label);
+    button.className = style;
+    button.onclick = () =>
+      run(async () => {
+        if (path === "edit") {
+          edit();
+          return;
+        }
+        if (path === "delete" && !confirm("이 후기를 영구 삭제할까요?")) return;
+        article.inert = true;
+        try {
+          await api(path, { id: row.id, version: row.version });
+          await list();
+          statusText(label + " 완료");
+        } finally {
+          article.inert = false;
+        }
+      });
+  }
+  function edit() {
+    article.replaceChildren();
+    const author = add(add(article, "label", "닉네임"), "input");
+    author.maxLength = 30;
+    author.value = row.author;
+    const rating = add(add(article, "label", "별점"), "select");
+    for (let i = 5; i > 0; i--) add(rating, "option", "★".repeat(i)).value = i;
+    rating.value = row.rating;
+    const text = add(add(article, "label", "후기"), "textarea");
+    text.rows = 6;
+    text.maxLength = 1000;
+    text.value = row.text;
+    const buttons = add(article, "div");
+    const save = add(
+      buttons,
+      "button",
+      state === "published" ? "공개 내용 수정" : "수정 저장",
+    );
+    save.className = "gold";
+    save.onclick = () =>
+      run(async () => {
+        await api("edit", {
+          id: row.id,
+          version: row.version,
+          author: author.value,
+          text: text.value,
+          rating: Number(rating.value),
+        });
+        await list();
+        statusText("수정 완료");
+      });
+    add(buttons, "button", "취소").onclick = () => run(list);
+  }
+  if (state !== "published") action("승인·공개", "publish", "gold");
+  action("수정", "edit");
+  if (state !== "hidden") action("비공개", "hide");
+  action("삭제", "delete");
+}
+async function list() {
+  const request = ++serial;
+  $("section").replaceChildren();
+  document
+    .querySelectorAll("nav button")
+    .forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.filter === state)),
+    );
+  const rows = await api("list", { state, offset });
+  if (request !== serial) return;
+  if (!rows.length && offset) {
+    offset -= 20;
+    return list();
+  }
+  if (!rows.length) add($("section"), "p", "이 목록에 후기가 없습니다.");
+  rows.slice(0, 20).forEach(card);
+  $("#prev").hidden = offset === 0;
+  $("#next").hidden = rows.length < 21;
+}
+$("#login").onsubmit = (e) => {
+  e.preventDefault();
+  const password = $("#password").value;
+  $("#password").value = "";
+  run(async () => {
+    await api("login", { password });
+    await list();
+  });
+};
+$("#logout").onclick = () =>
+  run(async () => {
+    await api("logout");
+    statusText("로그아웃했습니다.");
+  });
+document.querySelectorAll("nav button").forEach(
+  (b) =>
+    (b.onclick = () =>
+      run(() => {
+        state = b.dataset.filter;
+        offset = 0;
+        return list();
+      })),
+);
+$("#prev").onclick = () =>
+  run(() => {
+    offset -= 20;
+    return list();
+  });
+$("#next").onclick = () =>
+  run(() => {
+    offset += 20;
+    return list();
+  });

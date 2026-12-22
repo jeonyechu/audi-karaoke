@@ -214,7 +214,6 @@
   ]
 }
 </script>
-<script src="assets/js/audi.js" defer></script>
 </head>
 <body data-reviews-path="data/reviews.json">
 <a class="skip-link" href="#main">본문 바로가기</a>
@@ -420,10 +419,9 @@
     </div>
   </div>
   <!-- regular-reviews:end -->
-  <p id="reviewEmpty">이 기기에 저장된 후기 초안이 아직 없습니다.</p>
-  <div class="review-list" id="reviewList" hidden></div>
-  <h3 style="margin-top:26px">방문 후기 초안 남기기 (이 기기 임시 저장)</h3>
-  <form id="reviewForm">
+  <div id="guestEntry" hidden>
+  <h3 style="margin-top:26px">방문후기 남기기</h3>
+  <form id="reviewForm" method="post" autocomplete="off">
     <input name="nickname" placeholder="닉네임" aria-label="닉네임" required maxlength="30">
     <select name="rating" aria-label="별점">
       <option value="5">★★★★★</option>
@@ -433,10 +431,12 @@
       <option value="1">★</option>
     </select>
     <textarea name="body" placeholder="방문 후기를 적어 주세요" aria-label="방문 후기를 적어 주세요" required maxlength="1000" rows="3"></textarea>
+    <input name="website" tabindex="-1" aria-hidden="true" autocomplete="off" class="guest-trap">
+    <label class="note"><input type="checkbox" name="consent" required> 승인 후 닉네임·별점·후기가 공개되는 것에 동의합니다. 개인정보는 적지 마세요.</label>
     <button class="btn" type="submit">등록</button>
-    <p class="note">작성한 후기는 외부에 게시되지 않고 이 기기에만 임시 저장됩니다.</p>
-    <output id="reviewStatus" class="note"></output>
+    <output id="reviewStatus" role="status" class="note"></output>
   </form>
+  </div>
 </section>
 
 <section id="news">
@@ -468,7 +468,7 @@
 </main>
 
 <footer id="footer">연산동 아우디 노래방 · 부산광역시 연제구 반송로 32-8 우성빌딩 1층 (한창정보타운 옆)<br>© 2026 Audi Karaoke. All rights reserved.
-  <a style="display:block;text-align:right;padding:12px" href="https://github.com/jeonyechu/audi-karaoke/edit/main/data/reviews.json" target="_blank" rel="noopener noreferrer" lang="ko">후기 관리 ↗</a>
+  <a id="reviewAdmin" hidden target="_blank" rel="noopener noreferrer" lang="ko">후기 관리 ↗</a>
 </footer>
 
 <div class="dock">
@@ -485,6 +485,7 @@
 </dialog>
 
 <script>window.AUDI_CONFIG = {
+  "reviewMessages": ["접수됐습니다. 관리자 승인 후 공개됩니다.", "등록하지 못했습니다. 내용과 연결을 확인해 주세요.", "이미 접수된 후기입니다.", "등록 횟수를 초과했습니다. 한 시간 후 다시 시도해 주세요."],
   "language": "ko",
   "languageUrls": {
     "ko": "./",

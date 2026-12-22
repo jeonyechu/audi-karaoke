@@ -27,29 +27,21 @@
       copied: '전화번호를 복사했어요: ',
       copyFallbackHint: '번호를 길게 눌러 선택한 뒤 복사해 주세요.',
       close: '닫기',
-      draftSaved: '후기 초안을 이 기기에 저장했어요.',
-      storageUnavailable: '이 브라우저에서는 기기 저장을 사용할 수 없어요.'
     },
     en: {
       copied: 'Phone number copied: ',
       copyFallbackHint: 'Press and hold to select the number, then copy it.',
       close: 'Close',
-      draftSaved: 'Review draft saved on this device.',
-      storageUnavailable: 'This browser cannot save to local storage.'
     },
     ja: {
       copied: '電話番号をコピーしました: ',
       copyFallbackHint: '番号を長押しして選択し、コピーしてください。',
       close: '閉じる',
-      draftSaved: '口コミ下書きをこの端末に保存しました。',
-      storageUnavailable: 'このブラウザでは端末内保存を利用できません。'
     },
     zh: {
       copied: '已复制电话号码：',
       copyFallbackHint: '请长按选择号码后复制。',
       close: '关闭',
-      draftSaved: '评价草稿已保存在本设备。',
-      storageUnavailable: '此浏览器无法使用本地存储。'
     }
   };
 
@@ -347,94 +339,46 @@
     if (copyBtn) copyBtn.addEventListener('click', copyPhone);
   }
 
-  function setupReviewDrafts() {
+  // Set by the review Worker setup after verifying the assigned public hostname.
+  var reviewOrigin = '';
+
+  function setupReviewSubmission() {
     var form = document.getElementById('reviewForm');
-    var list = document.getElementById('reviewList');
-    var empty = document.getElementById('reviewEmpty');
+    if (!form || !reviewOrigin) return;
+    var admin = document.getElementById('reviewAdmin');
+    admin.href = reviewOrigin + '/admin/';
+    admin.hidden = false;
     var status = document.getElementById('reviewStatus');
-    if (!form || !list) return;
-    var key = 'audi-review-drafts-' + langKey;
-
-    var removeText = {
-      ko: ['초안 삭제', '이 기기에서 이 초안을 삭제할까요?'],
-      en: ['Delete draft', 'Delete this draft from this device?'],
-      ja: ['下書きを削除', 'この端末からこの下書きを削除しますか？'],
-      zh: ['删除草稿', '从此设备删除这条草稿吗？']
-    }[langKey];
-
-    function getDrafts() {
-      try {
-        var parsed = JSON.parse(localStorage.getItem(key) || '[]');
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (err) {
-        return [];
-      }
-    }
-
-    function renderDrafts() {
-      var drafts = getDrafts();
-      while (list.firstChild) list.removeChild(list.firstChild);
-      drafts.slice().reverse().forEach(function (draft, index) {
-        var item = document.createElement('div');
-        item.className = 'review-item';
-        var strong = document.createElement('strong');
-        strong.textContent = String(draft.nickname || '');
-        var rating = Math.min(5, Math.max(1, Number(draft.rating) || 5));
-        item.appendChild(strong);
-        item.appendChild(document.createTextNode(' · ' + '★'.repeat(rating)));
-        var body = document.createElement('p');
-        body.textContent = String(draft.body || '');
-        item.appendChild(body);
-        var remove = document.createElement('button');
-        remove.type = 'button';
-        remove.className = 'btn btn-ghost';
-        remove.textContent = removeText[0];
-        remove.addEventListener('click', function () {
-          if (!window.confirm(strong.textContent + ' · ' + removeText[1])) return;
-          var current = getDrafts();
-          if (JSON.stringify(current) !== JSON.stringify(drafts)) {
-            renderDrafts();
-            return;
-          }
-          current.splice(current.length - 1 - index, 1);
-          try {
-            localStorage.setItem(key, JSON.stringify(current));
-            if (status) status.textContent = '';
-            renderDrafts();
-          } catch (err) {
-            if (status) status.textContent = text.storageUnavailable;
-          }
-        });
-        item.appendChild(remove);
-        list.appendChild(item);
-      });
-      list.hidden = drafts.length === 0;
-      if (empty) empty.hidden = drafts.length > 0;
-    }
-
-    form.addEventListener('submit', function (event) {
+    var submit = form.querySelector('button');
+    form.addEventListener('submit', async function (event) {
       event.preventDefault();
-      var data = new FormData(form);
-      var draft = {
-        nickname: String(data.get('nickname') || '').trim().slice(0, 30),
-        rating: Number(data.get('rating')) || 5,
-        body: String(data.get('body') || '').trim().slice(0, 1000)
-      };
-      if (!draft.nickname || !draft.body) return;
+      if (submit.disabled) return;
+      submit.disabled = true;
+      status.textContent = '';
+      var fields = new FormData(form);
       try {
-        var drafts = getDrafts();
-        drafts.push(draft);
-        localStorage.setItem(key, JSON.stringify(drafts));
-        form.reset();
-        if (status) status.textContent = '';
-        renderDrafts();
-        showToast(text.draftSaved);
+        var response = await fetch(reviewOrigin + '/api/reviews', {
+          method: 'POST',
+          credentials: 'omit',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            author: fields.get('nickname'), rating: Number(fields.get('rating')),
+            text: fields.get('body'), website: fields.get('website'), consent: fields.has('consent')
+          })
+        });
+        if (response.ok && (await response.json()).state === 'pending') {
+          form.reset();
+          status.textContent = cfg.reviewMessages[0];
+        } else {
+          status.textContent = cfg.reviewMessages[response.status === 409 ? 2 : response.status === 429 ? 3 : 1];
+        }
       } catch (err) {
-        if (status) status.textContent = text.storageUnavailable;
+        status.textContent = cfg.reviewMessages[1];
+      } finally {
+        submit.disabled = false;
       }
     });
-
-    renderDrafts();
+    document.getElementById('guestEntry').hidden = false;
   }
 
   function setupLiveReviews() {
@@ -537,7 +481,7 @@
         list.appendChild(card);
       });
 
-      renderRegularReviews(data);
+      if (!reviewOrigin) renderRegularReviews(data);
     }
 
     function renderRegularReviews(data) {
@@ -587,6 +531,16 @@
       section.hidden = !list.childElementCount;
     }
 
+    if (reviewOrigin) {
+      window.fetch(reviewOrigin + '/api/reviews', {cache: 'no-store', credentials: 'omit'})
+        .then(function (response) {
+          if (!response.ok) throw new Error('reviews unavailable');
+          return response.json();
+        })
+        .then(function (rows) { renderRegularReviews({regularReviews: rows}); })
+        .catch(function () { /* Never expose a hidden review from the old JSON. */ });
+    }
+
     window.fetch(path, { cache: 'no-cache' })
       .then(function (response) {
         if (!response.ok) throw new Error('reviews fetch failed');
@@ -606,7 +560,7 @@
     setupTrackedClicks();
     setupLightbox();
     setupCopyButton();
-    setupReviewDrafts();
+    setupReviewSubmission();
     setupLiveReviews();
   }
 

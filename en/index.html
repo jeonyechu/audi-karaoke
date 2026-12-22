@@ -204,7 +204,6 @@
   ]
 }
 </script>
-<script src="../assets/js/audi.js" defer></script>
 </head>
 <body data-reviews-path="../data/reviews.json">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -410,10 +409,9 @@
     </div>
   </div>
   <!-- regular-reviews:end -->
-  <p id="reviewEmpty">No review drafts are saved on this device yet.</p>
-  <div class="review-list" id="reviewList" hidden></div>
-  <h3 style="margin-top:26px">Leave a review draft (saved on this device only)</h3>
-  <form id="reviewForm">
+  <div id="guestEntry" hidden>
+  <h3 style="margin-top:26px">Leave a review</h3>
+  <form id="reviewForm" method="post" autocomplete="off">
     <input name="nickname" placeholder="Nickname" aria-label="Nickname" required maxlength="30">
     <select name="rating" aria-label="Rating">
       <option value="5">★★★★★</option>
@@ -423,10 +421,12 @@
       <option value="1">★</option>
     </select>
     <textarea name="body" placeholder="Write your review" aria-label="Write your review" required maxlength="1000" rows="3"></textarea>
-    <button class="btn" type="submit">Save</button>
-    <p class="note">Reviews stay on this device only and are not published automatically.</p>
-    <output id="reviewStatus" class="note"></output>
+    <input name="website" tabindex="-1" aria-hidden="true" autocomplete="off" class="guest-trap">
+    <label class="note"><input type="checkbox" name="consent" required> I agree to publish my nickname, rating and review after approval. Please omit personal information.</label>
+    <button class="btn" type="submit">Submit</button>
+    <output id="reviewStatus" role="status" class="note"></output>
   </form>
+  </div>
 </section>
 
 <section id="news">
@@ -457,7 +457,7 @@
 </main>
 
 <footer id="footer">Audi Karaoke Yeonsan-dong · 1F Woosung Building, 32-8 Bansong-ro, Yeonje-gu, Busan (next to Hanchang Information Town)<br>© 2026 Audi Karaoke. All rights reserved.
-  <a style="display:block;text-align:right;padding:12px" href="https://github.com/jeonyechu/audi-karaoke/edit/main/data/reviews.json" target="_blank" rel="noopener noreferrer" lang="en">Manage reviews ↗</a>
+  <a id="reviewAdmin" hidden target="_blank" rel="noopener noreferrer" lang="en">Manage reviews ↗</a>
 </footer>
 
 <div class="dock">
@@ -474,6 +474,7 @@
 </dialog>
 
 <script>window.AUDI_CONFIG = {
+  "reviewMessages": ["Submitted for approval.", "Check your review and connection and try again.", "Already submitted.", "Too many attempts. Try again in an hour."],
   "language": "en",
   "languageUrls": {
     "ko": "../",

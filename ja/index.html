@@ -204,7 +204,6 @@
   ]
 }
 </script>
-<script src="../assets/js/audi.js" defer></script>
 </head>
 <body data-reviews-path="../data/reviews.json">
 <a class="skip-link" href="#main">本文へスキップ</a>
@@ -410,10 +409,9 @@
     </div>
   </div>
   <!-- regular-reviews:end -->
-  <p id="reviewEmpty">この端末に保存された口コミ下書きはまだありません。</p>
-  <div class="review-list" id="reviewList" hidden></div>
-  <h3 style="margin-top:26px">口コミ下書き（この端末に一時保存）</h3>
-  <form id="reviewForm">
+  <div id="guestEntry" hidden>
+  <h3 style="margin-top:26px">口コミを投稿</h3>
+  <form id="reviewForm" method="post" autocomplete="off">
     <input name="nickname" placeholder="ニックネーム" aria-label="ニックネーム" required maxlength="30">
     <select name="rating" aria-label="評価">
       <option value="5">★★★★★</option>
@@ -423,10 +421,12 @@
       <option value="1">★</option>
     </select>
     <textarea name="body" placeholder="口コミをご入力ください" aria-label="口コミをご入力ください" required maxlength="1000" rows="3"></textarea>
-    <button class="btn" type="submit">保存</button>
-    <p class="note">入力した口コミは外部に公開されず、この端末にのみ一時保存されます。</p>
-    <output id="reviewStatus" class="note"></output>
+    <input name="website" tabindex="-1" aria-hidden="true" autocomplete="off" class="guest-trap">
+    <label class="note"><input type="checkbox" name="consent" required> 承認後にニックネーム・評価・口コミを公開することに同意します。個人情報は入力しないでください。</label>
+    <button class="btn" type="submit">投稿</button>
+    <output id="reviewStatus" role="status" class="note"></output>
   </form>
+  </div>
 </section>
 
 <section id="news">
@@ -457,7 +457,7 @@
 </main>
 
 <footer id="footer">蓮山洞 アウディ歌広場 · 釜山広域市蓮堤区盤松路32-8 ウソンビル1階（ハンチャン情報タウン隣）<br>© 2026 Audi Karaoke. All rights reserved.
-  <a style="display:block;text-align:right;padding:12px" href="https://github.com/jeonyechu/audi-karaoke/edit/main/data/reviews.json" target="_blank" rel="noopener noreferrer" lang="ja">口コミ管理 ↗</a>
+  <a id="reviewAdmin" hidden target="_blank" rel="noopener noreferrer" lang="ja">口コミ管理 ↗</a>
 </footer>
 
 <div class="dock">
@@ -474,6 +474,7 @@
 </dialog>
 
 <script>window.AUDI_CONFIG = {
+  "reviewMessages": ["受付完了。承認後に公開されます。", "内容と接続を確認してください。", "すでに送信済みです。", "1時間後に再度お試しください。"],
   "language": "ja",
   "languageUrls": {
     "ko": "../",

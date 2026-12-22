@@ -204,7 +204,6 @@
   ]
 }
 </script>
-<script src="../assets/js/audi.js" defer></script>
 </head>
 <body data-reviews-path="../data/reviews.json">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -410,10 +409,9 @@
     </div>
   </div>
   <!-- regular-reviews:end -->
-  <p id="reviewEmpty">本设备尚未保存评价草稿。</p>
-  <div class="review-list" id="reviewList" hidden></div>
-  <h3 style="margin-top:26px">填写评价草稿（仅临时保存在本设备）</h3>
-  <form id="reviewForm">
+  <div id="guestEntry" hidden>
+  <h3 style="margin-top:26px">撰写评价</h3>
+  <form id="reviewForm" method="post" autocomplete="off">
     <input name="nickname" placeholder="昵称" aria-label="昵称" required maxlength="30">
     <select name="rating" aria-label="评分">
       <option value="5">★★★★★</option>
@@ -423,10 +421,12 @@
       <option value="1">★</option>
     </select>
     <textarea name="body" placeholder="请输入您的评价" aria-label="请输入您的评价" required maxlength="1000" rows="3"></textarea>
-    <button class="btn" type="submit">保存</button>
-    <p class="note">填写的评价不会对外发布，仅临时保存在本设备。</p>
-    <output id="reviewStatus" class="note"></output>
+    <input name="website" tabindex="-1" aria-hidden="true" autocomplete="off" class="guest-trap">
+    <label class="note"><input type="checkbox" name="consent" required> 同意审核通过后公开昵称、评分和评价。请勿填写个人信息。</label>
+    <button class="btn" type="submit">提交</button>
+    <output id="reviewStatus" role="status" class="note"></output>
   </form>
+  </div>
 </section>
 
 <section id="news">
@@ -457,7 +457,7 @@
 </main>
 
 <footer id="footer">莲山洞 奥迪KTV · 釜山广域市莲堤区盘松路32-8 友成大厦（우성빌딩）1楼（韩昌信息城旁）<br>© 2026 Audi Karaoke. All rights reserved.
-  <a style="display:block;text-align:right;padding:12px" href="https://github.com/jeonyechu/audi-karaoke/edit/main/data/reviews.json" target="_blank" rel="noopener noreferrer" lang="zh">管理评价 ↗</a>
+  <a id="reviewAdmin" hidden target="_blank" rel="noopener noreferrer" lang="zh">管理评价 ↗</a>
 </footer>
 
 <div class="dock">
@@ -474,6 +474,7 @@
 </dialog>
 
 <script>window.AUDI_CONFIG = {
+  "reviewMessages": ["已提交，审核通过后将公开。", "请检查内容和网络连接。", "已提交过此评价。", "提交次数过多，请一小时后重试。"],
   "language": "zh",
   "languageUrls": {
     "ko": "../",

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>방문후기 관리 · 아우디 노래방</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="admin.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <small>AUDI KARAOKE</small>
+      <h1>방문후기 관리</h1>
+      <button id="logout" hidden>로그아웃</button>
+    </header>
+    <form id="login" method="post">
+      <label
+        >관리자 비밀번호<input
+          type="password"
+          autocomplete="current-password"
+          id="password"
+          required
+          maxlength="256" /></label
+      ><button class="gold">로그인</button>
+    </form>
+    <output role="status"></output>
+    <main hidden>
+      <nav>
+        <button data-filter="pending">승인 대기</button
+        ><button data-filter="published">공개</button
+        ><button data-filter="hidden">비공개</button>
+      </nav>
+      <section></section>
+      <footer>
+        <button id="prev">이전</button><button id="next">다음</button>
+      </footer>
+    </main>
+  </body>
+</html>
