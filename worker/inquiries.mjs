@@ -201,14 +201,14 @@ export async function publicInquiry(req, env, path, input) {
     if (result.meta.changes) return { id };
     return (await replay()) || fail(409);
   }
-  if (path === "/api/inquiries/lookup" || path === "/api/inquiries/delete") {
+  if (path === "/api/inquiries/lookup" || path === "/api/inquiries/delete" || path === "/api/inquiries/edit") {
     await rate(env, req, "lookup", 15, 900000);
     const id = clean(input.id, 36),
       password = clean(input.password, 128);
     if (!/^[0-9a-f-]{36}$/.test(id)) fail(404);
     const row = await sql(
       env,
-      `SELECT body,${visibleReply},password_hash,state,created,${statusSQL} FROM inquiries WHERE id=?`,
+      `SELECT nickname,body,phone,wants_call,wants_sms,wants_board,version,${visibleReply},password_hash,state,created,${statusSQL} FROM inquiries WHERE id=?`,
       id,
     ).first();
     if (!row?.password_hash) fail(404);
@@ -220,6 +220,26 @@ export async function publicInquiry(req, env, path, input) {
       !crypto.subtle.timingSafeEqual(enc.encode(actual), enc.encode(expected))
     )
       fail(401);
+    if (path === "/api/inquiries/edit") {
+      const nickname = clean(input.nickname, 30);
+      const body = clean(input.body, 2000);
+      if (!Number.isSafeInteger(input.version) || input.version < 1) fail(400);
+      const normalize = (s) => s.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
+      const fingerprint = await sha(JSON.stringify([
+        env.PASSWORD_HASH, normalize(nickname), normalize(body),
+        row.phone?.replace(/\D/g, ""), !!row.wants_call, !!row.wants_sms, !!row.wants_board,
+      ]));
+      const result = await sql(env,
+        `UPDATE inquiries SET nickname=?,body=?,fingerprint=?,updated=?,version=version+1
+         WHERE id=? AND password_hash=? AND version=?
+         AND NOT EXISTS (SELECT 1 FROM inquiries other WHERE other.id<>? AND other.fingerprint=? AND other.created>?)`,
+        nickname, body, fingerprint, now, id, row.password_hash, input.version,
+        id, fingerprint, now - 120000,
+      ).run();
+      if (!result.meta.changes) fail(409);
+      await sql(env, "DELETE FROM inquiry_limits WHERE post=?", id).run();
+      return { updated: true };
+    }
     if (path === "/api/inquiries/delete") {
       const deleted = await sql(env, "DELETE FROM inquiries WHERE id=? AND password_hash=?", id, row.password_hash).run();
       if (!deleted.meta.changes) fail(404);
@@ -228,6 +248,8 @@ export async function publicInquiry(req, env, path, input) {
     }
     await sql(env, "DELETE FROM inquiry_limits WHERE post=?", id).run();
     return {
+      nickname: row.nickname,
+      version: row.version,
       body: row.body,
       reply: row.status === "answered" ? row.reply : null,
       state: row.state,

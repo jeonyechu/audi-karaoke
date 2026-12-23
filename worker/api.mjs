@@ -265,7 +265,7 @@ export default {
       Vary: "Origin",
       "X-Content-Type-Options": "nosniff",
     });
-    if (["/api/inquiries/create", "/api/inquiries/lookup", "/api/inquiries/delete", "/api/inquiries/list"].includes(url.pathname)) {
+    if (["/api/inquiries/create", "/api/inquiries/lookup", "/api/inquiries/delete", "/api/inquiries/edit", "/api/inquiries/list"].includes(url.pathname)) {
       if (origin !== env.SITE && origin !== url.origin) return new Response(null, {status:403});
       headers.set("Access-Control-Allow-Origin", origin);
       headers.set("Access-Control-Allow-Methods", "POST, OPTIONS");

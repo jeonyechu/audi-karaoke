@@ -187,6 +187,18 @@
   words.en.listNotice += " Open your post to delete it.";
   words.ja.listNotice += " 自分の投稿を開くと削除できます。";
   words.zh.listNotice += " 打开自己的帖子后可以删除。";
+  const editWords = {
+    ko: ["수정하기", "이름 또는 닉네임", "문의 내용", "기존 답변은 유지됩니다. 저장하려면 비밀번호를 다시 입력해 주세요.", "비밀번호", "수정 저장", "취소", "문의가 수정되었습니다.", "다른 변경 사항이 있거나 같은 문의가 있습니다. 목록을 다시 확인해 주세요."],
+    en: ["Edit inquiry", "Name or nickname", "Inquiry", "Existing replies are kept. Enter your password again to save.", "Password", "Save changes", "Cancel", "Inquiry updated.", "The inquiry changed or a duplicate exists. Refresh the list."],
+    ja: ["修正する", "名前またはニックネーム", "問い合わせ内容", "既存の返信は保持されます。保存時にパスワードを再入力してください。", "パスワード", "変更を保存", "キャンセル", "問い合わせを修正しました。", "変更または重複があります。一覧を確認してください。"],
+    zh: ["修改咨询", "姓名或昵称", "咨询内容", "现有回复将保留。保存时请再次输入密码。", "密码", "保存修改", "取消", "咨询已修改。", "咨询已变更或存在重复，请刷新列表。"]
+  };
+  for (const [language, labels] of Object.entries(editWords)) {
+    const keys = ["editStart", "editNameLabel", "editBodyLabel", "editNote", "editPasswordLabel", "editSave", "editCancel"];
+    keys.forEach((key, i) => { words[language][key] = labels[i]; });
+    words[language].editSuccess = labels[7];
+    words[language].editConflict = labels[8];
+  }
   const lang = new URLSearchParams(location.search).get("lang");
   const key = Object.hasOwn(words, lang) ? lang : "ko",
     w = words[key];
@@ -226,12 +238,14 @@
   $("searchBtn").textContent = sl[2];
   $("clearSearch").textContent = sl[3];
   const origin = "https://audi-manager.younhee123451.workers.dev";
+  let originalEdit = null;
   let requestKey = crypto.randomUUID(),
     viewVersion = 0,
     offset = 0,
     selected = "",
     search = "",
-    listRequest = 0;
+    listRequest = 0,
+    editVersion = null;
   async function post(path, data) {
     const r = await fetch(origin + "/api/inquiries/" + path, {
       method: "POST",
@@ -260,6 +274,10 @@
       (id) => ($(id).hidden = id !== view),
     );
     $("status").textContent = "";
+    $("editStart").hidden = true;
+    $("editInquiry").hidden = true;
+    $("editInquiry").reset();
+    editVersion = null;
     $("deleteStart").hidden = true;
     $("deleteInquiry").hidden = true;
     $("deleteInquiry").reset();
@@ -427,6 +445,11 @@
         r.reply || (r.status === "handled" ? "" : w.waiting);
       $("answer").hidden = false;
       $("lookup").hidden = true;
+      editVersion = r.version;
+      originalEdit = { nickname: r.nickname || "", body: r.body };
+      $("editNickname").value = r.nickname || "";
+      $("editBody").value = r.body;
+      $("editStart").hidden = !Number.isSafeInteger(editVersion);
       $("deleteStart").hidden = false;
       $("lookupPassword").value = "";
       $("answer").focus();
@@ -439,7 +462,50 @@
       $("lookupBtn").disabled = false;
     }
   };
+  $("editStart").onclick = () => {
+    $("answer").hidden = true;
+    $("editStart").hidden = $("deleteStart").hidden = true;
+    $("editInquiry").hidden = false;
+    if (originalEdit) {
+      $("editNickname").value = originalEdit.nickname;
+      $("editBody").value = originalEdit.body;
+    }
+    $("editNickname").focus();
+  };
+  $("editCancel").onclick = () => {
+    $("editPassword").value = "";
+    $("editInquiry").hidden = true;
+    $("answer").hidden = false;
+    $("editStart").hidden = $("deleteStart").hidden = false;
+    $("editStart").focus();
+  };
+  $("editInquiry").onsubmit = async (e) => {
+    e.preventDefault();
+    if ($("editSave").disabled || !selected || !Number.isSafeInteger(editVersion)) return;
+    const view = viewVersion;
+    $("editSave").disabled = $("editCancel").disabled = true;
+    $("status").textContent = "";
+    try {
+      await post("edit", {
+        id: selected, version: editVersion, password: $("editPassword").value,
+        nickname: $("editNickname").value, body: $("editBody").value
+      });
+      if (view !== viewVersion) return;
+      selected = "";
+      offset = 0;
+      await list(w.editSuccess);
+    } catch (err) {
+      if (view === viewVersion) {
+        $("status").textContent = err.status === 409 ? w.editConflict : message(err);
+        $("editPassword").value = "";
+        $("editPassword").focus();
+      }
+    } finally {
+      $("editSave").disabled = $("editCancel").disabled = false;
+    }
+  };
   $("deleteStart").onclick = () => {
+    $("editStart").hidden = true;
     $("deleteStart").hidden = true;
     $("deleteInquiry").hidden = false;
     $("deletePassword").focus();
@@ -448,6 +514,7 @@
     $("deleteInquiry").reset();
     $("deleteInquiry").hidden = true;
     $("deleteStart").hidden = false;
+    $("editStart").hidden = !Number.isSafeInteger(editVersion);
     $("deleteStart").focus();
   };
   $("deleteInquiry").onsubmit = async (e) => {

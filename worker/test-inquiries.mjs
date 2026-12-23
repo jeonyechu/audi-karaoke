@@ -134,3 +134,23 @@ assert.equal((await remove("1234")).status,200);
 assert.equal((await request("/api/inquiries/lookup",{id:ownId,password:"1234"})).status,404);
 assert.equal((await remove("1234")).status,404);
 console.log("PASS author deletion, password and origin protection");
+
+// Author edits require a password and the current version.
+db.exec("DELETE FROM attempts; DELETE FROM inquiry_limits;");
+const editCreated=await request("/api/inquiries/create",{nickname:"수정작성자",body:"처음 문의",board:true,password:"1234",consent:true,listConsent:true});
+assert.equal(editCreated.status,200);
+const editId=(await editCreated.json()).id;
+const opened=await (await request("/api/inquiries/lookup",{id:editId,password:"1234"})).json();
+assert.equal(opened.nickname,"수정작성자");
+assert.equal(opened.version,1);
+const edit=(extra={})=>request("/api/inquiries/edit",{id:editId,password:"1234",version:1,nickname:"수정작성자",body:"바뀐 문의",...extra});
+assert.equal((await edit({password:"wrong"})).status,401);
+assert.equal((await request("/api/inquiries/edit",{id:editId,password:"1234",version:1,nickname:"수정작성자",body:"바뀐 문의"},null,"https://evil.example")).status,403);
+assert.equal((await edit({body:""})).status,400);
+assert.equal((await edit()).status,200);
+assert.equal((await edit()).status,409);
+const changed=await (await request("/api/inquiries/lookup",{id:editId,password:"1234"})).json();
+assert.equal(changed.body,"바뀐 문의");
+assert.equal(changed.version,2);
+assert.equal((await request("/api/inquiries/create",{nickname:"수정작성자",body:"바뀐 문의",board:true,password:"1234",consent:true,listConsent:true})).status,409);
+console.log("PASS author editing, version conflicts and duplicate protection");
