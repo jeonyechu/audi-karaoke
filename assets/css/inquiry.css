@@ -53,3 +53,17 @@
 .inquiry-page #selectedName {overflow-wrap:anywhere}
 /* Focus moves between forms immediately, including after a search. */
 html:has(.inquiry-page) {scroll-behavior:auto}
+
+/* Keep inquiry actions together at every screen width. */
+.inquiry-actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+.inquiry-actions button {
+  min-width: 0;
+  padding: 9px 4px;
+  overflow-wrap: anywhere;
+}
