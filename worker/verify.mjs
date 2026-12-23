@@ -2,14 +2,8 @@
 import { randomUUID } from "node:crypto";
 import { setTimeout as pause } from "node:timers/promises";
 const url = process.argv[2];
-if (
-  !/^https:\/\/audi-manager\.[a-z0-9-]+\.workers\.dev$/.test(url) &&
-  url !== "http://127.0.0.1:8765"
-)
-  throw Error("Worker URL 오류");
-const website = url.startsWith("https:")
-  ? "https://jeonyechu.github.io"
-  : "http://127.0.0.1:8764";
+if (url !== "http://127.0.0.1:8765") throw Error("Worker URL 오류");
+const website = "http://127.0.0.1:8764";
 let password = "",
   cookie = "";
 for await (const chunk of process.stdin) password += chunk;
@@ -47,6 +41,10 @@ for (let i = 0; i < 6; i++) {
 password = "";
 let row;
 try {
+  const feed = await call("reviews?limit=20", undefined, website);
+  if (!Array.isArray(feed.reviews)) throw Error("후기 응답 형식 오류");
+  const board = await call("inquiries/list", { offset: 0 }, website);
+  if (!Array.isArray(board.rows)) throw Error("문의 목록 형식 오류");
   await call(
     "reviews",
     { author: "연결 점검", rating: 3, text: probe, consent: true },

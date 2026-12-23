@@ -34,6 +34,9 @@ let guestHeaders={Origin:env.SITE,'Content-Type':'application/json; charset=utf-
 assert.equal((await request('/api/reviews',{method:'POST',headers:guestHeaders,body:{author:'guest',rating:4,text:'normal',consent:true}})).status,200);
 assert.equal((await request('/api/reviews',{method:'POST',headers:guestHeaders,body:'x'.repeat(12001)})).status,413);
 for(let i=0;i<125;i++) sql.prepare("INSERT INTO guest_reviews(id,author,rating,body,state,created) VALUES (?,?,5,?,'published',?)").run('id'+String(i).padStart(3,'0'),'a','review '+i,1234);
+assert.equal((await post("/api/edit",{...row,version:row.version+1,author:"a",rating:5,text:"NORMAL"},cookie)).status,409);
+assert.equal((await post("/api/delete",{id:"absent",version:1},cookie)).status,404);
+assert.equal((await (await post("/api/list",{state:"published"},cookie)).json())[1].id,"id124");
 let cursor=null, count=0, seen=new Set();
 do {
  let r=await request('/api/reviews?limit=20'+(cursor?'&cursor='+encodeURIComponent(cursor):''));
@@ -46,3 +49,4 @@ assert.equal((await request('/api/reviews?limit=20&cursor=invalid')).status,400)
 assert.equal((await post('/api/logout',{},cookie)).status,200);
 assert.equal((await (await request('/api/session',{headers:{Cookie:cookie}})).json()).authenticated,false);
 console.log('PASS: pagination 126, duplicates, fingerprint, body limits, session, logout');
+assert.equal((await request('/api/reviews',{headers:{Origin:'http://127.0.0.1:8764'}})).status,403);

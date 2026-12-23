@@ -5,7 +5,10 @@ import { readFileSync } from "node:fs";
 import api from "./api.mjs";
 if (!crypto.subtle.timingSafeEqual) crypto.subtle.timingSafeEqual = (a,b) => a.byteLength === b.byteLength && timingSafeEqual(a,b);
 const db = new DatabaseSync(":memory:");
-for (const file of ["schema.sql","inquiries.sql","inquiry-board.sql"]) db.exec(readFileSync(new URL(file,import.meta.url),"utf8"));
+for (const file of ["schema.sql","inquiries.sql"]) db.exec(readFileSync(new URL(file,import.meta.url),"utf8"));
+import {missingColumns} from './columns.mjs';
+db.exec(missingColumns(new Set()).join(' '));
+db.exec(readFileSync(new URL('inquiry-board.sql',import.meta.url),'utf8'));
 const DB = {
   prepare(q) {
     let args = [];
@@ -47,7 +50,7 @@ assert.equal((await request("/api/inquiries/create",{nickname:"짧음",body:"테
 assert.equal("body" in publicList.rows[0],false);
 assert.equal("phone" in publicList.rows[0],false);
 assert.equal("password_hash" in publicList.rows[0],false);
-assert.equal((await request("/api/inquiries/lookup",{id,password:"wrongpass"})).status,404);
+assert.equal((await request("/api/inquiries/lookup",{id,password:"wrongpass"})).status,401);
 assert.equal((await request("/api/inquiries/admin/list",{},null,"https://worker.example")).status,401);
 const login = await request("/api/login",{password:pass},null,"https://worker.example");
 assert.equal(login.status,200);
@@ -56,10 +59,47 @@ const list = await request("/api/inquiries/admin/list",{},cookie,"https://worker
 const rows = await list.json();
 assert.equal(rows.find(r=>r.id===id).phone,"010-1234-5678");
 assert.equal("password_hash" in rows[0],false);
-assert.equal((await request("/api/inquiries/admin/reply",{id,reply:"확인했습니다."},cookie,"https://worker.example")).status,200);
+assert.equal((await request("/api/inquiries/admin/reply",{id,version:1,reply:"확인했습니다."},cookie,"https://worker.example")).status,200);
 const answer = await (await request("/api/inquiries/lookup",{id,password:"abcdefgh"})).json();
 assert.equal(answer.reply,"확인했습니다.");
 assert.equal("phone" in answer,false);
-assert.equal((await request("/api/inquiries/admin/delete",{id},cookie,"https://worker.example")).status,200);
+assert.equal((await request("/api/inquiries/admin/delete",{id,version:2},cookie,"https://worker.example")).status,200);
 assert.equal((await request("/api/inquiries/lookup",{id,password:"abcdefgh"})).status,404);
 console.log("Inquiry integration tests passed");
+assert.equal((await request('/api/inquiries/list',{},null,'http://localhost:8080')).status,403);
+const clock=Date.now();
+let elapsed=0;
+Date.now=()=>clock+elapsed;
+const lookup=password=>request('/api/inquiries/lookup',{id:shortId,password});
+for(let i=0;i<3;i++) assert.equal((await lookup('wrong')).status,401);
+for(const delay of [2000,4000,8000]){
+ elapsed+=delay-1;
+ assert.equal((await lookup('1234')).status,429);
+ elapsed++;
+ assert.equal((await lookup('wrong')).status,401);
+}
+elapsed=900001;
+assert.equal((await lookup('1234')).status,200);
+assert.equal((await request('/api/inquiries/create',{nickname:"짧은암호",body:"테스트",board:true,password:"1234",consent:true,listConsent:true})).status,200);
+console.log('PASS progressive delay, expiry, repeat and CORS');
+// Legacy contact-only replies must not leak through either view.
+db.prepare("UPDATE inquiries SET wants_board=0,wants_sms=1,reply='legacy',state='handled' WHERE id=?").run(shortId);
+const legacy=await (await lookup('1234')).json();
+assert.equal(legacy.status,'handled');
+assert.equal(legacy.reply,null);
+const adminRows=await (await request('/api/inquiries/admin/list',{},cookie,'https://worker.example')).json();
+assert.equal(adminRows.find(r=>r.id===shortId).reply,null);
+const update=()=>request('/api/inquiries/admin/handled',{id:shortId,version:1},cookie,'https://worker.example');
+assert.deepEqual((await Promise.all([update(),update()])).map(r=>r.status).sort(),[200,409]);
+console.log('PASS legacy handling and concurrent version check');
+db.exec("INSERT INTO attempts VALUES ('expired',1,1)");
+for(let i=0;i<15;i++) {
+ const response=await request('/api/inquiries/lookup',{id:shortId,password:'1234'});
+ if(response.status===429) break;
+ assert.equal(response.status,200);
+}
+assert.equal((await lookup('1234')).status,429);
+elapsed+=900001;
+assert.equal((await lookup('1234')).status,200);
+assert.equal(db.prepare("SELECT count(*) AS n FROM attempts WHERE expiry<=?").get(Date.now()).n,0);
+console.log('PASS IP limit, reset and cleanup');

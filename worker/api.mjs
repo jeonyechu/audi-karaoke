@@ -219,7 +219,7 @@ async function handle(req, env, path, headers) {
         ? input.offset
         : 0;
     return query(
-      "SELECT id,author,rating,body AS text,created,version FROM guest_reviews WHERE state=? ORDER BY created DESC LIMIT 21 OFFSET ?",
+      "SELECT id,author,rating,body AS text,created,version FROM guest_reviews WHERE state=? ORDER BY created DESC,id DESC LIMIT 21 OFFSET ?",
       input.state,
       offset,
     );
@@ -231,9 +231,10 @@ async function handle(req, env, path, headers) {
     change = db("DELETE FROM guest_reviews WHERE id=? AND version=?", ...ref);
   else if (path === "/api/edit") {
     const [author, rating, body] = fields();
+    const fp = await fingerprintOf(body);
     change = db(
-      "UPDATE guest_reviews SET author=?,rating=?,body=?,fingerprint=?,version=version+1 WHERE id=? AND version=?",
-      author, rating, body, await fingerprintOf(body), ...ref
+      "UPDATE guest_reviews SET author=?,rating=?,body=?,fingerprint=?,version=version+1 WHERE id=? AND version=? AND NOT EXISTS (SELECT 1 FROM guest_reviews WHERE id<>? AND fingerprint=? AND created>?)",
+      author, rating, body, fp, ...ref,ref[0],fp,now-86400000
     );
   }
   else if (path === "/api/publish" || path === "/api/hide")
@@ -243,7 +244,12 @@ async function handle(req, env, path, headers) {
       ...ref,
     );
   else reject(404);
-  if (!(await change.run()).meta.changes) reject(409);
+  if (!(await change.run()).meta.changes) {
+    const current=await db("SELECT version FROM guest_reviews WHERE id=?",ref[0]).first();
+    if (!current) reject(404);
+    if(path==="/api/edit"&&current.version===input.version)throw Object.assign(Error(),{status:409,code:"duplicate"});
+    reject(409);
+  }
   return {};
 }
 export default {
@@ -277,7 +283,6 @@ export default {
       !(
         guest &&
         (origin === env.SITE ||
-          origin === "http://127.0.0.1:8764" ||
           (!origin && req.method === "GET"))
       )
     )
@@ -295,7 +300,7 @@ export default {
       });
     } catch (e) {
       return Response.json(
-        { error: true },
+        { error: true, code: e.code==="duplicate"?"duplicate":undefined },
         { headers, status: e.status || 500 },
       );
     }

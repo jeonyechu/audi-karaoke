@@ -5,14 +5,20 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>아우디 문의 게시판</title>
-  <link rel="stylesheet" href="assets/css/audi.css?v=mobile-spacing-1">
-  <link rel="stylesheet" href="assets/css/inquiry.css?v=4">
-  <script src="assets/js/inquiry.js?v=3" defer></script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="연산동 아우디 노래방 · 문의 게시판">
+  <meta property="og:description" content="예약과 이용 안내를 문의하고 비밀번호로 내 글을 확인하세요.">
+  <meta property="og:url" content="https://jeonyechu.github.io/audi-karaoke/inquiry-board.html">
+  <meta property="og:image" content="https://jeonyechu.github.io/audi-karaoke/assets/images/audi-share-v3.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/css/audi.css?v=board-20261223-1">
+  <link rel="stylesheet" href="assets/css/inquiry.css?v=board-20261223-1">
+  <script src="assets/js/inquiry.js?v=board-20261223-1" defer></script>
 </head>
 <body>
   <main class="inquiry-page">
     <a id="back" href="./">← 홈페이지로</a>
-    <h1 id="title">아우디 문의 게시판</h1>
+    <h1 id="title" tabindex="-1">아우디 문의 게시판</h1>
     <div id="boardList">
       <p id="listNotice">닉네임·작성일·답변 상태가 목록에 표시됩니다. 내용은 비밀번호로 확인하세요.</p>
       <button id="write" class="btn" type="button">＋ 문의 작성</button>
@@ -23,7 +29,8 @@
       <div id="rows" aria-live="polite"></div>
       <div class="board-pages"><button id="prev" type="button" hidden>이전</button><button id="next" type="button" hidden>다음</button></div>
     </div>
-    <form id="inquiryForm" hidden>
+    <form id="inquiryForm" hidden method="post">
+      <input class="inquiry-trap" id="website" name="website" tabindex="-1" aria-hidden="true" autocomplete="off">
       <h2 id="writeTitle">문의 작성</h2>
       <label><span id="nicknameLabel">이름 또는 닉네임</span><input id="nickname" maxlength="30" required autocomplete="off"></label>
       <label><span id="bodyLabel">문의 내용</span><textarea id="body" required maxlength="2000" rows="6"></textarea></label>
@@ -46,7 +53,7 @@
         <label><span id="lookupPasswordLabel">비밀번호</span><input id="lookupPassword" type="password" required autocomplete="current-password" maxlength="128"></label>
         <button class="btn" type="submit" id="lookupBtn">게시글 확인</button>
       </form>
-      <div id="answer" hidden><h3 id="questionTitle">내 문의</h3><p id="questionText"></p><h3 id="answerTitle">답변</h3><p id="answerText"></p></div>
+      <div id="answer" tabindex="-1" hidden><h3 id="questionTitle">내 문의</h3><p id="questionText"></p><h3 id="answerTitle">답변</h3><p id="answerText"></p></div>
       <button id="returnList" type="button">목록으로</button>
     </div>
     <p id="status" role="status" aria-live="polite"></p>

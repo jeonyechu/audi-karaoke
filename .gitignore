@@ -3,3 +3,5 @@
 .wrangler/
 node_modules/
 worker/preview/
+_site/
+__pycache__/

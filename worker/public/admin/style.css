@@ -128,11 +128,9 @@ footer {
 
 #manualReview { margin: 14px 0; max-width: none; }
 #manualReview[hidden] { display: none; }
-#manualReview input[type="checkbox"] { display: inline-block; width: auto; min-height: auto; margin: 0 6px 0 0; }
 
 [hidden] { display: none !important; }
 
-.remember input { display: inline-block; width: auto; min-height: auto; margin: 0 6px 0 0; }
 
 output:not(:empty) {
   position: fixed;
@@ -153,3 +151,21 @@ nav { top: 0; z-index: 3; }
 #inquiryRows article { display:block; }
 #inquiryRows a { color:var(--gold); padding:10px 4px; }
 
+
+/* Keep native checkbox semantics, including high contrast mode. */
+@media (forced-colors:none) {
+  input[type=checkbox] {
+    appearance:none;display:inline-grid;place-content:center;vertical-align:middle;
+    width:19px;height:19px;min-height:0;padding:0;border:1px solid var(--gold);
+    border-radius:4px;background:#151016;cursor:pointer;
+  }
+  input[type=checkbox]:checked {background:var(--gold)}
+  input[type=checkbox]:checked::after {
+    content:"";width:5px;height:10px;border:solid #151016;
+    border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg);
+  }
+  input[type=checkbox]:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+}
+#manualReview input[type=checkbox],.remember input{margin:0 6px 0 0;width:19px;min-height:0}
+#login small{display:block;line-height:1.55}
+#inquiryRows article{width:100%;min-width:0}

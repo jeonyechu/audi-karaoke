@@ -172,3 +172,22 @@ footer a{color:#f3d59b}
   section{padding-inline:22px}
   section > p{line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
 }
+
+/* Keep native checkbox semantics, including high contrast mode. */
+@media (forced-colors:none) {
+  input[type=checkbox] {
+    appearance:none;display:inline-grid;place-content:center;vertical-align:middle;
+    width:19px;height:19px;min-height:0;padding:0;border:1px solid var(--gold);
+    border-radius:4px;background:#151016;cursor:pointer;
+  }
+  input[type=checkbox]:checked {background:var(--gold)}
+  input[type=checkbox]:checked::after {
+    content:"";width:5px;height:10px;border:solid #151016;
+    border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg);
+  }
+  input[type=checkbox]:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+}
+@media(max-width:520px){
+  html:lang(ja) .dock{align-items:stretch;gap:5px;padding-inline:8px}
+  html:lang(ja) .dock a{min-width:0;padding:8px 3px;line-height:1.35;font-size:13px;text-align:center;min-height:54px;text-wrap:balance}
+}

@@ -47,3 +47,9 @@
 .inquiry-page .board-row { padding:12px 14px; text-align:left; }
 .inquiry-page .board-search > div { flex-wrap:wrap; }
 .inquiry-page .board-search input:not([type=checkbox]) { flex:1 1 110px; }
+
+.inquiry-page #lookup {margin:0; padding:0; border:0; background:transparent}
+.inquiry-page .inquiry-trap {position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.inquiry-page #selectedName {overflow-wrap:anywhere}
+/* Focus moves between forms immediately, including after a search. */
+html:has(.inquiry-page) {scroll-behavior:auto}

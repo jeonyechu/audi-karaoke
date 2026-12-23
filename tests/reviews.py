@@ -21,13 +21,21 @@ with tempfile.TemporaryDirectory() as tmp:
         return [wrangler,*args,'--local','--persist-to',tmp+'/db']
     for sql in ['schema.sql',tmp+'/seed.sql',tmp+'/seed.sql']:
         subprocess.run(wr('d1','execute','audi-admin','--file',sql),cwd=root/'worker',check=True,stdout=subprocess.DEVNULL)
+    env=dict(os.environ,WRANGLER=wrangler)
+    for _ in range(2):
+        subprocess.run(['node','worker/migrate.mjs','--local',tmp+'/db'],env=env,check=True,cwd=root)
+    seed="INSERT INTO inquiries(id,body,wants_call,created,updated) VALUES "+','.join(f"('{i:036d}','legacy{i}',1,{-i},{-i})" for i in range(1,21))
+    subprocess.run(wr('d1','execute','audi-admin','--command',seed),cwd=root/'worker',check=True,stdout=subprocess.DEVNULL)
     folder=folder/"public";folder.mkdir()
-    for part in ['assets','data','index.html','en','ja','zh']:
+    for part in ['assets','data','index.html','en','ja','zh','inquiry-board.html','inquiry.html']:
         (shutil.copytree if (root/part).is_dir() else shutil.copy)(root/part,folder/part)
     js=folder/'assets/js/audi.js'
-    js.write_text(js.read_text().replace("var reviewOrigin = '';","var reviewOrigin = '"+worker+"';"))
+    for js in (js,folder/'assets/js/inquiry.js'):
+        src=js.read_text()
+        assert 'https://audi-manager.younhee123451.workers.dev' in src
+        js.write_text(src.replace('https://audi-manager.younhee123451.workers.dev',worker))
     web=subprocess.Popen(['python','-m','http.server','8764','--bind','127.0.0.1'],cwd=folder,stderr=subprocess.DEVNULL)
-    dev=subprocess.Popen(wr('dev','--port','8765','--env-file',tmp+'/local.env'),cwd=root/'worker',start_new_session=True,stdout=subprocess.DEVNULL)
+    dev=subprocess.Popen(wr('dev','--var','SITE:'+site,'--port','8765','--env-file',tmp+'/local.env'),cwd=root/'worker',start_new_session=True,stdout=subprocess.DEVNULL)
     try:
         for i in range(50):
             try:
@@ -85,7 +93,7 @@ with tempfile.TemporaryDirectory() as tmp:
             def click(s):
                 admin.get_by_role('button',name=s,exact=True).first.click()
             click('수정')
-            admin.fill('textarea','수정된 후기')
+            admin.fill('article textarea','수정된 후기')
             click('수정 저장')
             admin.get_by_text('수정된 후기').wait_for()
             assert session('publish',original)[0]==409
@@ -105,6 +113,8 @@ with tempfile.TemporaryDirectory() as tmp:
             click('삭제')
             admin.get_by_text('삭제 완료').wait_for()
             assert session('list',{'state':'hidden'})[1]==[]
+            from board import run_board
+            run_board(ctx,p,admin,session,post,click,site,worker)
             click('로그아웃')
             admin.get_by_text('로그아웃했습니다.').wait_for()
             assert post('list',{}).status==401
