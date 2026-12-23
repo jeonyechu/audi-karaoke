@@ -10,10 +10,18 @@
   <meta property="og:description" content="예약과 이용 안내를 문의하고 비밀번호로 내 글을 확인하세요.">
   <meta property="og:url" content="https://jeonyechu.github.io/audi-karaoke/inquiry-board.html">
   <meta property="og:image" content="https://jeonyechu.github.io/audi-karaoke/assets/images/audi-share-v3.jpg">
+  <meta name="description" content="아우디 노래방 예약과 이용 안내 문의를 남기고 비밀번호로 내 글을 확인하세요.">
+  <meta property="og:site_name" content="연산동 아우디 노래방">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:image:alt" content="연산동 아우디 노래방">
+  <meta name="twitter:title" content="연산동 아우디 노래방 · 문의 게시판">
+  <meta name="twitter:description" content="예약과 이용 안내를 문의하고 비밀번호로 내 글을 확인하세요.">
+  <meta name="twitter:image" content="https://jeonyechu.github.io/audi-karaoke/assets/images/audi-share-v3.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/css/audi.css?v=board-20261223-1">
+  <link rel="stylesheet" href="assets/css/audi.css?v=layout-20261224-1">
   <link rel="stylesheet" href="assets/css/inquiry.css?v=board-20261223-1">
-  <script src="assets/js/inquiry.js?v=retention-board-20261223-1" defer></script>
+  <script src="assets/js/inquiry.js?v=delete-20261224-1" defer></script>
 </head>
 <body>
   <main class="inquiry-page">
@@ -54,6 +62,13 @@
         <button class="btn" type="submit" id="lookupBtn">게시글 확인</button>
       </form>
       <div id="answer" tabindex="-1" hidden><h3 id="questionTitle">내 문의</h3><p id="questionText"></p><h3 id="answerTitle">답변</h3><p id="answerText"></p></div>
+      <button id="deleteStart" type="button" hidden>내 문의 삭제</button>
+      <form id="deleteInquiry" hidden>
+        <p id="deleteWarning">삭제한 문의는 복구할 수 없습니다. 비밀번호를 다시 입력해 주세요.</p>
+        <label><span id="deletePasswordLabel">비밀번호</span><input id="deletePassword" type="password" required autocomplete="current-password" maxlength="128"></label>
+        <button class="btn" id="deleteConfirm" type="submit">영구 삭제</button>
+        <button id="deleteCancel" type="button">취소</button>
+      </form>
       <button id="returnList" type="button">목록으로</button>
     </div>
     <p id="status" role="status" aria-live="polite"></p>

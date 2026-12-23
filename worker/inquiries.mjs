@@ -201,7 +201,7 @@ export async function publicInquiry(req, env, path, input) {
     if (result.meta.changes) return { id };
     return (await replay()) || fail(409);
   }
-  if (path === "/api/inquiries/lookup") {
+  if (path === "/api/inquiries/lookup" || path === "/api/inquiries/delete") {
     await rate(env, req, "lookup", 15, 900000);
     const id = clean(input.id, 36),
       password = clean(input.password, 128);
@@ -220,6 +220,12 @@ export async function publicInquiry(req, env, path, input) {
       !crypto.subtle.timingSafeEqual(enc.encode(actual), enc.encode(expected))
     )
       fail(401);
+    if (path === "/api/inquiries/delete") {
+      const deleted = await sql(env, "DELETE FROM inquiries WHERE id=? AND password_hash=?", id, row.password_hash).run();
+      if (!deleted.meta.changes) fail(404);
+      await sql(env, "DELETE FROM inquiry_limits WHERE post=?", id).run();
+      return { deleted: true };
+    }
     await sql(env, "DELETE FROM inquiry_limits WHERE post=?", id).run();
     return {
       body: row.body,

@@ -185,3 +185,8 @@ footer a{color:#f3d59b}
   html:lang(ja) .dock{align-items:stretch;gap:5px;padding-inline:8px}
   html:lang(ja) .dock a{min-width:0;padding:8px 3px;line-height:1.35;font-size:13px;text-align:center;min-height:54px;text-wrap:balance}
 }
+
+/* Keep the form controls within narrow mobile layouts. */
+#reviewForm{grid-template-columns:minmax(0,1fr)}
+#reviewForm>*{min-width:0}
+#reviewForm input:not([type=checkbox]),#reviewForm select,#reviewForm textarea{min-width:0;max-width:100%;box-sizing:border-box}

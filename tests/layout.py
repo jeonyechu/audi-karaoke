@@ -34,6 +34,13 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
             p.set_viewport_size(dict(width=width,height=850))
             p.goto(base+('' if lang=='ko' else lang+'/'))
             fits()
+            if width == 320:
+                assert p.locator('#reviewForm').evaluate('''form => {
+                    const bounds = form.getBoundingClientRect();
+                    return [...form.querySelectorAll('input:not(.guest-trap),select,textarea')]
+                        .every(el => { const r = el.getBoundingClientRect();
+                            return r.left >= bounds.left - 1 && r.right <= bounds.right + 1; });
+                }'''), (lang, width, 'review form bounds')
             assert p.locator('#faq details').count()==9
             assert p.evaluate("""[...document.querySelectorAll('script[type="application/ld+json"]')].some(s=>JSON.parse(s.textContent).mainEntity?.length===9)""")
             assert p.locator('.faq-contact a').evaluate('a=>a.href')==base+'inquiry-board.html?lang='+lang
@@ -42,7 +49,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
                 assert len(heights)>=2 and min(heights)>0 and len(set(heights))==1,(lang,width,heights)
             p.goto(base+'inquiry-board.html?lang='+lang)
             fits()
-            assert p.locator('html').get_attribute('lang')==lang
+            assert p.locator('html').get_attribute('lang')==('zh-Hans' if lang=='zh' else lang)
             p.click('#write')
             fits()
             print('PASS',lang,width)

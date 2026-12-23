@@ -9,8 +9,7 @@
 <meta name="theme-color" content="#0f0c12">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-<link rel="preload" as="image" href="/audi-karaoke/assets/images/audi-hallway-ai.webp" type="image/webp">
-<link rel="stylesheet" href="/audi-karaoke/assets/css/audi.css?v=board-20261223-1">
+<link rel="stylesheet" href="/audi-karaoke/assets/css/audi.css?v=layout-20261224-1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" media="print" onload="this.media='all';this.onload=null;" crossorigin>
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"></noscript>
 </head>
@@ -40,5 +39,12 @@
   <a class="btn btn-ghost" href="sms:01048735070?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%97%B0%EC%82%B0%EB%8F%99%20%EC%95%84%EC%9A%B0%EB%94%94%20%EB%85%B8%EB%9E%98%EB%B0%A9%20%EC%98%88%EC%95%BD%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%20%EC%9D%B8%EC%9B%90%3A%20%2F%20%EB%B0%A9%EB%AC%B8%20%EC%8B%9C%EA%B0%84%3A%20">문자 문의</a>
   <a class="btn btn-ghost" href="/audi-karaoke/">홈으로</a>
 </div>
+<script>
+if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+  document.querySelectorAll('a[href^="sms:"]').forEach(function(link) {
+    link.href = link.getAttribute('href').replace('?body=', '&body=');
+  });
+}
+</script>
 </body>
 </html>

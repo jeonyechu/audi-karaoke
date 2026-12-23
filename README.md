@@ -14,7 +14,7 @@ ja/index.html           日本語 (/ja/)
 zh/index.html           中文 (/zh/)
 404.html                오류 페이지 (GitHub Pages에서 HTTP 404로 서빙)
 assets/css/audi.css     공통 스타일
-assets/js/audi.js       언어 전환·번호 복사·라이트박스·방문후기 접수·승인 후기 렌더링·클릭 추적
+assets/js/audi.js       언어 전환·라이트박스·방문후기 접수·승인 후기 렌더링·클릭 추적
 assets/images/          매장 사진·로고 (webp)
 data/reviews.json       Google 지도 후기 및 최초 이관 전 단골 후기
 sitemap.xml             4개 언어 URL + hreflang
@@ -49,14 +49,14 @@ robots.txt              크롤링 허용 + 사이트맵 위치
 
 ## 로컬 검증
 
-Node.js 22.13 이상, Wrangler 4.177.0, Python 3, Playwright와 Chromium을 사용합니다. 저장소 루트에서 순서대로 실행합니다. 통합 테스트는 127.0.0.1의 8764, 8765 포트와 임시 DB를 사용합니다. 두 포트가 비어 있는지 먼저 확인하세요.
+Node.js 22.19 이상 또는 24 LTS, Wrangler 4.177.0, Python 3, Playwright와 Chromium을 사용합니다. 저장소 루트에서 순서대로 실행합니다. 통합 테스트는 127.0.0.1의 8764, 8765 포트와 임시 DB를 사용합니다. 두 포트가 비어 있는지 먼저 확인하세요.
 
 ```sh
 node worker/test-inquiries.mjs
 node worker/test-review-fixes.mjs
-python tests/migration.py
-python tests/reviews.py
-python tests/layout.py
+python3 tests/migration.py
+python3 tests/reviews.py
+python3 tests/layout.py
 ```
 
 단독 로컬 설치는 `WRANGLER=wrangler node worker/migrate.mjs --local "$(mktemp -d)"`로 실행합니다. tests/reviews.py가 임시 Secret을 만들고 verify.mjs를 호출합니다. verify는 로컬 전용이며 점검용 대기 후기를 등록하고 삭제합니다. 레이아웃 테스트는 외부 연결을 차단하고 정적 배포 파일을 검사합니다.
@@ -69,3 +69,7 @@ python tests/layout.py
 4. GitHub Settings → Pages → Source를 GitHub Actions로 전환합니다. 승인한 변경이 main에 들어가면 .github/workflows/pages.yml이 scripts/build-pages.sh로 새 _site를 만들고 그 디렉터리만 배포합니다. 새 공개 파일은 허용 목록에 추가합니다. 기존 _site가 있으면 새 출력 경로를 지정하세요.
 5. Actions 성공 후 기존 주소와 4개 언어, 이미지, 문의 목록, 후기 표시를 읽기 전용으로 확인합니다. /audi-karaoke/worker/api.mjs, /audi-karaoke/tests/reviews.py, /audi-karaoke/README.md가 HTTP 404인지 확인합니다. 공개 저장소에서는 여전히 소스와 Git 이력을 읽을 수 있습니다.
 6. 문제 발생 시 이전 Worker와 Pages 아티팩트로 복구합니다. 추가한 DB 컬럼은 유지합니다. 데이터 복구는 신규 접수 유실 위험을 검토한 뒤 별도 승인으로 진행합니다.
+
+관리자 정적 자산은 Worker wrapper에 포함됩니다. worker/public/_headers는 현재 배포에서 사용되지 않으며 실제 보안 헤더는 worker/wrapper.mjs가 설정합니다.
+
+문의 작성자는 게시판에서 글을 선택하고 비밀번호로 연 뒤 내 문의 삭제를 누를 수 있습니다. 비밀번호를 다시 입력하면 문의와 연락처가 영구 삭제됩니다. 조회와 삭제는 동일한 시도 제한을 사용합니다.

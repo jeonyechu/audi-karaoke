@@ -172,11 +172,26 @@
       missing: "找不到该咨询，请刷新列表。",
     },
   };
+  const deleteWords = {
+    ko: ["내 문의 삭제", "삭제한 문의는 복구할 수 없습니다. 비밀번호를 다시 입력해 주세요.", "비밀번호", "영구 삭제", "취소", "문의가 삭제되었습니다."],
+    en: ["Delete my inquiry", "This cannot be undone. Enter your password again to delete.", "Password", "Delete permanently", "Cancel", "Your inquiry was deleted."],
+    ja: ["自分の問い合わせを削除", "削除すると復元できません。パスワードを再入力してください。", "パスワード", "完全に削除", "キャンセル", "問い合わせを削除しました。"],
+    zh: ["删除我的咨询", "删除后无法恢复。请再次输入密码。", "密码", "永久删除", "取消", "咨询已删除。"]
+  };
+  for (const [language, labels] of Object.entries(deleteWords)) {
+    const keys = ["deleteStart", "deleteWarning", "deletePasswordLabel", "deleteConfirm", "deleteCancel"];
+    keys.forEach((key, i) => { words[language][key] = labels[i]; });
+    words[language].deleted = labels[5];
+  }
+  words.ko.listNotice += " 내 글을 열면 삭제할 수 있습니다.";
+  words.en.listNotice += " Open your post to delete it.";
+  words.ja.listNotice += " 自分の投稿を開くと削除できます。";
+  words.zh.listNotice += " 打开自己的帖子后可以删除。";
   const lang = new URLSearchParams(location.search).get("lang");
   const key = Object.hasOwn(words, lang) ? lang : "ko",
     w = words[key];
   const $ = (id) => document.getElementById(id);
-  document.documentElement.lang = key;
+  document.documentElement.lang = key === "zh" ? "zh-Hans" : key;
   for (const [id, label] of Object.entries(w))
     if ($(id)) $(id).textContent = label;
   document.title = w.title;
@@ -245,6 +260,9 @@
       (id) => ($(id).hidden = id !== view),
     );
     $("status").textContent = "";
+    $("deleteStart").hidden = true;
+    $("deleteInquiry").hidden = true;
+    $("deleteInquiry").reset();
     if (focus) $(focus).focus();
   }
   function sync() {
@@ -409,6 +427,7 @@
         r.reply || (r.status === "handled" ? "" : w.waiting);
       $("answer").hidden = false;
       $("lookup").hidden = true;
+      $("deleteStart").hidden = false;
       $("lookupPassword").value = "";
       $("answer").focus();
     } catch (err) {
@@ -418,6 +437,43 @@
       }
     } finally {
       $("lookupBtn").disabled = false;
+    }
+  };
+  $("deleteStart").onclick = () => {
+    $("deleteStart").hidden = true;
+    $("deleteInquiry").hidden = false;
+    $("deletePassword").focus();
+  };
+  $("deleteCancel").onclick = () => {
+    $("deleteInquiry").reset();
+    $("deleteInquiry").hidden = true;
+    $("deleteStart").hidden = false;
+    $("deleteStart").focus();
+  };
+  $("deleteInquiry").onsubmit = async (e) => {
+    e.preventDefault();
+    if ($("deleteConfirm").disabled || !selected) return;
+    const version = viewVersion;
+    $("deleteConfirm").disabled = true;
+    $("deleteCancel").disabled = true;
+    $("status").textContent = "";
+    try {
+      await post("delete", {id: selected, password: $("deletePassword").value});
+      if (version !== viewVersion) return;
+      selected = "";
+      $("lookup").reset();
+      $("questionText").textContent = $("answerText").textContent = "";
+      offset = 0;
+      await list(w.deleted);
+    } catch (err) {
+      if (version === viewVersion) {
+        $("status").textContent = message(err);
+        $("deletePassword").value = "";
+        $("deletePassword").focus();
+      }
+    } finally {
+      $("deleteConfirm").disabled = false;
+      $("deleteCancel").disabled = false;
     }
   };
   list("", true);

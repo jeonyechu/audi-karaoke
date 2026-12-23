@@ -20,7 +20,7 @@ def check(mode):
         migrate()
         migrate()
         names={r['name'] for r in sql("PRAGMA table_info(inquiries)")}
-        assert {'nickname','version','request_key','request_digest','fingerprint'}<=names
+        assert {'nickname','version','request_key','request_digest','fingerprint','completed_at','retention_hold'}<=names
         if mode!='fresh':
             assert sql('SELECT version,nickname FROM inquiries WHERE body=\'legacy\'')==[dict(version=1,nickname='preserve' if mode=='partial' else None)]
             assert sql("SELECT count(*) AS n FROM sessions WHERE id='existing'")[0]['n']==1

@@ -120,3 +120,17 @@ insert.run("unknown","x","handled",1,1,null,0);
 await expireInquiries(env,now);
 assert.deepEqual(db.prepare("SELECT id FROM inquiries ORDER BY id").all().map(r=>r.id),["held","pending","recent","unknown"]);
 console.log("PASS 90-day retention boundary, pending and hold protection");
+
+// Author deletion requires the same password checks and origin as lookup.
+db.exec("DELETE FROM attempts; DELETE FROM inquiry_limits;");
+const own=await request("/api/inquiries/create",{nickname:"작성자",body:"삭제 테스트",board:true,password:"1234",consent:true,listConsent:true});
+assert.equal(own.status,200);
+const ownId=(await own.json()).id;
+const remove=(password,origin)=>request("/api/inquiries/delete",{id:ownId,password},null,origin);
+assert.equal((await remove("1234","https://evil.example")).status,403);
+assert.equal((await remove("wrong")).status,401);
+assert.equal((await request("/api/inquiries/lookup",{id:ownId,password:"1234"})).status,200);
+assert.equal((await remove("1234")).status,200);
+assert.equal((await request("/api/inquiries/lookup",{id:ownId,password:"1234"})).status,404);
+assert.equal((await remove("1234")).status,404);
+console.log("PASS author deletion, password and origin protection");
