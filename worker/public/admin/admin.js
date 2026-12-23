@@ -16,6 +16,8 @@ function session(on, expires = Date.now() + 1800000) {
   }
   else {
     serial++;
+    $("#inquiryAdmin").hidden = true;
+    $("#inquiryRows").replaceChildren();
     $("section").replaceChildren();
     compose(false);
     $("#manualReview").reset();
@@ -23,7 +25,8 @@ function session(on, expires = Date.now() + 1800000) {
     state = "pending";
     offset = 0;
   }
-  $("main").hidden = $("#logout").hidden = !on;
+  $("#logout").hidden = !on;
+  $("main").hidden = !on || !$("#inquiryAdmin").hidden;
   $("#login").hidden = on;
 }
 async function api(path, body = {}) {
@@ -229,3 +232,62 @@ fetch("/api/session", {cache:"no-store"}).then(r => r.json()).then(info => {
   if (info.authenticated) { session(true, info.expires); return run(list); }
   session(false);
 }).catch(() => session(false));
+
+let inquiryOffset = 0;
+async function inquiryList() {
+  const box = $("#inquiryRows");
+  box.replaceChildren();
+  const rows = await api("inquiries/admin/list", {offset:inquiryOffset});
+  if (!rows.length) add(box, "p", "등록된 문의가 없습니다.");
+  for (const row of rows.slice(0,20)) {
+    const card = add(box, "article");
+    add(card, "strong", (row.state === "new" ? "새 문의" : "처리 완료") + " · " + new Date(row.created).toLocaleString("ko-KR"));
+    add(card, "p", row.body);
+    add(card, "small", [row.wants_call && "전화", row.wants_sms && "문자", row.wants_board && "게시글"].filter(Boolean).join(" · "));
+    const controls = add(card, "div");
+    if (row.phone) {
+      const phone = row.phone.replace(/[^+0-9]/g,"");
+      if (row.wants_call) { const a = add(controls,"a","📞 전화하기"); a.href = "tel:" + phone; }
+      if (row.wants_sms) { const a = add(controls,"a","💬 문자하기"); a.href = "sms:" + phone; }
+    }
+    if (row.wants_board) {
+      const label = add(card,"label","게시글 답변");
+      const reply = add(label,"textarea");
+      reply.maxLength = 2000;
+      reply.rows = 4;
+      reply.value = row.reply || "";
+      add(controls,"button","답변 저장").onclick = () => run(async () => {
+        if (card.inert) return;
+        card.inert = true;
+        try { await api("inquiries/admin/reply",{id:row.id,reply:reply.value}); await inquiryList(); statusText("답변을 저장했습니다."); }
+        finally { card.inert = false; }
+      });
+    }
+    add(controls,"button","처리 완료").onclick = () => run(async () => {
+      if (card.inert) return;
+      card.inert = true;
+      try { await api("inquiries/admin/handled",{id:row.id}); await inquiryList(); statusText("처리 완료했습니다."); }
+      finally { card.inert = false; }
+    });
+    add(controls,"button","삭제").onclick = () => run(async () => {
+      if (!confirm("문의와 연락처를 영구 삭제할까요?")) return;
+      await api("inquiries/admin/delete",{id:row.id}); await inquiryList(); statusText("삭제했습니다.");
+    });
+  }
+  $("#inquiryPrev").hidden = inquiryOffset === 0;
+  $("#inquiryNext").hidden = rows.length < 21;
+}
+$("#openInquiries").onclick = () => run(async () => {
+  inquiryOffset = 0;
+  $("main").hidden = true;
+  $("#inquiryAdmin").hidden = false;
+  await inquiryList();
+});
+$("#backReviews").onclick = () => run(async () => {
+  $("#inquiryAdmin").hidden = true;
+  $("main").hidden = false;
+  await list();
+});
+$("#inquiryPrev").onclick = () => run(async () => { inquiryOffset = Math.max(0,inquiryOffset-20); await inquiryList(); });
+$("#inquiryNext").onclick = () => run(async () => { inquiryOffset += 20; await inquiryList(); });
+

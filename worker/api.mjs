@@ -1,3 +1,4 @@
+import { publicInquiry, adminInquiry } from "./inquiries.mjs";
 const enc = new TextEncoder();
 const hex = (bytes) =>
   Array.from(new Uint8Array(bytes), (n) =>
@@ -198,6 +199,7 @@ async function handle(req, env, path, headers) {
   ).first();
   if (!active) reject(401);
   setCookie(token, active.expiry);
+  if (path.startsWith("/api/inquiries/admin/")) return adminInquiry(env, path, input);
   if (path === "/api/create") {
     const [author, rating, text] = fields();
     if (!["pending", "published", "hidden"].includes(input.state) || input.consent !== true)
@@ -254,6 +256,21 @@ export default {
       Vary: "Origin",
       "X-Content-Type-Options": "nosniff",
     });
+    if (["/api/inquiries/create", "/api/inquiries/lookup"].includes(url.pathname)) {
+      if (origin !== env.SITE && origin !== url.origin) return new Response(null, {status:403});
+      headers.set("Access-Control-Allow-Origin", origin);
+      headers.set("Access-Control-Allow-Methods", "POST, OPTIONS");
+      headers.set("Access-Control-Allow-Headers", "Content-Type");
+      if (req.method === "OPTIONS") return new Response(null, {status:204,headers});
+      try {
+        if (req.method !== "POST" || req.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase() !== "application/json") reject(405);
+        const input = await readJson(req);
+        if (!input || typeof input !== "object") reject(400);
+        return Response.json(await publicInquiry(req, env, url.pathname, input), {headers});
+      } catch (e) {
+        return Response.json({error:true}, {headers,status:e.status || 500});
+      }
+    }
     if (
       !(url.pathname === "/api/session" && req.method === "GET" && !origin) &&
       origin !== url.origin &&
@@ -284,3 +301,4 @@ export default {
     }
   },
 };
+

@@ -1,0 +1,12 @@
+[hidden] { display:none !important; }
+.inquiry-page { width:min(100%,640px); margin:auto; padding:24px 22px 80px; }
+.inquiry-page > a, .inquiry-page summary { color:var(--gold-soft); }
+.inquiry-page form, .inquiry-page details, #receipt { margin:20px 0; padding:20px; border:1px solid var(--line); border-radius:16px; background:rgba(25,20,29,.94); }
+.inquiry-page label { display:block; margin:12px 0; }
+.inquiry-page input:not([type=checkbox]), .inquiry-page textarea { display:block; width:100%; margin-top:6px; }
+.inquiry-page fieldset { border:1px solid var(--line); border-radius:12px; margin:18px 0; padding:8px 14px; }
+.inquiry-page input[type=checkbox] { min-height:auto; width:18px; height:18px; vertical-align:middle; accent-color:var(--gold); }
+.inquiry-page .btn { width:100%; margin-top:10px; }
+.inquiry-page #status { color:var(--gold-soft); }
+.inquiry-page code, .inquiry-page #questionText, .inquiry-page #answerText { overflow-wrap:anywhere; white-space:pre-wrap; }
+@media(max-width:440px) { .inquiry-page { padding-inline:16px; } .inquiry-page form { padding:16px; } }

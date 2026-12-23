@@ -39,6 +39,7 @@
     </form>
     <output role="status"></output>
     <main hidden>
+      <button id="openInquiries" class="gold" type="button">문의 관리</button>
       <nav>
         <button data-filter="pending">승인 대기</button
         ><button data-filter="published">공개</button
@@ -63,5 +64,13 @@
         <button id="prev">이전</button><button id="next">다음</button>
       </footer>
     </main>
+    <div id="inquiryAdmin" hidden>
+      <button id="backReviews" type="button">← 후기 관리</button>
+      <h2>문의 관리</h2>
+      <div id="inquiryRows"></div>
+      <button id="inquiryPrev" type="button">이전</button>
+      <button id="inquiryNext" type="button">다음</button>
+    </div>
   </body>
 </html>
+
