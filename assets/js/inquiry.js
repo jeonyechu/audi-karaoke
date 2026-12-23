@@ -16,7 +16,7 @@
       phoneLabel: "연락받을 전화번호",
       passwordLabel: "게시글 비밀번호 (4자 이상)",
       privacy:
-        "닉네임과 답변 상태는 목록에 표시됩니다. 본문과 연락처는 공개되지 않습니다.",
+        "닉네임과 답변 상태는 목록에 표시됩니다. 본문과 연락처는 공개되지 않으며, 처리 완료 후 90일이 지나면 자동 삭제됩니다.",
       consentLabel:
         "닉네임의 목록 표시와 문의·연락처 저장 및 답변 목적 이용에 동의합니다.",
       submit: "문의 등록",
@@ -60,7 +60,7 @@
       phoneLabel: "Phone number",
       passwordLabel: "Post password (at least 4 characters)",
       privacy:
-        "Nicknames and status are public. Messages and contact details remain private.",
+        "Nicknames and status are public. Messages and contact details remain private and are automatically deleted 90 days after processing is complete.",
       consentLabel:
         "I agree to show my nickname and store my inquiry and contact details for replies.",
       submit: "Submit inquiry",
@@ -104,7 +104,7 @@
       phoneLabel: "連絡先電話番号",
       passwordLabel: "投稿パスワード（4文字以上）",
       privacy:
-        "名前と返信状況のみ一覧に表示されます。本文と連絡先は非公開です。",
+        "名前と返信状況は一覧に表示されます。本文と連絡先は非公開で、対応完了から90日後に自動削除されます。",
       consentLabel:
         "名前の表示とお問い合わせ・連絡先の保存および返信目的での利用に同意します。",
       submit: "送信する",
@@ -145,7 +145,7 @@
       boardLabel: "私密留言回复",
       phoneLabel: "联系电话",
       passwordLabel: "留言密码（至少4位）",
-      privacy: "昵称和回复状态公开，正文和联系方式不公开。",
+      privacy: "昵称和回复状态公开，正文和联系方式不公开，并在处理完成90天后自动删除。",
       consentLabel: "我同意公开昵称并保存咨询和联系方式用于回复。",
       submit: "提交咨询",
       cancel: "返回列表",

@@ -240,7 +240,7 @@ export async function adminInquiry(env, path, input) {
     return (
       await sql(
         env,
-        `SELECT id,nickname,body,phone,wants_call,wants_sms,wants_board,${visibleReply},state,created,updated,version,${statusSQL} FROM inquiries ORDER BY created DESC,id DESC LIMIT 21 OFFSET ?`,
+        `SELECT id,nickname,body,(phone IS NOT NULL AND length(phone)>0) AS has_phone,wants_call,wants_sms,wants_board,completed_at,${visibleReply},state,created,updated,version,${statusSQL} FROM inquiries ORDER BY created DESC,id DESC LIMIT 21 OFFSET ?`,
         offset,
       ).all()
     ).results;
@@ -254,20 +254,29 @@ export async function adminInquiry(env, path, input) {
   )
     fail(400);
   const ref = [id, version];
+  if (path === "/api/inquiries/admin/contact") {
+    const row = await sql(env, "SELECT phone,wants_call,wants_sms,version FROM inquiries WHERE id=?", id).first();
+    if (!row) fail(404);
+    if (row.version !== version) fail(409);
+    if (!row.phone || (!row.wants_call && !row.wants_sms)) fail(400);
+    return { phone: row.phone };
+  }
   let statement;
   if (path === "/api/inquiries/admin/reply") {
     const reply = clean(input.reply, 2000);
     statement = sql(
       env,
-      "UPDATE inquiries SET reply=?,state='handled',updated=?,version=version+1 WHERE id=? AND version=? AND wants_board=1",
+      "UPDATE inquiries SET reply=?,state='handled',updated=?,completed_at=coalesce(completed_at,?),version=version+1 WHERE id=? AND version=? AND wants_board=1",
       reply,
+      Date.now(),
       Date.now(),
       ...ref,
     );
   } else if (path === "/api/inquiries/admin/handled") {
     statement = sql(
       env,
-      "UPDATE inquiries SET state='handled',updated=?,version=version+1 WHERE id=? AND version=? AND (wants_call=1 OR wants_sms=1)",
+      "UPDATE inquiries SET state='handled',updated=?,completed_at=coalesce(completed_at,?),version=version+1 WHERE id=? AND version=? AND (wants_call=1 OR wants_sms=1)",
+      Date.now(),
       Date.now(),
       ...ref,
     );
@@ -288,4 +297,9 @@ export async function adminInquiry(env, path, input) {
     fail(row.version === version ? 400 : 409);
   }
   return {};
+}
+
+export async function expireInquiries(env, now = Date.now()) {
+  // Only completed inquiries with a known completion time are eligible.
+  return sql(env, "DELETE FROM inquiries WHERE state='handled' AND retention_hold=0 AND completed_at IS NOT NULL AND completed_at<=?", now - 90 * 86400000).run();
 }

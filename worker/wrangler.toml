@@ -3,6 +3,8 @@ main = "wrapper.mjs"
 compatibility_date = "2025-06-01"
 workers_dev = true
 preview_urls = false
+[triggers]
+crons = ["17 3 * * *"]
 [build]
 command = "node build-wrapper.mjs"
 [vars]

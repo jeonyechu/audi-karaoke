@@ -5,6 +5,8 @@ export function missingColumns(cols) {
     request_key: "TEXT",
     request_digest: "TEXT",
     fingerprint: "TEXT",
+    completed_at: "INTEGER",
+    retention_hold: "INTEGER NOT NULL DEFAULT 0",
   };
   return Object.entries(required)
     .filter(([k]) => !cols.has(k))

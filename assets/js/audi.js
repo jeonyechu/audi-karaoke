@@ -22,30 +22,6 @@
 
   var langKey = normalizeLanguage(cfg.language || document.documentElement.lang || 'ko');
 
-  var I18N = {
-    ko: {
-      copied: '전화번호를 복사했어요: ',
-      copyFallbackHint: '번호를 길게 눌러 선택한 뒤 복사해 주세요.',
-      close: '닫기',
-    },
-    en: {
-      copied: 'Phone number copied: ',
-      copyFallbackHint: 'Press and hold to select the number, then copy it.',
-      close: 'Close',
-    },
-    ja: {
-      copied: '電話番号をコピーしました: ',
-      copyFallbackHint: '番号を長押しして選択し、コピーしてください。',
-      close: '閉じる',
-    },
-    zh: {
-      copied: '已复制电话号码：',
-      copyFallbackHint: '请长按选择号码后复制。',
-      close: '关闭',
-    }
-  };
-
-  var text = I18N[langKey] || I18N.ko;
 
   /* Live review data (data/reviews.json). Static HTML in each page stays as the fallback. */
   var REVIEWS_FALLBACK_PATH = {
@@ -154,102 +130,6 @@
     document.head.appendChild(script);
   }
 
-  function showToast(message) {
-    var toast = document.getElementById('toast');
-    if (!toast) return;
-    toast.textContent = message;
-    toast.classList.add('show');
-    window.clearTimeout(window.__audiToastTimer);
-    window.__audiToastTimer = window.setTimeout(function () {
-      toast.classList.remove('show');
-    }, 2400);
-  }
-
-  function legacyCopy(value) {
-    try {
-      var area = document.createElement('textarea');
-      area.value = value;
-      area.setAttribute('readonly', '');
-      area.style.position = 'fixed';
-      area.style.top = '0';
-      area.style.left = '-9999px';
-      document.body.appendChild(area);
-      area.focus();
-      area.select();
-      area.setSelectionRange(0, value.length);
-      var ok = document.execCommand('copy');
-      document.body.removeChild(area);
-      return ok;
-    } catch (err) {
-      return false;
-    }
-  }
-
-  function showCopyFallback(value) {
-    var dialog = document.getElementById('copyFallback');
-    if (!dialog) {
-      dialog = document.createElement('dialog');
-      dialog.id = 'copyFallback';
-      dialog.className = 'copy-dialog';
-      var hint = document.createElement('p');
-      hint.textContent = text.copyFallbackHint;
-      var input = document.createElement('input');
-      input.type = 'text';
-      input.readOnly = true;
-      input.className = 'copy-fallback-input';
-      input.setAttribute('aria-label', value);
-      input.addEventListener('focus', function () { input.select(); });
-      var close = document.createElement('button');
-      close.type = 'button';
-      close.className = 'btn';
-      close.textContent = text.close;
-      close.addEventListener('click', function () { dialog.close(); });
-      dialog.appendChild(hint);
-      dialog.appendChild(input);
-      dialog.appendChild(close);
-      dialog.addEventListener('click', function (event) {
-        if (event.target === dialog) dialog.close();
-      });
-      document.body.appendChild(dialog);
-    }
-    var field = dialog.querySelector('input');
-    if (field) field.value = value;
-    if (typeof dialog.showModal === 'function') {
-      if (!dialog.open) dialog.showModal();
-      if (field) {
-        field.focus();
-        field.select();
-      }
-    } else if (typeof window.prompt === 'function') {
-      window.prompt(text.copyFallbackHint, value);
-    }
-  }
-
-  function copyPhone() {
-    var value = cfg.phone || '010-4873-5070';
-    function done() {
-      showToast(text.copied + value);
-    }
-    function fallback() {
-      if (legacyCopy(value)) done();
-      else showCopyFallback(value);
-    }
-    if (navigator.clipboard && window.isSecureContext) {
-      try {
-        var pending = navigator.clipboard.writeText(value);
-        if (pending && typeof pending.then === 'function') {
-          pending.then(done).catch(fallback);
-        } else {
-          fallback();
-        }
-      } catch (err) {
-        fallback();
-      }
-      return;
-    }
-    fallback();
-  }
-
   function setupSmsLinks() {
     // Apple Messages uses &body while Android uses ?body.
     var appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
@@ -319,11 +199,6 @@
     light.addEventListener('click', function (event) {
       if (event.target === light) light.close();
     });
-  }
-
-  function setupCopyButton() {
-    var copyBtn = document.getElementById('copyBtn');
-    if (copyBtn) copyBtn.addEventListener('click', copyPhone);
   }
 
   // Set by the review Worker setup after verifying the assigned public hostname.
@@ -584,7 +459,6 @@
     setupSmsLinks();
     setupTrackedClicks();
     setupLightbox();
-    setupCopyButton();
     setupReviewSubmission();
     setupLiveReviews();
   }

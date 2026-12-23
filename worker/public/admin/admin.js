@@ -320,16 +320,27 @@ async function inquiryList() {
         .join(" · "),
     );
     const controls = add(card, "div");
-    if (row.phone) {
-      const phone = row.phone.replace(/[^+0-9]/g, "");
-      if (row.wants_call) {
-        const a = add(controls, "a", "📞 전화하기");
-        a.href = "tel:" + phone;
-      }
-      if (row.wants_sms) {
-        const a = add(controls, "a", "💬 문자하기");
-        a.href = "sms:" + phone;
-      }
+    if (row.has_phone && (row.wants_call || row.wants_sms)) {
+      const reveal = add(controls, "button", "연락처 보기");
+      reveal.type = "button";
+      reveal.onclick = () => run(async () => {
+        reveal.disabled = true;
+        try {
+          const result = await api("inquiries/admin/contact", { id: row.id, version: row.version });
+          if (!card.isConnected) return;
+          const phone = result.phone.replace(/[^+0-9]/g, "");
+          reveal.remove();
+          add(controls, "span", result.phone);
+          if (row.wants_call) {
+            const link = add(controls, "a", "📞 전화하기");
+            link.href = "tel:" + phone;
+          }
+          if (row.wants_sms) {
+            const link = add(controls, "a", "💬 문자하기");
+            link.href = "sms:" + phone;
+          }
+        } finally { reveal.disabled = false; }
+      });
     }
     function action(label, path, message, reply) {
       add(controls, "button", label).onclick = () =>

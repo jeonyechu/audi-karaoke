@@ -1,4 +1,4 @@
-import { publicInquiry, adminInquiry } from "./inquiries.mjs";
+import { publicInquiry, adminInquiry, expireInquiries } from "./inquiries.mjs";
 const enc = new TextEncoder();
 const hex = (bytes) =>
   Array.from(new Uint8Array(bytes), (n) =>
@@ -253,6 +253,9 @@ async function handle(req, env, path, headers) {
   return {};
 }
 export default {
+  async scheduled(event, env) {
+    await expireInquiries(env, event.scheduledTime);
+  },
   async fetch(req, env) {
     const url = new URL(req.url),
       origin = req.headers.get("Origin");
