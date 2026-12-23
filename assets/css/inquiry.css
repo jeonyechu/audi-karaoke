@@ -19,3 +19,31 @@
 .board-search > div { display:flex; gap:8px; align-items:center; }
 .board-search input:not([type=checkbox]) { min-width:0; flex:1; margin:0; }
 .board-search button { flex:none; }
+
+/* Inquiry board controls */
+.inquiry-page button {
+  font:inherit; font-weight:700; cursor:pointer;
+  min-height:44px; padding:9px 16px; border-radius:10px;
+  background:#211923; color:var(--gold-soft);
+  border:1px solid rgba(216,176,106,.55);
+  transition:background .15s ease, border-color .15s ease;
+}
+.inquiry-page button.btn,
+.inquiry-page #searchBtn {
+  background:var(--gold); color:#150f12; border:1px solid var(--gold);
+}
+.inquiry-page button:hover:not(:disabled) {
+  border-color:var(--gold-soft);
+  background:#352737;
+}
+.inquiry-page button.btn:hover:not(:disabled),
+.inquiry-page #searchBtn:hover:not(:disabled) {
+  background:#e7c47f; color:#150f12;
+}
+.inquiry-page button:focus-visible {
+  outline:2px solid var(--gold-soft); outline-offset:3px;
+}
+.inquiry-page button:disabled { opacity:.55; cursor:wait; }
+.inquiry-page .board-row { padding:12px 14px; text-align:left; }
+.inquiry-page .board-search > div { flex-wrap:wrap; }
+.inquiry-page .board-search input:not([type=checkbox]) { flex:1 1 110px; }
