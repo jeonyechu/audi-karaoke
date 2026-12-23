@@ -9,4 +9,7 @@
 .inquiry-page .btn { width:100%; margin-top:10px; }
 .inquiry-page #status { color:var(--gold-soft); }
 .inquiry-page code, .inquiry-page #questionText, .inquiry-page #answerText { overflow-wrap:anywhere; white-space:pre-wrap; }
+.board-row { display:block; width:100%; text-align:left; margin:8px 0; overflow-wrap:anywhere; }
+.board-pages { display:flex; gap:8px; justify-content:space-between; }
+.inquiry-page #lookupBox { margin:20px 0; padding:20px; border:1px solid var(--line); border-radius:16px; background:rgba(25,20,29,.94); }
 @media(max-width:440px) { .inquiry-page { padding-inline:16px; } .inquiry-page form { padding:16px; } }

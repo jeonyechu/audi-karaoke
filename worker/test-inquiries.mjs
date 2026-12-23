@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import api from "./api.mjs";
 if (!crypto.subtle.timingSafeEqual) crypto.subtle.timingSafeEqual = (a,b) => a.byteLength === b.byteLength && timingSafeEqual(a,b);
 const db = new DatabaseSync(":memory:");
-for (const file of ["schema.sql","inquiries.sql"]) db.exec(readFileSync(new URL(file,import.meta.url),"utf8"));
+for (const file of ["schema.sql","inquiries.sql","inquiry-board.sql"]) db.exec(readFileSync(new URL(file,import.meta.url),"utf8"));
 const DB = {
   prepare(q) {
     let args = [];
@@ -28,9 +28,14 @@ async function request(path, body, cookie, origin=env.SITE) {
 }
 assert.equal((await request("/api/inquiries/create",{body:"x",board:true,password:"abcdefgh",consent:true},null,"https://evil.example")).status,403);
 assert.equal((await request("/api/inquiries/create",{body:"x",call:true,phone:"invalid",consent:true})).status,400);
-const created = await request("/api/inquiries/create",{body:"예약 문의",call:true,sms:true,board:true,phone:"010-1234-5678",password:"abcdefgh",consent:true});
+const created = await request("/api/inquiries/create",{nickname:"테스트",body:"예약 문의",call:true,sms:true,board:true,phone:"010-1234-5678",password:"abcdefgh",consent:true,listConsent:true});
 assert.equal(created.status,200);
 const {id} = await created.json();
+const publicList = await (await request("/api/inquiries/list",{offset:0})).json();
+assert.equal(publicList.rows[0].nickname,"테스트");
+assert.equal("body" in publicList.rows[0],false);
+assert.equal("phone" in publicList.rows[0],false);
+assert.equal("password_hash" in publicList.rows[0],false);
 assert.equal((await request("/api/inquiries/lookup",{id,password:"wrongpass"})).status,404);
 assert.equal((await request("/api/inquiries/admin/list",{},null,"https://worker.example")).status,401);
 const login = await request("/api/login",{password:pass},null,"https://worker.example");

@@ -26,6 +26,7 @@ function session(on, expires = Date.now() + 1800000) {
     offset = 0;
   }
   $("#logout").hidden = !on;
+  $("#adminMenu").hidden = !on;
   $("main").hidden = !on || !$("#inquiryAdmin").hidden;
   $("#login").hidden = on;
 }
@@ -137,7 +138,7 @@ async function list() {
   const request = ++serial;
   $("section").replaceChildren();
   document
-    .querySelectorAll("nav button")
+    .querySelectorAll("main nav button")
     .forEach((b) =>
       b.setAttribute("aria-pressed", String(b.dataset.filter === state)),
     );
@@ -166,7 +167,7 @@ $("#logout").onclick = () =>
     await api("logout");
     statusText("로그아웃했습니다.");
   });
-document.querySelectorAll("nav button").forEach(
+document.querySelectorAll("main nav button").forEach(
   (b) =>
     (b.onclick = () =>
       run(() => {
@@ -241,7 +242,7 @@ async function inquiryList() {
   if (!rows.length) add(box, "p", "등록된 문의가 없습니다.");
   for (const row of rows.slice(0,20)) {
     const card = add(box, "article");
-    add(card, "strong", (row.state === "new" ? "새 문의" : "처리 완료") + " · " + new Date(row.created).toLocaleString("ko-KR"));
+    add(card, "strong", (row.nickname ? row.nickname + " · " : "") + (row.state === "new" ? "새 문의" : "처리 완료") + " · " + new Date(row.created).toLocaleString("ko-KR"));
     add(card, "p", row.body);
     add(card, "small", [row.wants_call && "전화", row.wants_sms && "문자", row.wants_board && "게시글"].filter(Boolean).join(" · "));
     const controls = add(card, "div");
@@ -250,7 +251,7 @@ async function inquiryList() {
       if (row.wants_call) { const a = add(controls,"a","📞 전화하기"); a.href = "tel:" + phone; }
       if (row.wants_sms) { const a = add(controls,"a","💬 문자하기"); a.href = "sms:" + phone; }
     }
-    if (row.wants_board) {
+    if (row.wants_board || row.nickname) {
       const label = add(card,"label","게시글 답변");
       const reply = add(label,"textarea");
       reply.maxLength = 2000;
@@ -283,7 +284,7 @@ $("#openInquiries").onclick = () => run(async () => {
   $("#inquiryAdmin").hidden = false;
   await inquiryList();
 });
-$("#backReviews").onclick = () => run(async () => {
+$("#openReviews").onclick = () => run(async () => {
   $("#inquiryAdmin").hidden = true;
   $("main").hidden = false;
   await list();

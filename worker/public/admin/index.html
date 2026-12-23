@@ -11,7 +11,7 @@
   <body>
     <header>
       <small>AUDI KARAOKE</small>
-      <h1>방문후기 관리</h1>
+      <h1>아우디 관리자</h1>
       <button id="logout" hidden>로그아웃</button>
     </header>
     <form id="login" method="post" action="/admin/" autocomplete="on">
@@ -38,8 +38,11 @@
       <button type="submit" class="gold">로그인</button>
     </form>
     <output role="status"></output>
+    <nav id="adminMenu" hidden>
+      <button id="openInquiries" type="button">문의 관리</button>
+      <button id="openReviews" type="button">댓글·후기 관리</button>
+    </nav>
     <main hidden>
-      <button id="openInquiries" class="gold" type="button">문의 관리</button>
       <nav>
         <button data-filter="pending">승인 대기</button
         ><button data-filter="published">공개</button
@@ -65,7 +68,6 @@
       </footer>
     </main>
     <div id="inquiryAdmin" hidden>
-      <button id="backReviews" type="button">← 후기 관리</button>
       <h2>문의 관리</h2>
       <div id="inquiryRows"></div>
       <button id="inquiryPrev" type="button">이전</button>

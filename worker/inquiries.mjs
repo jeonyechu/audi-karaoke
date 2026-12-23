@@ -21,9 +21,16 @@ async function rate(env, req, action, max, period) {
 }
 export async function publicInquiry(req, env, path, input) {
   if (!env.PASSWORD_HASH) fail(503);
+  if (path === "/api/inquiries/list") {
+    await rate(env, req, "list", 120, 60000);
+    const offset = Number.isSafeInteger(input.offset) && input.offset >= 0 ? input.offset : 0;
+    const r = await sql(env, "SELECT id,nickname,created,state FROM inquiries WHERE nickname IS NOT NULL ORDER BY created DESC,id DESC LIMIT 21 OFFSET ?", offset).all();
+    return {rows:r.results.slice(0,20), more:r.results.length > 20};
+  }
   if (path === "/api/inquiries/create") {
     await rate(env, req, "create", 6, 3600000);
-    const body = clean(input.body, 2000);
+    const body = clean(input.body, 2000), nickname = clean(input.nickname, 30);
+    if (input.listConsent !== true) fail(400);
     const call = input.call === true, sms = input.sms === true, board = input.board === true;
     if ((!call && !sms && !board) || input.consent !== true) fail(400);
     let phone = null, passwordHash = null;
@@ -31,22 +38,22 @@ export async function publicInquiry(req, env, path, input) {
       phone = clean(input.phone, 25);
       if (!/^\+?[0-9 ()-]+$/.test(phone) || phone.replace(/\D/g,"").length < 8 || phone.replace(/\D/g,"").length > 15) fail(400);
     }
-    if (board) {
+    {
       const password = clean(input.password, 128);
       if (password.length < 8) fail(400);
       const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
       passwordHash = salt + ":" + await derive(password, salt);
     }
     const id = crypto.randomUUID(), now = Date.now();
-    await sql(env, "INSERT INTO inquiries(id,body,phone,wants_call,wants_sms,wants_board,password_hash,created,updated) VALUES (?,?,?,?,?,?,?,?,?)",
-      id, body, phone, +call, +sms, +board, passwordHash, now, now).run();
+    await sql(env, "INSERT INTO inquiries(id,nickname,body,phone,wants_call,wants_sms,wants_board,password_hash,created,updated) VALUES (?,?,?,?,?,?,?,?,?,?)",
+      id, nickname, body, phone, +call, +sms, +board, passwordHash, now, now).run();
     return {id};
   }
   if (path === "/api/inquiries/lookup") {
     await rate(env, req, "lookup", 15, 900000);
     const id = clean(input.id, 36), password = clean(input.password, 128);
     if (!/^[0-9a-f-]{36}$/.test(id)) fail(404);
-    const row = await sql(env, "SELECT body,reply,password_hash,state,created FROM inquiries WHERE id=? AND wants_board=1", id).first();
+    const row = await sql(env, "SELECT body,reply,password_hash,state,created FROM inquiries WHERE id=?", id).first();
     if (!row?.password_hash) fail(404);
     const [salt, expected] = row.password_hash.split(":");
     const actual = await derive(password, salt);
@@ -58,7 +65,7 @@ export async function publicInquiry(req, env, path, input) {
 export async function adminInquiry(env, path, input) {
   if (path === "/api/inquiries/admin/list") {
     const offset = Number.isSafeInteger(input.offset) && input.offset >= 0 ? input.offset : 0;
-    const r = await sql(env, "SELECT id,body,phone,wants_call,wants_sms,wants_board,reply,state,created,updated FROM inquiries ORDER BY created DESC,id DESC LIMIT 21 OFFSET ?", offset).all();
+    const r = await sql(env, "SELECT id,nickname,body,phone,wants_call,wants_sms,wants_board,reply,state,created,updated FROM inquiries ORDER BY created DESC,id DESC LIMIT 21 OFFSET ?", offset).all();
     return r.results;
   }
   const id = clean(input.id, 36);
@@ -66,7 +73,7 @@ export async function adminInquiry(env, path, input) {
   let result;
   if (path === "/api/inquiries/admin/reply") {
     const reply = clean(input.reply, 2000);
-    result = await sql(env, "UPDATE inquiries SET reply=?,state='handled',updated=? WHERE id=? AND wants_board=1", reply, Date.now(), id).run();
+    result = await sql(env, "UPDATE inquiries SET reply=?,state='handled',updated=? WHERE id=? AND (wants_board=1 OR nickname IS NOT NULL)", reply, Date.now(), id).run();
   } else if (path === "/api/inquiries/admin/handled") {
     result = await sql(env, "UPDATE inquiries SET state='handled',updated=? WHERE id=?", Date.now(), id).run();
   } else if (path === "/api/inquiries/admin/delete") {
