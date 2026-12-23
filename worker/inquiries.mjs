@@ -24,7 +24,9 @@ export async function publicInquiry(req, env, path, input) {
   if (path === "/api/inquiries/list") {
     await rate(env, req, "list", 120, 60000);
     const offset = Number.isSafeInteger(input.offset) && input.offset >= 0 ? input.offset : 0;
-    const r = await sql(env, "SELECT id,nickname,created,state FROM inquiries WHERE nickname IS NOT NULL ORDER BY created DESC,id DESC LIMIT 21 OFFSET ?", offset).all();
+    if (input.search !== undefined && (typeof input.search !== "string" || input.search.length > 30 || input.search.includes("\0"))) fail(400);
+    const search = (input.search || "").trim();
+    const r = await sql(env, "SELECT id,nickname,created,state FROM inquiries WHERE nickname IS NOT NULL AND (? = '' OR instr(lower(nickname),lower(?)) > 0) ORDER BY created DESC,id DESC LIMIT 21 OFFSET ?", search, search, offset).all();
     return {rows:r.results.slice(0,20), more:r.results.length > 20};
   }
   if (path === "/api/inquiries/create") {
@@ -40,7 +42,7 @@ export async function publicInquiry(req, env, path, input) {
     }
     {
       const password = clean(input.password, 128);
-      if (password.length < 8) fail(400);
+      if (password.length < 4) fail(400);
       const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
       passwordHash = salt + ":" + await derive(password, salt);
     }

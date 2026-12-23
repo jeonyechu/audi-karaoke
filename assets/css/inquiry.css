@@ -13,3 +13,9 @@
 .board-pages { display:flex; gap:8px; justify-content:space-between; }
 .inquiry-page #lookupBox { margin:20px 0; padding:20px; border:1px solid var(--line); border-radius:16px; background:rgba(25,20,29,.94); }
 @media(max-width:440px) { .inquiry-page { padding-inline:16px; } .inquiry-page form { padding:16px; } }
+
+.inquiry-page .board-search { padding:12px; margin:18px 0 10px; }
+.board-search label { margin:0 0 6px; }
+.board-search > div { display:flex; gap:8px; align-items:center; }
+.board-search input:not([type=checkbox]) { min-width:0; flex:1; margin:0; }
+.board-search button { flex:none; }
