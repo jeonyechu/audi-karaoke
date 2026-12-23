@@ -166,3 +166,9 @@ footer a{color:#f3d59b}
   .hero{padding:24px 14px 48px}
   .hero-hallway{margin-bottom:18px}
 }
+
+/* Comfortable reading space on phones */
+@media(max-width:740px){
+  section{padding-inline:22px}
+  section > p{line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+}
