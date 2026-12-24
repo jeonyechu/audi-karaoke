@@ -32,7 +32,7 @@ p{color:var(--muted);margin:0 auto 12px;max-width:720px}
 .hero-banner{width:min(100%,1100px);margin:20px auto 18px;border-radius:14px;border:1px solid var(--line);max-height:420px;object-fit:cover}
 .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px auto 18px;max-width:760px}
 .pill{background:rgba(216,176,106,.12);border:1px solid rgba(216,176,106,.4);color:var(--gold-soft);padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600}
-.cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
+.cta-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px auto 0;max-width:520px}.cta-row>.btn{min-width:0;width:100%;padding-inline:8px;text-align:center}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
 .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
