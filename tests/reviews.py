@@ -59,7 +59,7 @@ with tempfile.TemporaryDirectory() as tmp:
             for lang in ['','en/','ja/','zh/']:
                 p.goto(site+'/'+lang)
                 p.wait_for_selector('.regular-review')
-                assert p.locator('.regular-review').count()==6 and p.locator('.real-review').count()==1
+                assert p.locator('.regular-review').count()==6 and p.locator('.real-review').count()==2
                 assert p.locator('#reviewForm').is_visible()
                 assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
             p.goto(site+'/')

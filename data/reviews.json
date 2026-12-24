@@ -2,9 +2,17 @@
   "googleMapsUrl": "https://maps.google.com/?cid=11080338676864861862&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
   "kakaoMapUrl": "https://place.map.kakao.com/164845742",
   "rating": 5.0,
-  "reviewCount": 1,
-  "checkedAt": "2026-12-22",
+  "reviewCount": 2,
+  "checkedAt": "2026-12-24",
   "reviews": [
+    {
+      "author": "쥬얌",
+      "source": "Google Maps",
+      "rating": 5,
+      "dateLabel": "2026-12-24",
+      "detail": "음식 5 · 서비스 5 · 분위기 5 · 1인당 가격: ₩80,000~90,000 · 그룹 크기: 2명, 3~4명, 모든 크기의 그룹에 적합 · 대기 시간: 대기 시간 없음 · 주차 공간: 주차 공간이 많음 · 주차 옵션: 무료 주차장 · 주차: 가게 바로 앞에 주차장이 구비되어있어서 편했어요",
+      "text": "연산동노래방 중에서 시설만큼은 최고인 것 같아용! 👍 친구랑 1차 갔다가 평일, 주말 할 것 없이 2차로 자주 가는 곳입니당!!! 수다도 떨고 노래도 부르다 보면 시간이 왜 이렇게 빨리 가는지 모르겠어요ㅜ~ㅠ 모든 룸에 개별 화장실까지 갖춰져 있는데, 화장실도 깨끗하고 칫솔·치약까지 구비되어 있어요! 입냄새 방지 시스템까지 구비 완료ㅋㅋㅋ!! 열심히 술 먹고 귀가할 때 대리운전까지 불러주셔서 감사했습니다ㅎㅎ 이런 사소한 부분까지 신경 써주시는 센스✨ 친절한 사장님♥︎ 친절한 웨이터♥︎ 항상 화이팅입니당! 아우디 대박 나세요!!"
+    },
     {
       "author": "이현",
       "source": "Google Maps",
