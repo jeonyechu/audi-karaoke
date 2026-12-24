@@ -252,6 +252,9 @@
     var path = (body && body.dataset && body.dataset.reviewsPath) ||
       REVIEWS_FALLBACK_PATH[langKey] || 'data/reviews.json';
     var translationsByText = Object.create(null);
+    function normalizeReviewText(value) {
+      return String(value || '').replace(/\\s+/g, ' ').trim();
+    }
     var reviewDataPromise = window.fetch(path, { cache: 'no-cache' })
       .then(function (response) {
         if (!response.ok) throw new Error('reviews translation data unavailable');
@@ -263,7 +266,7 @@
           .concat(Array.isArray(data.reviewTranslations) ? data.reviewTranslations : [])
           .forEach(function (item) {
             if (item && typeof item.text === 'string' && item.translations) {
-              translationsByText[item.text.trim()] = item.translations;
+              translationsByText[normalizeReviewText(item.text)] = item.translations;
             }
           });
         return data;
@@ -300,7 +303,7 @@
         if (!review) return;
         var author = String(review.author || '');
         var reviewBody = String(review.text || '').trim();
-        var reviewTranslations = review.translations || translationsByText[reviewBody];
+        var reviewTranslations = review.translations || translationsByText[normalizeReviewText(reviewBody)];
         if (langKey !== 'ko' && reviewTranslations && reviewTranslations[langKey]) {
           reviewBody = String(reviewTranslations[langKey]).trim();
         }
@@ -385,7 +388,7 @@
             !Number.isInteger(item.rating) || item.rating < 1 || item.rating > 5) return;
         var author = String(item.author || '');
         var guestText = String(item.text || '').trim();
-        var guestTranslations = item.translations || translationsByText[guestText];
+        var guestTranslations = item.translations || translationsByText[normalizeReviewText(guestText)];
         if (langKey !== 'ko' && guestTranslations && guestTranslations[langKey]) {
           guestText = String(guestTranslations[langKey]).trim();
         }
