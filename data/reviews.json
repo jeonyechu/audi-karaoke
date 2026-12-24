@@ -105,5 +105,23 @@
         "zh": "卫生状况很好，每个房间都收拾得整整齐齐，也没有烟味，待着很舒服。姐姐们也特别棒ㅎ"
       }
     }
+  ],
+  "reviewTranslations": [
+    {
+      "text": "1시쯤 갑작스럽게 방문했습니다\n저는..그냥 진상인데ㅎㅎㅎ...\n언니들이 더 아름다움의 진상이더라구요\n흐흐~~~\n\n갑작스런방문에도 친절한 사장님,친절한\n웨이터 감동받고 갑니다\n\n다음번엔 예약하고 가겠습니다",
+      "translations": {
+        "en": "We dropped by unexpectedly around 1 a.m. I’m honestly a bit of a handful, haha… but the ladies were even more delightfully lively than me. Hehe~~~\n\nEven though we came without notice, the owner and waiter were so kind. I’m leaving impressed.\n\nWe’ll make a reservation next time.",
+        "ja": "1時ごろ、急に立ち寄りました。私は…ちょっとやんちゃな客なのですが（笑）…お姉さんたちのほうが、もっと楽しくて魅力的でした。えへへ〜〜〜\n\n突然の訪問だったのに、店主さんもスタッフさんも親切で感動しました。\n\n次は予約して行きます。",
+        "zh": "凌晨1点左右临时过来的。我嘛……算是有点闹腾的客人哈哈哈……姐姐们比我还活泼可爱呢。嘿嘿~~~\n\n虽然是突然来访，老板和工作人员还是非常热情，真的很感动。\n\n下次我会提前预约。"
+      }
+    },
+    {
+      "text": "사장님이 정말 친절합니다!\n외로운 여자손님들도 알아서 잘 맞춰주십니다ㅋㅋ\n방 안내부터 서비스까지 세심하게 챙겨주셔서\n기분 좋게 놀다 왔어요. 단골인 이유~ ♡\n사장님 고맙습니다",
+      "translations": {
+        "en": "The owner is so kind! They make sure female guests who come alone feel comfortable too. From showing us to our room to the service, everything was thoughtful. I had such a good time. This is why I'm a regular~ ♡ Thank you, boss!",
+        "ja": "店主さんが本当に親切です！おひとりで来た女性のお客様にも、さりげなく気を配ってくれます。部屋の案内からサービスまで丁寧で、気持ちよく楽しめました。常連になった理由です〜♡ 店主さん、ありがとうございます！",
+        "zh": "老板真的很亲切！也会细心照顾独自前来的女客人。从带我们进房间到各项服务都很周到，玩得特别开心。这就是我常来的原因～♡ 老板，谢谢您！"
+      }
+    }
   ]
 }
