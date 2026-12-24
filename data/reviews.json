@@ -1,7 +1,7 @@
 {
   "googleMapsUrl": "https://maps.google.com/?cid=11080338676864861862&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
   "kakaoMapUrl": "https://place.map.kakao.com/164845742",
-  "rating": 5.0,
+  "rating": 5,
   "reviewCount": 2,
   "checkedAt": "2026-12-24",
   "reviews": [
@@ -11,7 +11,17 @@
       "rating": 5,
       "dateLabel": "2026-12-24",
       "detail": "음식 5 · 서비스 5 · 분위기 5 · 1인당 가격: ₩80,000~90,000 · 그룹 크기: 2명, 3~4명, 모든 크기의 그룹에 적합 · 대기 시간: 대기 시간 없음 · 주차 공간: 주차 공간이 많음 · 주차 옵션: 무료 주차장 · 주차: 가게 바로 앞에 주차장이 구비되어있어서 편했어요",
-      "text": "연산동노래방 중에서 시설만큼은 최고인 것 같아용! 👍 친구랑 1차 갔다가 평일, 주말 할 것 없이 2차로 자주 가는 곳입니당!!! 수다도 떨고 노래도 부르다 보면 시간이 왜 이렇게 빨리 가는지 모르겠어요ㅜ~ㅠ 모든 룸에 개별 화장실까지 갖춰져 있는데, 화장실도 깨끗하고 칫솔·치약까지 구비되어 있어요! 입냄새 방지 시스템까지 구비 완료ㅋㅋㅋ!! 열심히 술 먹고 귀가할 때 대리운전까지 불러주셔서 감사했습니다ㅎㅎ 이런 사소한 부분까지 신경 써주시는 센스✨ 친절한 사장님♥︎ 친절한 웨이터♥︎ 항상 화이팅입니당! 아우디 대박 나세요!!"
+      "text": "연산동노래방 중에서 시설만큼은 최고인 것 같아용! 👍 친구랑 1차 갔다가 평일, 주말 할 것 없이 2차로 자주 가는 곳입니당!!! 수다도 떨고 노래도 부르다 보면 시간이 왜 이렇게 빨리 가는지 모르겠어요ㅜ~ㅠ 모든 룸에 개별 화장실까지 갖춰져 있는데, 화장실도 깨끗하고 칫솔·치약까지 구비되어 있어요! 입냄새 방지 시스템까지 구비 완료ㅋㅋㅋ!! 열심히 술 먹고 귀가할 때 대리운전까지 불러주셔서 감사했습니다ㅎㅎ 이런 사소한 부분까지 신경 써주시는 센스✨ 친절한 사장님♥︎ 친절한 웨이터♥︎ 항상 화이팅입니당! 아우디 대박 나세요!!",
+      "translations": {
+        "en": "Among karaoke lounges in Yeonsan-dong, the facilities are the best! 👍 I came for the first round with a friend, and we often come back for round two on both weekdays and weekends!!! We chat and sing, and somehow time flies by. Every room has its own bathroom, and the bathrooms are clean and stocked with toothbrushes and toothpaste! Even a breath-freshening setup is ready, haha!! Thank you for even calling us a designated driver when it was time to head home after drinks. I love how you pay attention to little things like that✨ The owner is so kind♥︎ and the staff are so kind♥︎ Keep it up! Wishing Audi lots of success!!",
+        "ja": "蓮山洞のカラオケ店の中でも、設備は最高だと思います！👍 友達と1軒目に行ったあと、平日も週末も2軒目によく利用しています!!! おしゃべりしたり歌ったりしていると、時間があっという間です。全室に専用トイレがあり、トイレもきれいで歯ブラシと歯磨き粉まで用意されています！口臭対策までばっちり（笑）!! お酒を楽しんで帰るときには、運転代行まで呼んでくださってありがとうございました。こういう細かいところまで気を配ってくださるのが素敵です✨ 親切な店主さん♥︎ 親切なスタッフさん♥︎ これからも頑張ってください！アウディの大繁盛を願っています!!",
+        "zh": "在莲山洞的K歌房里，这里的设施真的数一数二！👍 我和朋友先去吃了第一轮，平日周末都会常来这里唱第二轮!!! 一边聊天一边唱歌，时间总是过得特别快。每个包间都有独立卫生间，卫生间很干净，还备有牙刷和牙膏！连清新口气的用品都准备好了哈哈!! 喝完酒回家时，还帮我们叫了代驾，真的很感谢。连这些小细节都照顾到，太贴心了✨ 老板很亲切♥︎ 工作人员也很亲切♥︎ 请继续加油！祝Audi生意兴隆!!"
+      },
+      "detailTranslations": {
+        "en": "Food 5 · Service 5 · Atmosphere 5 · Price per person: ₩80,000–90,000 · Group size: 2, 3–4, suitable for all group sizes · Wait time: None · Parking: Plenty of spaces · Parking option: Free parking · Parking: Convenient lot right in front of the venue",
+        "ja": "料理 5 · サービス 5 · 雰囲気 5 · 1人あたり: ₩80,000～90,000 · グループ人数: 2人、3～4人、あらゆる人数に対応 · 待ち時間: なし · 駐車スペース: 多数 · 駐車場: 無料駐車場 · 駐車場: 店のすぐ前にあり便利でした",
+        "zh": "餐食 5 · 服务 5 · 氛围 5 · 人均价格：₩80,000–90,000 · 适合人数：2人、3–4人及各种规模的团体 · 等候时间：无需等待 · 停车位：车位充足 · 停车选项：免费停车场 · 停车：店门前就有停车场，非常方便"
+      }
     },
     {
       "author": "이현",
@@ -28,42 +38,72 @@
       "tag": "친절한 서비스",
       "icon": "crown",
       "rating": 5,
-      "text": "사장님이 정말 친절합니다!\n외로운 여자손님들도 알아서 잘 맞춰주십니다ㅋㅋ\n방 안내부터 서비스까지 세심하게 챙겨주셔서\n기분 좋게 놀다 왔어요. 단골인 이유~ ♡"
+      "text": "사장님이 정말 친절합니다!\n외로운 여자손님들도 알아서 잘 맞춰주십니다ㅋㅋ\n방 안내부터 서비스까지 세심하게 챙겨주셔서\n기분 좋게 놀다 왔어요. 단골인 이유~ ♡",
+      "translations": {
+        "en": "The owner is so kind! They make sure female guests who come alone feel comfortable too. From showing us to our room to the service, everything was thoughtful. I had such a good time. This is why I'm a regular~ ♡",
+        "ja": "店主さんが本当に親切です！おひとりで来た女性のお客様にも、さりげなく気を配ってくれます。部屋の案内からサービスまで丁寧で、気持ちよく楽しめました。常連になった理由です〜♡",
+        "zh": "老板真的很亲切！也会细心照顾独自前来的女客人。从带我们进房间到各项服务都很周到，玩得特别开心。这就是我常来的原因～♡"
+      }
     },
     {
       "author": "민석",
       "tag": "15인 단체 방문",
       "icon": "users",
       "rating": 5,
-      "text": "단체 15명이 함께 방문.\n방이 넓고 쾌적해서 너무 편하게 놀았어요!\n연산동에서 이렇게 큰 단체룸은 아우디가 최고~!!!!"
+      "text": "단체 15명이 함께 방문.\n방이 넓고 쾌적해서 너무 편하게 놀았어요!\n연산동에서 이렇게 큰 단체룸은 아우디가 최고~!!!!",
+      "translations": {
+        "en": "We visited as a group of 15. The room was spacious and comfortable, so we had a great time! Audi has the best large group room in Yeonsan-dong!!!!",
+        "ja": "15人のグループで利用しました。部屋が広くて快適で、とても楽しく過ごせました！蓮山洞でこんなに広い団体ルームなら、アウディが最高です〜!!!!",
+        "zh": "我们15个人一起过来的。房间宽敞又舒适，玩得特别尽兴！在莲山洞，这么大的团体包间非Audi莫属～!!!!"
+      }
     },
     {
       "author": "지연이",
       "tag": "눈꽃빙수 맛집",
       "icon": "bingsu",
       "rating": 5,
-      "text": "노래방에 눈꽃빙수가 이렇게 맛있다고요?!\n진짜 빙수 맛집이에요ㅋㅋ\n노래 부르다 중간에 빙수로 완전 힐링했어요♡\n사장님 화이팅입니다!"
+      "text": "노래방에 눈꽃빙수가 이렇게 맛있다고요?!\n진짜 빙수 맛집이에요ㅋㅋ\n노래 부르다 중간에 빙수로 완전 힐링했어요♡\n사장님 화이팅입니다!",
+      "translations": {
+        "en": "The snowflake bingsu at a karaoke room is really this good?! This is seriously a bingsu spot. We took a break from singing and the bingsu was such a treat♡ Keep it up, boss!",
+        "ja": "カラオケ店の雪花かき氷がこんなにおいしいなんて?! 本当にかき氷のおいしいお店です（笑）。歌の途中に食べたかき氷で、すっかり癒やされました♡ 店主さん、応援しています！",
+        "zh": "K歌房里的雪花冰竟然这么好吃？！这里真的是冰品宝藏店哈哈。唱歌唱到一半吃上一份雪花冰，整个人都被治愈了♡ 老板加油！"
+      }
     },
     {
       "author": "이도현",
       "tag": "고급스러운 시설",
       "icon": "gem",
       "rating": 5,
-      "text": "시설이 연산동 중에 진짜 깨끗하고 관리가 잘 되어있음^^\n사장님 추천에 대화 잘 통하는 언니들이랑 잘 놀다 갔습니다.\n인테리어도 고급스러워서 최고임당^^"
+      "text": "시설이 연산동 중에 진짜 깨끗하고 관리가 잘 되어있음^^\n사장님 추천에 대화 잘 통하는 언니들이랑 잘 놀다 갔습니다.\n인테리어도 고급스러워서 최고임당^^",
+      "translations": {
+        "en": "One of the cleanest, best-maintained places in Yeonsan-dong^^ The owner recommended some great company, and we had a lovely time. The interior feels upscale too—excellent all around^^",
+        "ja": "蓮山洞の中でも本当にきれいで、よく管理されているお店です^^ 店主さんのおすすめで、話の合うスタッフの方々と楽しく過ごせました。内装も高級感があって最高です^^",
+        "zh": "这里的设施在莲山洞一带真的很干净，维护得也很好^^ 按老板推荐，和很聊得来的姐姐们玩得很开心。装修也很有高级感，整体特别棒^^"
+      }
     },
     {
       "author": "수빈",
       "tag": "빵빵한 사운드",
       "icon": "headphones",
       "rating": 5,
-      "text": "사운드가 진짜 빵빵해서 자꾸 가자나요~\n마이크 음질도 좋고 에코도 딱 맞아서\n노래 부르는 맛이 제대로!\n오늘도 스트레스 확 풀고 왔습니다! 사장님 픽 최고. ♡"
+      "text": "사운드가 진짜 빵빵해서 자꾸 가자나요~\n마이크 음질도 좋고 에코도 딱 맞아서\n노래 부르는 맛이 제대로!\n오늘도 스트레스 확 풀고 왔습니다! 사장님 픽 최고. ♡",
+      "translations": {
+        "en": "The sound is so powerful that I keep coming back~ The microphones sound great and the echo is just right, so singing is a real joy! I blew off all my stress again today. The owner's picks are the best. ♡",
+        "ja": "音響が本当に迫力満点で、つい何度も来ちゃいます〜。マイクの音質もいいし、エコーもちょうどよくて、歌うのが最高に気持ちいい！今日もストレスをすっきり発散できました。店主さんのおすすめ、最高です♡",
+        "zh": "音响效果真的很棒，让人忍不住总想来～麦克风音质好，混响也恰到好处，唱歌特别过瘾！今天又彻底释放了压力。老板推荐的地方果然赞。♡"
+      }
     },
     {
       "author": "정지훈",
       "tag": "청결하고 쾌적한 환경",
       "icon": "leaf",
       "rating": 5,
-      "text": "청결도가 정말 좋고, 방마다 정리도 깔끔하고\n담배 냄새도 없어서 쾌적하게 놀았어요.\n언니들도 최고ㅎ"
+      "text": "청결도가 정말 좋고, 방마다 정리도 깔끔하고\n담배 냄새도 없어서 쾌적하게 놀았어요.\n언니들도 최고ㅎ",
+      "translations": {
+        "en": "Everything was so clean and each room was neatly prepared. There was no smell of smoke, so it felt fresh and comfortable. The staff were great tooㅎ",
+        "ja": "清潔感があって、どの部屋もきれいに整っていました。タバコのにおいもなく、快適に過ごせました。スタッフの皆さんも最高ですㅎ",
+        "zh": "卫生状况很好，每个房间都收拾得整整齐齐，也没有烟味，待着很舒服。姐姐们也特别棒ㅎ"
+      }
     }
   ]
 }
