@@ -61,6 +61,7 @@ p{color:var(--muted);margin:0 auto 12px;max-width:720px}
 .two-col ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
 .two-col li{margin-bottom:5px}
 .faq-list{max-width:780px;margin:18px auto 0;border-top:1px solid #3c2f29}
+.faq-contact-note{max-width:680px;margin:20px auto 8px;color:var(--gold-soft);line-height:1.65;text-align:center}
 details{text-align:left;border-bottom:1px solid #3c2f29;padding:14px 6px}
 summary{cursor:pointer;font-weight:600;font-size:15px;min-height:28px;color:var(--text);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
 summary::-webkit-details-marker{display:none}
