@@ -271,6 +271,35 @@
           });
         return data;
       });
+    var initialFaqDeepLink = window.location.hash === '#faq';
+    var faqAnchorInterrupted = false;
+    if (initialFaqDeepLink) {
+      window.addEventListener('wheel', function () { faqAnchorInterrupted = true; }, {passive:true});
+      window.addEventListener('touchmove', function () { faqAnchorInterrupted = true; }, {passive:true});
+      window.addEventListener('keydown', function (event) {
+        if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key))
+          faqAnchorInterrupted = true;
+      });
+    }
+    async function settleInitialFaqAnchor() {
+      if (!initialFaqDeepLink || faqAnchorInterrupted || window.location.hash !== '#faq') return;
+      await reviewDataPromise.catch(function () {});
+      if (document.fonts && document.fonts.ready)
+        await document.fonts.ready.catch(function () {});
+      await new Promise(function (resolve) {
+        requestAnimationFrame(function () { requestAnimationFrame(resolve); });
+      });
+      if (faqAnchorInterrupted || window.location.hash !== '#faq') return;
+      var target = document.getElementById('faq');
+      if (!target) return;
+      var padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      var top = target.getBoundingClientRect().top + window.pageYOffset - padding;
+      var root = document.documentElement;
+      var previousBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, top);
+      root.style.scrollBehavior = previousBehavior;
+    }
 
     function formatStars(value) {
       var n = Math.max(0, Math.min(5, Math.round(Number(value) || 0)));
@@ -433,7 +462,7 @@
         zh: ['查看更多评价', '重试']
       };
       var labels = moreLabels[langKey] || moreLabels.ko;
-      var cursor = null, loading = false;
+      var cursor = null, loading = false, firstPagePending = true;
       if (regularList && regularSection) {
         var more = document.createElement('button');
         more.type = 'button';
@@ -461,14 +490,21 @@
               regularList.replaceChildren.apply(regularList, oldCards.concat(newCards));
               regularSection.hidden = !regularList.childElementCount;
             }
+            firstPagePending = false;
             cursor = page.nextCursor || null;
             more.textContent = labels[0];
             more.hidden = !cursor;
           } catch (_) {
-            if (!first) { more.textContent = labels[1]; more.hidden = false; }
-          } finally { loading = false; more.disabled = false; }
+            regularSection.hidden = false;
+            more.textContent = labels[1];
+            more.hidden = false;
+          } finally {
+            loading = false;
+            more.disabled = false;
+            if (first) await settleInitialFaqAnchor();
+          }
         }
-        more.addEventListener('click', function () { loadRegular(false); });
+        more.addEventListener('click', function () { loadRegular(firstPagePending); });
         loadRegular(true);
       }
     }

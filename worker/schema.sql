@@ -10,8 +10,6 @@ CREATE TABLE IF NOT EXISTS guest_reviews (
  version INTEGER NOT NULL DEFAULT 1,
  fingerprint TEXT
 );
-CREATE INDEX IF NOT EXISTS guest_status ON guest_reviews(state,created DESC);
-CREATE INDEX IF NOT EXISTS guest_duplicate ON guest_reviews(fingerprint,created);
 CREATE INDEX IF NOT EXISTS session_expiry ON sessions(expiry);
 CREATE INDEX IF NOT EXISTS attempt_expiry ON attempts(expiry);
 CREATE TABLE IF NOT EXISTS guest_imports (name TEXT PRIMARY KEY);

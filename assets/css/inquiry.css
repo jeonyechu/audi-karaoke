@@ -8,6 +8,7 @@
 .inquiry-page label { display:block; margin:12px 0; }
 .inquiry-page input:not([type=checkbox]), .inquiry-page textarea { display:block; width:100%; margin-top:6px; }
 .inquiry-page fieldset { border:1px solid var(--line); border-radius:12px; margin:18px 0; padding:8px 14px; }
+.inquiry-page .method-note { margin:-10px 0 16px; color:var(--muted); font-size:.92em; line-height:1.55; }
 .inquiry-page input[type=checkbox] { min-height:auto; width:18px; height:18px; vertical-align:middle; accent-color:var(--gold); }
 .inquiry-page .btn { width:100%; margin-top:10px; }
 .inquiry-page #status { color:var(--gold-soft); }

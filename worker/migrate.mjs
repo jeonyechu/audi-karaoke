@@ -1,4 +1,4 @@
-import { missingColumns } from "./columns.mjs";
+import { missingColumns, missingReviewColumns } from "./columns.mjs";
 // Never rebuild tables. SQLite lacks ADD COLUMN IF NOT EXISTS.
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -34,7 +34,15 @@ function run(command) {
 }
 const file = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 run(file("schema.sql") + "\n" + file("inquiries.sql"));
+const reviewCols = new Set(run("PRAGMA table_info(guest_reviews)").map((c) => c.name));
+const reviewAdditions = missingReviewColumns(reviewCols);
 const cols = new Set(run("PRAGMA table_info(inquiries)").map((c) => c.name));
 const additions = missingColumns(cols);
-run([...additions, file("inquiry-board.sql")].join("\n"));
-console.log("D1 migration OK, columns added:", additions.length);
+run([
+  ...reviewAdditions,
+  ...additions,
+  "CREATE INDEX IF NOT EXISTS guest_status ON guest_reviews(state,created DESC);",
+  "CREATE INDEX IF NOT EXISTS guest_duplicate ON guest_reviews(fingerprint,created);",
+  file("inquiry-board.sql"),
+].join("\n"));
+console.log("D1 migration OK, columns added:", reviewAdditions.length + additions.length);
