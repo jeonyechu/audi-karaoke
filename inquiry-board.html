@@ -20,13 +20,14 @@
   <meta name="twitter:image" content="https://jeonyechu.github.io/audi-karaoke/assets/images/audi-share-v3.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/css/audi.css?v=layout-20261224-1">
-  <link rel="stylesheet" href="assets/css/inquiry.css?v=actions-20261224-1">
-  <script src="assets/js/inquiry.js?v=edit-20261224-1" defer></script>
+  <link rel="stylesheet" href="assets/css/inquiry.css?v=home-intro-20261224-1">
+  <script src="assets/js/inquiry.js?v=home-intro-20261224-1" defer></script>
 </head>
 <body>
   <main class="inquiry-page">
     <a id="back" href="./">← 홈페이지로</a>
     <h1 id="title" tabindex="-1">아우디 문의 게시판</h1>
+    <p id="boardIntro">예약 시간·이용 요금 등 궁금한 점을 문의 게시판에 남겨주세요.</p>
     <div id="boardList">
       <p id="listNotice">닉네임·작성일·답변 상태가 목록에 표시됩니다. 내용은 비밀번호로 확인하세요.</p>
       <button id="write" class="btn" type="button">＋ 문의 작성</button>
@@ -80,6 +81,7 @@
         <button id="editStart" type="button" hidden>수정하기</button>
         <button id="deleteStart" type="button" hidden>내 문의 삭제</button>
         <button id="returnList" type="button">목록으로</button>
+        <a id="homeButton" class="home-action" href="./">홈으로</a>
       </div>
     </div>
     <p id="status" role="status" aria-live="polite"></p>

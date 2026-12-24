@@ -3,6 +3,7 @@
     ko: {
       back: "홈페이지로",
       title: "아우디 문의 게시판",
+      boardIntro: "예약 시간·이용 요금 등 궁금한 점을 문의 게시판에 남겨주세요.",
       listNotice:
         "닉네임·작성일·답변 상태가 공개됩니다. 글은 비밀번호로 확인하세요.",
       write: "＋ 문의 작성",
@@ -47,6 +48,7 @@
     en: {
       back: "Back to website",
       title: "Audi inquiry board",
+      boardIntro: "Ask about booking times, prices, and other details on the inquiry board.",
       listNotice:
         "Nicknames, dates and reply status are public. Enter your password to read a post.",
       write: "＋ Write inquiry",
@@ -91,6 +93,7 @@
     ja: {
       back: "サイトへ戻る",
       title: "アウディ お問い合わせ掲示板",
+      boardIntro: "予約時間や料金などのご質問は、お問い合わせ掲示板をご利用ください。",
       listNotice:
         "名前・日付・返信状況が表示されます。本文はパスワードで確認できます。",
       write: "＋ お問い合わせを書く",
@@ -134,6 +137,7 @@
     zh: {
       back: "返回网站",
       title: "奥迪咨询留言板",
+      boardIntro: "预约时间、价格等问题，请在咨询留言板留言。",
       listNotice: "昵称、日期和回复状态会公开。请输入密码查看内容。",
       write: "＋ 撰写咨询",
       writeTitle: "填写咨询",
@@ -208,6 +212,7 @@
     if ($(id)) $(id).textContent = label;
   document.title = w.title;
   $("back").href = { ko: "./", en: "./en/", ja: "./ja/", zh: "./zh/" }[key];
+  $("homeButton").href = $("back").href;
   const searchLabels = {
     ko: [
       "글쓴이 검색",
