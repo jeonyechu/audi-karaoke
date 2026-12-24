@@ -127,12 +127,12 @@ const own=await request("/api/inquiries/create",{nickname:"작성자",body:"삭�
 assert.equal(own.status,200);
 const ownId=(await own.json()).id;
 const remove=(password,origin)=>request("/api/inquiries/delete",{id:ownId,password},null,origin);
-assert.equal((await remove("1234","https://evil.example")).status,403);
-assert.equal((await remove("wrong")).status,401);
+assert.equal((await remove("123456","https://evil.example")).status,403);
+assert.equal((await remove("000000")).status,401);
 assert.equal((await request("/api/inquiries/lookup",{id:ownId,password:"123456"})).status,200);
-assert.equal((await remove("1234")).status,200);
+assert.equal((await remove("123456")).status,200);
 assert.equal((await request("/api/inquiries/lookup",{id:ownId,password:"123456"})).status,404);
-assert.equal((await remove("1234")).status,404);
+assert.equal((await remove("123456")).status,404);
 console.log("PASS author deletion, password and origin protection");
 
 // Author edits require a password and the current version.
@@ -144,7 +144,7 @@ const opened=await (await request("/api/inquiries/lookup",{id:editId,password:"1
 assert.equal(opened.nickname,"수정작성자");
 assert.equal(opened.version,1);
 const edit=(extra={})=>request("/api/inquiries/edit",{id:editId,password:"123456",version:1,nickname:"수정작성자",body:"바뀐 문의",...extra});
-assert.equal((await edit({password:"wrong"})).status,401);
+assert.equal((await edit({password:"000000"})).status,401);
 assert.equal((await request("/api/inquiries/edit",{id:editId,password:"123456",version:1,nickname:"수정작성자",body:"바뀐 문의"},null,"https://evil.example")).status,403);
 assert.equal((await edit({body:""})).status,400);
 assert.equal((await edit()).status,200);
