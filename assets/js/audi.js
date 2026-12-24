@@ -385,8 +385,9 @@
             !Number.isInteger(item.rating) || item.rating < 1 || item.rating > 5) return;
         var author = String(item.author || '');
         var guestText = String(item.text || '').trim();
-        if (langKey !== 'ko' && item.translations && item.translations[langKey]) {
-          guestText = String(item.translations[langKey]).trim();
+        var guestTranslations = item.translations || translationsByText[guestText];
+        if (langKey !== 'ko' && guestTranslations && guestTranslations[langKey]) {
+          guestText = String(guestTranslations[langKey]).trim();
         }
         var rating = Math.max(0, Math.min(5, Math.round(Number(item.rating) || 0)));
 
