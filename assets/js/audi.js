@@ -1,6 +1,8 @@
 (function () {
   'use strict';
 
+  console.log('%c기획·제작: 전예주 (CHUCHU) · 협력: 김범식 (아우디 대표)', 'color:#d4af37;font-weight:bold;');
+
   var cfg = Object.assign(
     {
       phone: '010-4873-5070',
