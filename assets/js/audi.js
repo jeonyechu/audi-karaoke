@@ -80,7 +80,7 @@
   var reviewText = REVIEW_I18N[langKey] || REVIEW_I18N.ko;
   var detailNames = DETAIL_NAMES[langKey] || DETAIL_NAMES.ko;
 
-  /* Regular-guest minimal review cards (data/reviews.json -> regularReviews). Guest text stays in Korean. */
+  /* Review copy keeps the Korean original and shows a reviewed translation when available. */
   var REGULAR_I18N = {
     ko: {
       heading: '단골 고객들이 전하는 아우디 이야기',
@@ -251,6 +251,22 @@
     var body = document.body;
     var path = (body && body.dataset && body.dataset.reviewsPath) ||
       REVIEWS_FALLBACK_PATH[langKey] || 'data/reviews.json';
+    var translationsByText = Object.create(null);
+    var reviewDataPromise = window.fetch(path, { cache: 'no-cache' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('reviews translation data unavailable');
+        return response.json();
+      })
+      .then(function (data) {
+        (Array.isArray(data.reviews) ? data.reviews : [])
+          .concat(Array.isArray(data.regularReviews) ? data.regularReviews : [])
+          .forEach(function (item) {
+            if (item && typeof item.text === 'string' && item.translations) {
+              translationsByText[item.text.trim()] = item.translations;
+            }
+          });
+        return data;
+      });
 
     function formatStars(value) {
       var n = Math.max(0, Math.min(5, Math.round(Number(value) || 0)));
@@ -283,6 +299,10 @@
         if (!review) return;
         var author = String(review.author || '');
         var reviewBody = String(review.text || '').trim();
+        var reviewTranslations = review.translations || translationsByText[reviewBody];
+        if (langKey !== 'ko' && reviewTranslations && reviewTranslations[langKey]) {
+          reviewBody = String(reviewTranslations[langKey]).trim();
+        }
         var reviewRating = Math.max(0, Math.min(5, Math.round(Number(review.rating) || 0)));
         var source = String(review.source || '');
         var sourceLabel = /google/i.test(source) ? reviewText.sourceGoogle : source;
@@ -321,8 +341,10 @@
         if (hasRating) addChip(scores, reviewText.scoreRating(rating.toFixed(1)));
         addChip(scores, reviewText.scoreCount(count));
         if (!reviewBody) addChip(scores, reviewText.scoreNoText);
-        if (review.detail) {
-          String(review.detail).split('·').forEach(function (token) {
+        var reviewDetail = review.detailTranslations && review.detailTranslations[langKey]
+          ? review.detailTranslations[langKey] : review.detail;
+        if (reviewDetail) {
+          String(reviewDetail).split('·').forEach(function (token) {
             var part = token.trim();
             if (!part) return;
             var match = part.match(/^(\S+)\s+(\d+(?:\.\d+)?)$/);
@@ -362,6 +384,9 @@
             !Number.isInteger(item.rating) || item.rating < 1 || item.rating > 5) return;
         var author = String(item.author || '');
         var guestText = String(item.text || '').trim();
+        if (langKey !== 'ko' && item.translations && item.translations[langKey]) {
+          guestText = String(item.translations[langKey]).trim();
+        }
         var rating = Math.max(0, Math.min(5, Math.round(Number(item.rating) || 0)));
 
         var card = document.createElement('article');
@@ -422,6 +447,7 @@
             if (!response.ok) throw new Error('reviews unavailable');
             var page = await response.json();
             if (!page || !Array.isArray(page.reviews)) throw new Error('invalid reviews');
+            await reviewDataPromise.catch(function () {});
             if (first) renderRegularReviews({regularReviews: page.reviews});
             else {
               var oldCards = Array.from(regularList.children);
@@ -442,11 +468,7 @@
       }
     }
 
-    window.fetch(path, { cache: 'no-cache' })
-      .then(function (response) {
-        if (!response.ok) throw new Error('reviews fetch failed');
-        return response.json();
-      })
+    reviewDataPromise
       .then(renderReviews)
       .catch(function () {
         /* Keep the Google fallback. Never revive deleted guest reviews. */
