@@ -260,6 +260,7 @@
       .then(function (data) {
         (Array.isArray(data.reviews) ? data.reviews : [])
           .concat(Array.isArray(data.regularReviews) ? data.regularReviews : [])
+          .concat(Array.isArray(data.reviewTranslations) ? data.reviewTranslations : [])
           .forEach(function (item) {
             if (item && typeof item.text === 'string' && item.translations) {
               translationsByText[item.text.trim()] = item.translations;
