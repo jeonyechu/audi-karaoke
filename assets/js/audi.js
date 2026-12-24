@@ -253,7 +253,7 @@
       REVIEWS_FALLBACK_PATH[langKey] || 'data/reviews.json';
     var translationsByText = Object.create(null);
     function normalizeReviewText(value) {
-      return String(value || '').replace(/\\s+/g, ' ').trim();
+      return String(value || '').replace(/\s+/g, ' ').trim();
     }
     var reviewDataPromise = window.fetch(path, { cache: 'no-cache' })
       .then(function (response) {
