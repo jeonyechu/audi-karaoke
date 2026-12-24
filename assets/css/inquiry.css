@@ -1,5 +1,7 @@
 [hidden] { display:none !important; }
 .inquiry-page { width:min(100%,640px); margin:auto; padding:24px 22px 80px; }
+.inquiry-page .home-link { display:inline-flex; align-items:center; min-height:46px; margin:0 0 14px; padding:10px 18px; border:1px solid var(--gold); border-radius:10px; background:var(--gold); color:#150f12; font-weight:700; text-decoration:none; }
+.inquiry-page .home-link:focus-visible { outline:2px solid var(--gold-soft); outline-offset:3px; }
 .inquiry-page #boardIntro { margin:12px 0 20px; color:var(--gold-soft); line-height:1.65; }
 .inquiry-page > a, .inquiry-page summary { color:var(--gold-soft); }
 .inquiry-page form, .inquiry-page details, #receipt { margin:20px 0; padding:20px; border:1px solid var(--line); border-radius:16px; background:rgba(25,20,29,.94); }
