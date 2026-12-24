@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/css/audi.css?v=layout-20261224-1">
   <link rel="stylesheet" href="assets/css/inquiry.css?v=answer-policy-20261224-2">
-  <script src="assets/js/inquiry.js?v=answer-policy-20261224-2" defer></script>
+  <script src="assets/js/inquiry.js?v=pin-six-20261224-1" defer></script>
 </head>
 <body>
   <main class="inquiry-page">
@@ -51,7 +51,7 @@
       </fieldset>
       <p id="methodNote" class="method-note">답변받을 방법을 선택해 주세요. 여러 개를 선택해도 선택한 방법 중 한 가지로 답변드리면 문의가 완료됩니다.</p>
       <label id="phoneField" hidden><span id="phoneLabel">연락받을 전화번호</span><input id="phone" type="tel" autocomplete="tel" maxlength="25"></label>
-      <label><span id="passwordLabel">게시글 비밀번호 (4자 이상)</span><input id="password" type="password" required autocomplete="new-password" minlength="4" maxlength="128"></label>
+      <label><span id="passwordLabel">게시글 비밀번호 (숫자 6자리)</span><input id="password" type="password" required autocomplete="new-password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6"></label>
       <p id="privacy">닉네임과 답변 상태는 목록에 표시됩니다. 본문과 연락처는 공개되지 않으며, 처리 완료 후 90일이 지나면 자동 삭제됩니다.</p>
       <label class="check"><input id="consent" type="checkbox" required> <span id="consentLabel">닉네임의 목록 표시와 문의·연락처 저장 및 답변 목적 이용에 동의합니다.</span></label>
       <button id="submit" class="btn" type="submit">문의 등록</button>
@@ -60,7 +60,7 @@
     <div id="lookupBox" hidden>
       <h2 id="selectedName"></h2>
       <form id="lookup">
-        <label><span id="lookupPasswordLabel">비밀번호</span><input id="lookupPassword" type="password" required autocomplete="current-password" maxlength="128"></label>
+        <label><span id="lookupPasswordLabel">비밀번호</span><input id="lookupPassword" type="password" required inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="current-password" maxlength="128"></label>
         <button class="btn" type="submit" id="lookupBtn">게시글 확인</button>
       </form>
       <div id="answer" tabindex="-1" hidden><h3 id="questionTitle">내 문의</h3><p id="questionText"></p><h3 id="answerTitle">답변</h3><p id="answerText"></p></div>
@@ -68,13 +68,13 @@
         <label><span id="editNameLabel">이름 또는 닉네임</span><input id="editNickname" required maxlength="30"></label>
         <label><span id="editBodyLabel">문의 내용</span><textarea id="editBody" required maxlength="2000" rows="6"></textarea></label>
         <p id="editNote">기존 답변은 유지됩니다. 저장하려면 비밀번호를 다시 입력해 주세요.</p>
-        <label><span id="editPasswordLabel">비밀번호</span><input id="editPassword" type="password" required autocomplete="current-password" maxlength="128"></label>
+        <label><span id="editPasswordLabel">비밀번호</span><input id="editPassword" type="password" required inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="current-password" maxlength="128"></label>
         <button class="btn" id="editSave" type="submit">수정 저장</button>
         <button id="editCancel" type="button">취소</button>
       </form>
       <form id="deleteInquiry" hidden>
         <p id="deleteWarning">삭제한 문의는 복구할 수 없습니다. 비밀번호를 다시 입력해 주세요.</p>
-        <label><span id="deletePasswordLabel">비밀번호</span><input id="deletePassword" type="password" required autocomplete="current-password" maxlength="128"></label>
+        <label><span id="deletePasswordLabel">비밀번호</span><input id="deletePassword" type="password" required inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="current-password" maxlength="128"></label>
         <button class="btn" id="deleteConfirm" type="submit">영구 삭제</button>
         <button id="deleteCancel" type="button">취소</button>
       </form>

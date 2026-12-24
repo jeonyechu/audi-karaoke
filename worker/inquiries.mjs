@@ -128,7 +128,7 @@ export async function publicInquiry(req, env, path, input) {
     )
       fail(400);
     const password = clean(input.password, 128);
-    if (password.length < 4) fail(400);
+    if (!/^[0-9]{6}$/.test(password)) fail(400);
     // Older cached clients have no UUID. They still get short-term deduplication.
     const key = input.requestKey ?? crypto.randomUUID();
     if (
@@ -205,6 +205,7 @@ export async function publicInquiry(req, env, path, input) {
     await rate(env, req, "lookup", 15, 900000);
     const id = clean(input.id, 36),
       password = clean(input.password, 128);
+    if (!/^[0-9]{6}$/.test(password)) fail(400);
     if (!/^[0-9a-f-]{36}$/.test(id)) fail(404);
     const row = await sql(
       env,

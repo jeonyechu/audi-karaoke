@@ -16,7 +16,7 @@
       smsLabel: "문자로 답변받기",
       boardLabel: "게시글로 답변받기",
       phoneLabel: "연락받을 전화번호",
-      passwordLabel: "게시글 비밀번호 (4자 이상)",
+      passwordLabel: "게시글 비밀번호 (숫자 6자리)",
       privacy:
         "닉네임과 답변 상태는 목록에 표시됩니다. 본문과 연락처는 공개되지 않으며, 처리 완료 후 90일이 지나면 자동 삭제됩니다.",
       consentLabel:
@@ -62,7 +62,7 @@
       smsLabel: "Text message",
       boardLabel: "Private board",
       phoneLabel: "Phone number",
-      passwordLabel: "Post password (at least 4 characters)",
+      passwordLabel: "Post password (6 digits)",
       privacy:
         "Nicknames and status are public. Messages and contact details remain private and are automatically deleted 90 days after processing is complete.",
       consentLabel:
@@ -108,7 +108,7 @@
       smsLabel: "SMSで返信",
       boardLabel: "非公開掲示板で返信",
       phoneLabel: "連絡先電話番号",
-      passwordLabel: "投稿パスワード（4文字以上）",
+      passwordLabel: "投稿パスワード（数字6桁）",
       privacy:
         "名前と返信状況は一覧に表示されます。本文と連絡先は非公開で、対応完了から90日後に自動削除されます。",
       consentLabel:
@@ -152,7 +152,7 @@
       smsLabel: "短信回复",
       boardLabel: "私密留言回复",
       phoneLabel: "联系电话",
-      passwordLabel: "留言密码（至少4位）",
+      passwordLabel: "留言密码（6位数字）",
       privacy: "昵称和回复状态公开，正文和联系方式不公开，并在处理完成90天后自动删除。",
       consentLabel: "我同意公开昵称并保存咨询和联系方式用于回复。",
       submit: "提交咨询",

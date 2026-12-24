@@ -5,7 +5,7 @@ def run_board(ctx,p,admin,session,post,click,site,worker):
     p.goto(url)
     p.click('#write')
     assert p.evaluate("document.activeElement.id")=='nickname'
-    pw=secrets.token_hex(2)
+    pw=f"{secrets.randbelow(1_000_000):06d}"
     p.fill('#nickname','로컬 문의')
     p.fill('#body','sample')
     p.check('#board')
@@ -66,7 +66,7 @@ def run_board(ctx,p,admin,session,post,click,site,worker):
     assert guest('lookup',dict(id=ref['id'],password=pw)).json()['status']=='handled'
     assert guest('list',dict(search='contact')).json()['rows'][0]['status']=='handled'
     import time
-    for _ in range(3): assert guest('lookup',dict(id=ref['id'],password=pw+'x')).status==401
+    for _ in range(3): assert guest('lookup',dict(id=ref['id'],password=f"{(int(pw)+1)%1_000_000:06d}")).status==401
     assert guest('lookup',dict(id=ref['id'],password=pw)).status==429
     time.sleep(2.2)
     assert guest('lookup',dict(id=ref['id'],password=pw)).status==200
