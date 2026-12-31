@@ -2,9 +2,27 @@
   "googleMapsUrl": "https://maps.google.com/?cid=11080338676864861862&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
   "kakaoMapUrl": "https://place.map.kakao.com/164845742",
   "rating": 5,
-  "reviewCount": 2,
-  "checkedAt": "2026-12-24",
+  "reviewCount": 3,
+  "checkedAt": "2026-12-31",
   "reviews": [
+    {
+      "author": "권영",
+      "source": "Google Maps",
+      "rating": 5,
+      "dateLabel": "2026-12-31",
+      "detail": "음식 5 · 서비스 5 · 분위기 5",
+      "text": "시설도 깔끔하고 마이크 음질이 좋아서 노래 부르기 좋네요. 사장님도 친절하시고 과일도 신선하고 맛있어요. 편하게 잘 놀다 갑니다. 다음에 또 방문할게요!",
+      "translations": {
+        "en": "The facilities are clean and the microphone sound quality is great, so it's a nice place to sing. The owner is kind too, and the fruit is fresh and delicious. I had a comfortable, wonderful time. I'll visit again next time!",
+        "ja": "設備もきれいでマイクの音質も良く、歌いやすいですね。店主さんも親切で、フルーツも新鮮でおいしいです。気持ちよく楽しく過ごせました。また次回も伺います！",
+        "zh": "设施很干净，麦克风音质也很好，很适合唱歌。老板也很亲切，水果新鲜又好吃。玩得很舒服很开心，下次还会再来！"
+      },
+      "detailTranslations": {
+        "en": "Food 5 · Service 5 · Atmosphere 5",
+        "ja": "料理 5 · サービス 5 · 雰囲気 5",
+        "zh": "食物 5 · 服务 5 · 氛围 5"
+      }
+    },
     {
       "author": "쥬얌",
       "source": "Google Maps",
@@ -27,9 +45,20 @@
       "author": "이현",
       "source": "Google Maps",
       "rating": 5,
-      "dateLabel": "2개월 전",
+      "dateLabel": "2026-12-31",
+      "edited": true,
       "detail": "음식 5 · 서비스 5 · 분위기 5",
-      "text": ""
+      "text": "분위기도 좋고 편하게 술 한잔하면서 즐기기 좋은 곳! 스트레스 풀고 싶거나 친구들과 신나게 놀고 싶은 날 추천합니다ㅎㅎ 사장님도 늘 힘내시고 지금보다 더 잘되셨으면 좋겠네요. 🙃🙃",
+      "translations": {
+        "en": "A great place with a nice atmosphere to relax and enjoy a drink! I recommend it for days when you want to blow off some stress or have fun with friends, haha. Keep your spirits up, owner — I hope things go even better for you than now. 🙃🙃",
+        "ja": "雰囲気も良く、気軽にお酒を一杯楽しむのにおすすめの場所です！ストレス発散したいときや、友達とワイワイ遊びたい日にぴったりですㅎㅎ 店主さんもいつも頑張ってくださいね、今よりもっとうまくいくことを願っています。🙃🙃",
+        "zh": "氛围也很好，是个可以轻松喝一杯、尽情享受的好地方！想解压或者想和朋友开心玩一场的日子，很推荐来这里哈哈。老板也一直加油，希望比现在发展得更好。🙃🙃"
+      },
+      "detailTranslations": {
+        "en": "Food 5 · Service 5 · Atmosphere 5",
+        "ja": "料理 5 · サービス 5 · 雰囲気 5",
+        "zh": "食物 5 · 服务 5 · 氛围 5"
+      }
     }
   ],
   "regularReviews": [

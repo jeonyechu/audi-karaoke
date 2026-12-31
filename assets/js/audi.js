@@ -36,6 +36,7 @@
   var REVIEW_I18N = {
     ko: {
       sourceGoogle: 'Google 지도',
+      editedSuffix: ' (수정됨)',
       badgeNote: function (count) { return 'Google 지도 확인 별점 · 리뷰 ' + count + '건'; },
       metaNoText: '텍스트 리뷰 없음',
       scoreRating: function (rating) { return '별점 ' + rating + ' / 5'; },
@@ -45,6 +46,7 @@
     },
     en: {
       sourceGoogle: 'Google Maps',
+      editedSuffix: ' (edited)',
       badgeNote: function (count) { return 'Verified on Google Maps · ' + count + (count === 1 ? ' review' : ' reviews'); },
       metaNoText: 'No text review',
       scoreRating: function (rating) { return 'Rating ' + rating + ' / 5'; },
@@ -54,6 +56,7 @@
     },
     ja: {
       sourceGoogle: 'Googleマップ',
+      editedSuffix: '（編集済み）',
       badgeNote: function (count) { return 'Googleマップ確認の評価 · 口コミ' + count + '件'; },
       metaNoText: 'テキストなし',
       scoreRating: function (rating) { return '評価 ' + rating + ' / 5'; },
@@ -63,6 +66,7 @@
     },
     zh: {
       sourceGoogle: 'Google 地图',
+      editedSuffix: '（已编辑）',
       badgeNote: function (count) { return 'Google 地图已验证评分 · ' + count + '条评价'; },
       metaNoText: '无文字评价',
       scoreRating: function (rating) { return '评分 ' + rating + ' / 5'; },
@@ -360,7 +364,7 @@
         var metaParts = [formatStars(reviewRating) || '★'];
         if (sourceLabel) metaParts.push(sourceLabel);
         if (reviewBody) {
-          if (review.dateLabel) metaParts.push(String(review.dateLabel));
+          if (review.dateLabel) metaParts.push(String(review.dateLabel) + (review.edited ? reviewText.editedSuffix : ''));
         } else if (review.dateLabel) {
           metaParts.push(reviewText.metaNoText);
         }
