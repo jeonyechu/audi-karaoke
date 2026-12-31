@@ -215,8 +215,16 @@
   for (const [id, label] of Object.entries(w))
     if ($(id)) $(id).textContent = label;
   document.title = w.title;
-  $("back").href = { ko: "./", en: "./en/", ja: "./ja/", zh: "./zh/" }[key];
+  $("back").href = { ko: "./", en: "./en/home/", ja: "./ja/home/", zh: "./zh/home/" }[key];
   $("homeButton").href = $("back").href;
+  const languagePicker = $("board-lang");
+  if (languagePicker) {
+    languagePicker.value = key;
+    languagePicker.setAttribute("aria-label", {ko:"언어 선택", en:"Choose language", ja:"言語選択", zh:"切换语言"}[key]);
+    languagePicker.addEventListener("change", () => {
+      location.assign("./inquiry-board.html?lang=" + languagePicker.value);
+    });
+  }
   const searchLabels = {
     ko: [
       "글쓴이 검색",
@@ -279,6 +287,7 @@
   function show(view, focus) {
     listRequest++;
     viewVersion++;
+    if (languagePicker) languagePicker.hidden = view !== "boardList";
     ["boardList", "inquiryForm", "lookupBox"].forEach(
       (id) => ($(id).hidden = id !== view),
     );

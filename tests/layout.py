@@ -63,6 +63,31 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
             p.keyboard.press('Escape')
             p.locator('header .brand').click()
             p.wait_for_url(base)
+    for lang in ['ko','en','ja','zh']:
+        prefix='' if lang=='ko' else lang+'/'
+        home=base+(prefix+'home/' if prefix else '')
+        for width in [390,1280]:
+            p.set_viewport_size(dict(width=width,height=850))
+            p.goto(home)
+            fits()
+            assert p.locator('header h1').is_visible()
+            assert p.locator('.languages a').count()==4
+            assert p.locator('.languages a[aria-current]').evaluate('a=>a.href')==home
+            for i, category in enumerate(['men','women','group']):
+                assert p.locator('main>a').nth(i).evaluate('a=>a.href')==base+prefix+category+'/'
+            p.locator('main>a').nth(1).click()
+            p.wait_for_url(base+prefix+'women/')
+            fits()
+            assert p.locator('.look').count()==8
+            assert p.locator('#lang').input_value()==lang
+            assert p.locator('.faq-contact a').evaluate('a=>a.href')==base+'inquiry-board.html?lang='+lang
+            dest='en' if lang=='ko' else 'ko'
+            p.select_option('#lang',dest)
+            p.wait_for_url(base+('en/' if dest=='en' else '')+'women/')
+            assert p.locator('.look').count()==8
+            p.goto(base+'inquiry-board.html?lang='+lang)
+            assert p.locator('#back').evaluate('a=>a.href')==home
+            assert p.locator('#board-lang').input_value()==lang
     p.goto(base+'#reviews')
     p.wait_for_url(base+'venue.html#reviews')
     for lang in ['ko','en','ja','zh']:

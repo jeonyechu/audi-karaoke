@@ -36,9 +36,164 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jeonyechu.github.io/audi-karaoke/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jeonyechu.github.io/audi-karaoke/venue.html"/>
   </url>
-  <url><loc>https://jeonyechu.github.io/audi-karaoke/</loc></url>
-  <url><loc>https://jeonyechu.github.io/audi-karaoke/men/</loc></url>
-  <url><loc>https://jeonyechu.github.io/audi-karaoke/women/</loc></url>
-  <url><loc>https://jeonyechu.github.io/audi-karaoke/group/</loc></url>
-  <url><loc>https://jeonyechu.github.io/audi-karaoke/all/</loc></url>
+  <url>
+    <loc>https://jeonyechu.github.io/audi-karaoke/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jeonyechu.github.io/audi-karaoke/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeonyechu.github.io/audi-karaoke/en/home/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeonyechu.github.io/audi-karaoke/ja/home/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jeonyechu.github.io/audi-karaoke/zh/home/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeonyechu.github.io/audi-karaoke/"/>
+  </url>
+  <url>
+    <loc>https://jeonyechu.github.io/audi-karaoke/en/home/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jeonyechu.github.io/audi-karaoke/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeonyechu.github.io/audi-karaoke/en/home/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeonyechu.github.io/audi-karaoke/ja/home/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jeonyechu.github.io/audi-karaoke/zh/home/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeonyechu.github.io/audi-karaoke/"/>
+  </url>
+  <url>
+    <loc>https://jeonyechu.github.io/audi-karaoke/ja/home/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jeonyechu.github.io/audi-karaoke/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeonyechu.github.io/audi-karaoke/en/home/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeonyechu.github.io/audi-karaoke/ja/home/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jeonyechu.github.io/audi-karaoke/zh/home/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeonyechu.github.io/audi-karaoke/"/>
+  </url>
+  <url>
+    <loc>https://jeonyechu.github.io/audi-karaoke/zh/home/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jeonyechu.github.io/audi-karaoke/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeonyechu.github.io/audi-karaoke/en/home/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeonyechu.github.io/audi-karaoke/ja/home/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jeonyechu.github.io/audi-karaoke/zh/home/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeonyechu.github.io/audi-karaoke/"/>
+  </url>
+  <url>
+    <loc>https://jeonyechu.github.io/audi-karaoke/men/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jeonyechu.github.io/audi-karaoke/men/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeonyechu.github.io/audi-karaoke/en/men/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeonyechu.github.io/audi-karaoke/ja/men/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jeonyechu.github.io/audi-karaoke/zh/men/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeonyechu.github.io/audi-karaoke/men/"/>
+  </url>
+  <url>
+    <loc>https://jeonyechu.github.io/audi-karaoke/en/men/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jeonyechu.github.io/audi-karaoke/men/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeonyechu.github.io/audi-karaoke/en/men/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeonyechu.github.io/audi-karaoke/ja/men/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jeonyechu.github.io/audi-karaoke/zh/men/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeonyechu.github.io/audi-karaoke/men/"/>
+  </url>
+  <url>
+    <loc>https://jeonyechu.github.io/audi-karaoke/ja/men/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jeonyechu.github.io/audi-karaoke/men/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeonyechu.github.io/audi-karaoke/en/men/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeonyechu.github.io/audi-karaoke/ja/men/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jeonyechu.github.io/audi-karaoke/zh/men/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeonyechu.github.io/audi-karaoke/men/"/>
+  </url>
+  <url>
+    <loc>https://jeonyechu.github.io/audi-karaoke/zh/men/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jeonyechu.github.io/audi-karaoke/men/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeonyechu.github.io/audi-karaoke/en/men/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeonyechu.github.io/audi-karaoke/ja/men/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jeonyechu.github.io/audi-karaoke/zh/men/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeonyechu.github.io/audi-karaoke/men/"/>
+  </url>
+  <url>
+    <loc>https://jeonyechu.github.io/audi-karaoke/women/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jeonyechu.github.io/audi-karaoke/women/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeonyechu.github.io/audi-karaoke/en/women/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeonyechu.github.io/audi-karaoke/ja/women/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jeonyechu.github.io/audi-karaoke/zh/women/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeonyechu.github.io/audi-karaoke/women/"/>
+  </url>
+  <url>
+    <loc>https://jeonyechu.github.io/audi-karaoke/en/women/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jeonyechu.github.io/audi-karaoke/women/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeonyechu.github.io/audi-karaoke/en/women/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeonyechu.github.io/audi-karaoke/ja/women/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jeonyechu.github.io/audi-karaoke/zh/women/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeonyechu.github.io/audi-karaoke/women/"/>
+  </url>
+  <url>
+    <loc>https://jeonyechu.github.io/audi-karaoke/ja/women/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jeonyechu.github.io/audi-karaoke/women/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeonyechu.github.io/audi-karaoke/en/women/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeonyechu.github.io/audi-karaoke/ja/women/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jeonyechu.github.io/audi-karaoke/zh/women/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeonyechu.github.io/audi-karaoke/women/"/>
+  </url>
+  <url>
+    <loc>https://jeonyechu.github.io/audi-karaoke/zh/women/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jeonyechu.github.io/audi-karaoke/women/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeonyechu.github.io/audi-karaoke/en/women/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeonyechu.github.io/audi-karaoke/ja/women/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jeonyechu.github.io/audi-karaoke/zh/women/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeonyechu.github.io/audi-karaoke/women/"/>
+  </url>
+  <url>
+    <loc>https://jeonyechu.github.io/audi-karaoke/group/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jeonyechu.github.io/audi-karaoke/group/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeonyechu.github.io/audi-karaoke/en/group/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeonyechu.github.io/audi-karaoke/ja/group/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jeonyechu.github.io/audi-karaoke/zh/group/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeonyechu.github.io/audi-karaoke/group/"/>
+  </url>
+  <url>
+    <loc>https://jeonyechu.github.io/audi-karaoke/en/group/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jeonyechu.github.io/audi-karaoke/group/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeonyechu.github.io/audi-karaoke/en/group/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeonyechu.github.io/audi-karaoke/ja/group/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jeonyechu.github.io/audi-karaoke/zh/group/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeonyechu.github.io/audi-karaoke/group/"/>
+  </url>
+  <url>
+    <loc>https://jeonyechu.github.io/audi-karaoke/ja/group/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jeonyechu.github.io/audi-karaoke/group/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeonyechu.github.io/audi-karaoke/en/group/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeonyechu.github.io/audi-karaoke/ja/group/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jeonyechu.github.io/audi-karaoke/zh/group/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeonyechu.github.io/audi-karaoke/group/"/>
+  </url>
+  <url>
+    <loc>https://jeonyechu.github.io/audi-karaoke/zh/group/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jeonyechu.github.io/audi-karaoke/group/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeonyechu.github.io/audi-karaoke/en/group/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeonyechu.github.io/audi-karaoke/ja/group/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jeonyechu.github.io/audi-karaoke/zh/group/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeonyechu.github.io/audi-karaoke/group/"/>
+  </url>
+  <url>
+    <loc>https://jeonyechu.github.io/audi-karaoke/all/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jeonyechu.github.io/audi-karaoke/all/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeonyechu.github.io/audi-karaoke/en/all/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeonyechu.github.io/audi-karaoke/ja/all/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jeonyechu.github.io/audi-karaoke/zh/all/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeonyechu.github.io/audi-karaoke/all/"/>
+  </url>
+  <url>
+    <loc>https://jeonyechu.github.io/audi-karaoke/en/all/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jeonyechu.github.io/audi-karaoke/all/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeonyechu.github.io/audi-karaoke/en/all/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeonyechu.github.io/audi-karaoke/ja/all/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jeonyechu.github.io/audi-karaoke/zh/all/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeonyechu.github.io/audi-karaoke/all/"/>
+  </url>
+  <url>
+    <loc>https://jeonyechu.github.io/audi-karaoke/ja/all/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jeonyechu.github.io/audi-karaoke/all/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeonyechu.github.io/audi-karaoke/en/all/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeonyechu.github.io/audi-karaoke/ja/all/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jeonyechu.github.io/audi-karaoke/zh/all/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeonyechu.github.io/audi-karaoke/all/"/>
+  </url>
+  <url>
+    <loc>https://jeonyechu.github.io/audi-karaoke/zh/all/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jeonyechu.github.io/audi-karaoke/all/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeonyechu.github.io/audi-karaoke/en/all/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeonyechu.github.io/audi-karaoke/ja/all/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jeonyechu.github.io/audi-karaoke/zh/all/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeonyechu.github.io/audi-karaoke/all/"/>
+  </url>
 </urlset>

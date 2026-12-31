@@ -59,3 +59,19 @@ body:has(#guest-dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){.look,.look img{transition:none}}
 .card-banner.portraits{aspect-ratio:4.5/1}
 #guest-dialog{margin:auto}
+
+html:not(:lang(ko)) :is(#choices,#styles){word-break:normal}
+html:not(:lang(ko)) #guest-dialog{overflow-wrap:anywhere;word-break:normal}
+html:not(:lang(ko)) .look b{font-size:clamp(18px,1.9vw,24px);letter-spacing:-.025em}
+html:not(:lang(ko)) .look .line{font-size:clamp(12px,1vw,14px);line-height:1.32;letter-spacing:normal}
+html:not(:lang(ko)) .look:before{background:linear-gradient(transparent 30%,#120b0830 47%,#100b0ade 74%,#100b0a)}
+html:not(:lang(ko)) .room .desc span{font-size:13px}
+html:not(:lang(ko)) #guest-dialog .actions button{white-space:normal;max-width:100%}
+@media(max-width:520px){
+ html:not(:lang(ko)) .look b{font-size:clamp(14px,4.1vw,19px);margin:5px 0 3px}
+ html:not(:lang(ko)) .look .line{font-size:clamp(11px,2.8vw,13px)}
+ html:not(:lang(ko)) .look .go{display:none}
+ html:not(:lang(ko)) .look .kicker{letter-spacing:.085em}
+ html:not(:lang(ko)) .look{aspect-ratio:.69}
+ html:not(:lang(ko)) #guest-dialog .actions button{flex:1 1 auto}
+}
