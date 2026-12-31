@@ -43,7 +43,10 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
             links.nth(i).click()
             p.wait_for_url(base+page+'/')
             fits()
-            assert p.locator('a[href="../venue.html#reviews"]').count()==1
+            assert p.locator('a[href="#reviews"]').count()==1
+            assert p.locator('#rooms .tile').count()==10
+            assert p.locator('#reviewForm').count()==1
+            assert p.locator('.hero-hallway').get_attribute('src').endswith(['audi-hallway-ai.webp','hall-men.webp','hall-empty.webp'][i])
             if i<2:
                 assert p.locator('.look').count()==8
                 p.locator('.look').last.click()
@@ -55,8 +58,8 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
                 p.locator('dialog .gold').click()
             assert p.locator('dialog #sms').get_attribute('href').startswith('sms:')
             p.keyboard.press('Escape')
-            p.locator('header .share').click()
-            assert p.locator('dialog img').get_attribute('src').endswith('share-'+page+'.jpg')
+            p.locator('footer .share').click()
+            assert p.locator('#guest-dialog img').get_attribute('src').endswith('share-'+page+'.jpg')
             p.keyboard.press('Escape')
             p.locator('header .brand').click()
             p.wait_for_url(base)
