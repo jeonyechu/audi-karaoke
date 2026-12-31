@@ -24,7 +24,7 @@
 <meta property="og:image" content="https://jeonyechu.github.io/audi-karaoke/media/share-group.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="アウディカラオケ | 総合案内">
+<meta property="og:image:alt" content="アウディカラオケの個室で歌を楽しむ友人たち">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
@@ -33,7 +33,7 @@
 <meta name="twitter:title" content="アウディカラオケ | 総合案内">
 <meta name="twitter:description" content="総合案内 · 釜山・蓮山洞のアウディ歌広場は、蓮山駅12番出口から徒歩約5分、ウソンビル（우성빌딩）1階。最大20名の団体ルーム、プライベートルーム、深夜営業、駐車案内。ご予約・料金はお電話またはメッセージで。">
 <meta name="twitter:image" content="https://jeonyechu.github.io/audi-karaoke/media/share-group.jpg">
-<meta name="twitter:image:alt" content="アウディカラオケ | 総合案内">
+<meta name="twitter:image:alt" content="アウディカラオケの個室で歌を楽しむ友人たち">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="preload" as="image" href="../../media/hall-empty.webp" type="image/webp" fetchpriority="high">
@@ -119,7 +119,7 @@
   </div>
 </section>
 
-<section id="choices"><span class="eyebrow">ROOM GUIDE</span><h2>何名様ですか？</h2><div class="cta-row" style="margin-bottom:20px"><a class="btn btn-ghost" href="../men/">男性のお客様</a><a class="btn btn-ghost" href="../women/">女性のお客様</a><a class="btn btn-ghost" href="../group/">一般・グループ</a></div><div class="gather"><button class="room" onclick="openRoom(0)"><img loading="lazy" src="../../media/pair.webp" alt="蓮山洞 アウディカラオケ 赤いソファの個室 ご利用イメージ"><label>2名様</label><div class="desc"><strong>ふたりでゆっくり</strong><span>ふたりだけのコンサート</span><div class="arrow">↗</div></div></button><button class="room" onclick="openRoom(1)"><img loading="lazy" src="../../media/friends.webp" alt="蓮山洞 アウディカラオケ 革張りソファの個室 ご利用イメージ"><label>4名様</label><div class="desc"><strong>4人でにぎやかに</strong><span>友達と一曲ずつ交代で</span><div class="arrow">↗</div></div></button><button class="room" onclick="openRoom(2)"><img loading="lazy" src="../../media/party.webp" alt="蓮山洞 アウディカラオケ 団体ルーム ご利用イメージ"><label>団体ルーム</label><div class="desc"><strong>みんなで熱唱</strong><span>宴会や同窓会に・最大20名</span><div class="arrow">↗</div></div></button></div><div class="note">タップすると実際の個室の写真もご覧いただけます。人物と料理はイメージです。</div></section>
+<section id="choices"><span class="eyebrow">ROOM GUIDE</span><h2>何名様ですか？</h2><div class="cta-row" style="margin-bottom:20px"><a class="btn btn-ghost" href="../men/">男性のお客様</a><a class="btn btn-ghost" href="../women/">女性のお客様</a><a class="btn btn-ghost" href="../group/">一般・グループ</a></div><div class="gather"><button class="room" onclick="openRoom(0)"><img loading="lazy" src="../../media/pair.webp" alt="赤いソファに向かい合って座り、カラオケを楽しむ2人のイメージ"><label>2名様</label><div class="desc"><strong>ふたりでゆっくり</strong><span>ふたりだけのコンサート</span><div class="arrow">↗</div></div></button><button class="room" onclick="openRoom(1)"><img loading="lazy" src="../../media/friends.webp" alt="革張りのソファがある個室で歌う人に友人たちが拍手する様子のイメージ"><label>4名様</label><div class="desc"><strong>4人でにぎやかに</strong><span>友達と一曲ずつ交代で</span><div class="arrow">↗</div></div></button><button class="room" onclick="openRoom(2)"><img loading="lazy" src="../../media/party.webp" alt="色とりどりの照明の下、長いテーブルを囲んで歌うグループのイメージ"><label>団体ルーム</label><div class="desc"><strong>みんなで熱唱</strong><span>宴会や同窓会に・最大20名</span><div class="arrow">↗</div></div></button></div><div class="note">タップすると実際の個室の写真もご覧いただけます。人物と料理はイメージです。</div></section>
 
 <section id="rooms">
   <span class="eyebrow">ROOM GALLERY</span>
@@ -388,7 +388,7 @@ function sharePage(){
  const hosted=!document.querySelector('meta[name="robots"][content="noindex"]')&&location.protocol==='https:'&&!window.LOCAL_DEMO
  const url=hosted?location.href.split(/[?#]/)[0].replace(/index\.html$/,''):null
  const shown=url||cfg.path
- openDlg('<div class="row"><b>共有プレビュー</b>'+closeBtn+'</div><div class="post"><img alt="共有用画像" src="'+cfg.prefix+'media/share-'+cfg.id+'.jpg"><div><strong>'+cfg.title+'</strong><p>'+cfg.desc+'</p><small>'+shown+'</small></div></div>'+(url?'<button class="gold" id="copyURL">リンクをコピー</button>':'<p class="offline">公開後にリンクをコピーできます。</p>'))
+ openDlg('<div class="row"><b>共有プレビュー</b>'+closeBtn+'</div><div class="post"><img alt="アウディカラオケの個室で歌を楽しむ友人たち" src="'+cfg.prefix+'media/share-'+cfg.id+'.jpg"><div><strong>'+cfg.title+'</strong><p>'+cfg.desc+'</p><small>'+shown+'</small></div></div>'+(url?'<button class="gold" id="copyURL">リンクをコピー</button>':'<p class="offline">公開後にリンクをコピーできます。</p>'))
  if(url)$('#copyURL').onclick=()=>copyText(url,$('#copyURL'))
 }
 function openRoom(i,j=0){

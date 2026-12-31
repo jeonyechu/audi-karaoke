@@ -24,7 +24,7 @@
 <meta property="og:image" content="https://jeonyechu.github.io/audi-karaoke/media/share-group.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Audi Karaoke | Visitor guide">
+<meta property="og:image:alt" content="Friends enjoying a song together in a private room at Audi Karaoke">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="ja_JP">
@@ -33,7 +33,7 @@
 <meta name="twitter:title" content="Audi Karaoke | Visitor guide">
 <meta name="twitter:description" content="Visitor guide · Audi Karaoke in Busan is a 5-minute walk from Yeonsan Station Exit 12. Enjoy private rooms for up to 20 guests and free parking. Call or text to book.">
 <meta name="twitter:image" content="https://jeonyechu.github.io/audi-karaoke/media/share-group.jpg">
-<meta name="twitter:image:alt" content="Audi Karaoke | Visitor guide">
+<meta name="twitter:image:alt" content="Friends enjoying a song together in a private room at Audi Karaoke">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="preload" as="image" href="../../media/hall-empty.webp" type="image/webp" fetchpriority="high">
@@ -119,7 +119,7 @@
   </div>
 </section>
 
-<section id="choices"><span class="eyebrow">ROOM GUIDE</span><h2>How many guests?</h2><div class="cta-row" style="margin-bottom:20px"><a class="btn btn-ghost" href="../men/">For men</a><a class="btn btn-ghost" href="../women/">For women</a><a class="btn btn-ghost" href="../group/">Mixed groups</a></div><div class="gather"><button class="room" onclick="openRoom(0)"><img loading="lazy" src="../../media/pair.webp" alt="Audi Karaoke Yeonsan Red sofa room Staged gathering"><label>2 guests</label><div class="desc"><strong>Just the two of you</strong><span>Your own private concert</span><div class="arrow">↗</div></div></button><button class="room" onclick="openRoom(1)"><img loading="lazy" src="../../media/friends.webp" alt="Audi Karaoke Yeonsan Leather sofa room Staged gathering"><label>4 guests</label><div class="desc"><strong>Four friends</strong><span>Pass the mic around</span><div class="arrow">↗</div></div></button><button class="room" onclick="openRoom(2)"><img loading="lazy" src="../../media/party.webp" alt="Audi Karaoke Yeonsan Group room Staged gathering"><label>Group room</label><div class="desc"><strong>Sing together</strong><span>Parties for up to 20</span><div class="arrow">↗</div></div></button></div><div class="note">Tap to see the actual room. People and table settings are illustrative.</div></section>
+<section id="choices"><span class="eyebrow">ROOM GUIDE</span><h2>How many guests?</h2><div class="cta-row" style="margin-bottom:20px"><a class="btn btn-ghost" href="../men/">For men</a><a class="btn btn-ghost" href="../women/">For women</a><a class="btn btn-ghost" href="../group/">Mixed groups</a></div><div class="gather"><button class="room" onclick="openRoom(0)"><img loading="lazy" src="../../media/pair.webp" alt="Staged scene of two guests enjoying karaoke on red sofas"><label>2 guests</label><div class="desc"><strong>Just the two of you</strong><span>Your own private concert</span><div class="arrow">↗</div></div></button><button class="room" onclick="openRoom(1)"><img loading="lazy" src="../../media/friends.webp" alt="Staged scene of friends clapping for a singer in a room with leather sofas"><label>4 guests</label><div class="desc"><strong>Four friends</strong><span>Pass the mic around</span><div class="arrow">↗</div></div></button><button class="room" onclick="openRoom(2)"><img loading="lazy" src="../../media/party.webp" alt="Staged scene of a group singing around a long table under colorful lights"><label>Group room</label><div class="desc"><strong>Sing together</strong><span>Parties for up to 20</span><div class="arrow">↗</div></div></button></div><div class="note">Tap to see the actual room. People and table settings are illustrative.</div></section>
 
 <section id="rooms">
   <span class="eyebrow">ROOM GALLERY</span>
@@ -388,7 +388,7 @@ function sharePage(){
  const hosted=!document.querySelector('meta[name="robots"][content="noindex"]')&&location.protocol==='https:'&&!window.LOCAL_DEMO
  const url=hosted?location.href.split(/[?#]/)[0].replace(/index\.html$/,''):null
  const shown=url||cfg.path
- openDlg('<div class="row"><b>Link preview</b>'+closeBtn+'</div><div class="post"><img alt="Link image" src="'+cfg.prefix+'media/share-'+cfg.id+'.jpg"><div><strong>'+cfg.title+'</strong><p>'+cfg.desc+'</p><small>'+shown+'</small></div></div>'+(url?'<button class="gold" id="copyURL">Copy page link</button>':'<p class="offline">Links can be copied on the live site.</p>'))
+ openDlg('<div class="row"><b>Link preview</b>'+closeBtn+'</div><div class="post"><img alt="Friends enjoying a song together in a private room at Audi Karaoke" src="'+cfg.prefix+'media/share-'+cfg.id+'.jpg"><div><strong>'+cfg.title+'</strong><p>'+cfg.desc+'</p><small>'+shown+'</small></div></div>'+(url?'<button class="gold" id="copyURL">Copy page link</button>':'<p class="offline">Links can be copied on the live site.</p>'))
  if(url)$('#copyURL').onclick=()=>copyText(url,$('#copyURL'))
 }
 function openRoom(i,j=0){

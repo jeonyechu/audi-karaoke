@@ -24,7 +24,7 @@
 <meta property="og:image" content="https://jeonyechu.github.io/audi-karaoke/media/share-group.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="奥迪 KTV | 综合指南">
+<meta property="og:image:alt" content="朋友们围坐在奥迪KTV包厢里唱歌">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
@@ -33,7 +33,7 @@
 <meta name="twitter:title" content="奥迪 KTV | 综合指南">
 <meta name="twitter:description" content="综合指南 · 釜山莲山洞奥迪KTV位于莲山站12号口步行约5分钟处、友成大厦（우성빌딩）1楼。设有20人团体包厢和私人包厢，夜间及凌晨营业，并提供停车指引。欢迎电话或短信咨询预订及费用。">
 <meta name="twitter:image" content="https://jeonyechu.github.io/audi-karaoke/media/share-group.jpg">
-<meta name="twitter:image:alt" content="奥迪 KTV | 综合指南">
+<meta name="twitter:image:alt" content="朋友们围坐在奥迪KTV包厢里唱歌">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="preload" as="image" href="../../media/hall-empty.webp" type="image/webp" fetchpriority="high">
@@ -119,7 +119,7 @@
   </div>
 </section>
 
-<section id="choices"><span class="eyebrow">ROOM GUIDE</span><h2>今天几位？</h2><div class="cta-row" style="margin-bottom:20px"><a class="btn btn-ghost" href="../men/">男士指南</a><a class="btn btn-ghost" href="../women/">女士指南</a><a class="btn btn-ghost" href="../group/">普通及混合团体</a></div><div class="gather"><button class="room" onclick="openRoom(0)"><img loading="lazy" src="../../media/pair.webp" alt="莲山洞奥迪KTV 红色沙发包厢 聚会示意图"><label>双人包厢</label><div class="desc"><strong>两个人的时光</strong><span>专属你们的演唱会</span><div class="arrow">↗</div></div></button><button class="room" onclick="openRoom(1)"><img loading="lazy" src="../../media/friends.webp" alt="莲山洞奥迪KTV 皮沙发包厢 聚会示意图"><label>四人包厢</label><div class="desc"><strong>四人欢唱</strong><span>朋友轮流点歌</span><div class="arrow">↗</div></div></button><button class="room" onclick="openRoom(2)"><img loading="lazy" src="../../media/party.webp" alt="莲山洞奥迪KTV 团体包厢 聚会示意图"><label>团体包厢</label><div class="desc"><strong>一起放声唱</strong><span>聚餐或同学会 · 最多20人</span><div class="arrow">↗</div></div></button></div><div class="note">点击可查看包厢实拍。人物和餐桌布置为示意图。</div></section>
+<section id="choices"><span class="eyebrow">ROOM GUIDE</span><h2>今天几位？</h2><div class="cta-row" style="margin-bottom:20px"><a class="btn btn-ghost" href="../men/">男士指南</a><a class="btn btn-ghost" href="../women/">女士指南</a><a class="btn btn-ghost" href="../group/">普通及混合团体</a></div><div class="gather"><button class="room" onclick="openRoom(0)"><img loading="lazy" src="../../media/pair.webp" alt="两人坐在红色沙发上面对面唱歌的示意图"><label>双人包厢</label><div class="desc"><strong>两个人的时光</strong><span>专属你们的演唱会</span><div class="arrow">↗</div></div></button><button class="room" onclick="openRoom(1)"><img loading="lazy" src="../../media/friends.webp" alt="带皮沙发的包厢内，朋友们为唱歌的人鼓掌的示意图"><label>四人包厢</label><div class="desc"><strong>四人欢唱</strong><span>朋友轮流点歌</span><div class="arrow">↗</div></div></button><button class="room" onclick="openRoom(2)"><img loading="lazy" src="../../media/party.webp" alt="彩灯下，一群人围坐在长桌旁唱歌的示意图"><label>团体包厢</label><div class="desc"><strong>一起放声唱</strong><span>聚餐或同学会 · 最多20人</span><div class="arrow">↗</div></div></button></div><div class="note">点击可查看包厢实拍。人物和餐桌布置为示意图。</div></section>
 
 <section id="rooms">
   <span class="eyebrow">ROOM GALLERY</span>
@@ -388,7 +388,7 @@ function sharePage(){
  const hosted=!document.querySelector('meta[name="robots"][content="noindex"]')&&location.protocol==='https:'&&!window.LOCAL_DEMO
  const url=hosted?location.href.split(/[?#]/)[0].replace(/index\.html$/,''):null
  const shown=url||cfg.path
- openDlg('<div class="row"><b>链接预览</b>'+closeBtn+'</div><div class="post"><img alt="分享缩略图" src="'+cfg.prefix+'media/share-'+cfg.id+'.jpg"><div><strong>'+cfg.title+'</strong><p>'+cfg.desc+'</p><small>'+shown+'</small></div></div>'+(url?'<button class="gold" id="copyURL">复制本页链接</button>':'<p class="offline">发布后即可复制链接。</p>'))
+ openDlg('<div class="row"><b>链接预览</b>'+closeBtn+'</div><div class="post"><img alt="朋友们围坐在奥迪KTV包厢里唱歌" src="'+cfg.prefix+'media/share-'+cfg.id+'.jpg"><div><strong>'+cfg.title+'</strong><p>'+cfg.desc+'</p><small>'+shown+'</small></div></div>'+(url?'<button class="gold" id="copyURL">复制本页链接</button>':'<p class="offline">发布后即可复制链接。</p>'))
  if(url)$('#copyURL').onclick=()=>copyText(url,$('#copyURL'))
 }
 function openRoom(i,j=0){
