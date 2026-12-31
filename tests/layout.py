@@ -9,7 +9,7 @@ base = 'https://localhost/audi-karaoke/'
 with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     out = Path(tmp)/'site'
     subprocess.run(['bash','scripts/build-pages.sh',out],cwd=root,check=True)
-    assert set(f.name for f in out.iterdir()) == set('index.html 404.html inquiry-board.html inquiry.html assets data en ja zh robots.txt sitemap.xml'.split())
+    assert set(f.name for f in out.iterdir()) == set('index.html venue.html media men women group all 404.html inquiry-board.html inquiry.html assets data en ja zh robots.txt sitemap.xml'.split())
     for f in (root/'assets/images').iterdir():
         if f.is_file():
             assert f.read_bytes()==(out/f.relative_to(root)).read_bytes()
@@ -29,10 +29,43 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     p.set_default_timeout(3500)
     def fits():
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,width,p.url)
+    for width in [320,390,430,1280,1440]:
+        lang='ko'
+        p.set_viewport_size(dict(width=width,height=850))
+        p.goto(base)
+        fits()
+        links=p.locator('main > a')
+        assert links.count()==3
+        positions=links.evaluate_all('els=>els.map(a=>a.getBoundingClientRect().top)')
+        assert len(set(positions))==(3 if width<851 else 1)
+        assert p.locator('meta[property="og:image"]').get_attribute('content').endswith('/media/share-guide.jpg')
+        for i, page in enumerate(['men','women','group']):
+            links.nth(i).click()
+            p.wait_for_url(base+page+'/')
+            fits()
+            assert p.locator('a[href="../venue.html#reviews"]').count()==1
+            if i<2:
+                assert p.locator('.look').count()==8
+                p.locator('.look').last.click()
+                p.click('#reroll')
+                p.click('#ask')
+            else:
+                assert p.locator('.room').count()==3
+                p.locator('.room').last.click()
+                p.locator('dialog .gold').click()
+            assert p.locator('dialog #sms').get_attribute('href').startswith('sms:')
+            p.keyboard.press('Escape')
+            p.locator('header .share').click()
+            assert p.locator('dialog img').get_attribute('src').endswith('share-'+page+'.jpg')
+            p.keyboard.press('Escape')
+            p.locator('header .brand').click()
+            p.wait_for_url(base)
+    p.goto(base+'#reviews')
+    p.wait_for_url(base+'venue.html#reviews')
     for lang in ['ko','en','ja','zh']:
         for width in [320,390,430,1280,1440]:
             p.set_viewport_size(dict(width=width,height=850))
-            p.goto(base+('' if lang=='ko' else lang+'/'))
+            p.goto(base+('venue.html' if lang=='ko' else lang+'/'))
             fits()
             if width == 320:
                 assert p.locator('#reviewForm').evaluate('''form => {

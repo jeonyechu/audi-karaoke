@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory() as tmp:
     seed="INSERT INTO inquiries(id,body,wants_call,created,updated) VALUES "+','.join(f"('{i:036d}','legacy{i}',1,{-i},{-i})" for i in range(1,21))
     subprocess.run(wr('d1','execute','audi-admin','--command',seed),cwd=root/'worker',check=True,stdout=subprocess.DEVNULL)
     folder=folder/"public";folder.mkdir()
-    for part in ['assets','data','index.html','en','ja','zh','inquiry-board.html','inquiry.html']:
+    for part in ['assets','data','index.html','venue.html','media','en','ja','zh','inquiry-board.html','inquiry.html']:
         (shutil.copytree if (root/part).is_dir() else shutil.copy)(root/part,folder/part)
     js=folder/'assets/js/audi.js'
     for js in (js,folder/'assets/js/inquiry.js'):
@@ -56,13 +56,13 @@ with tempfile.TemporaryDirectory() as tmp:
             assert post('list',{}).status==401
             assert post('list',{},site).status==403
             p=ctx.new_page()
-            for lang in ['','en/','ja/','zh/']:
+            for lang in ['venue.html','en/','ja/','zh/']:
                 p.goto(site+'/'+lang)
                 p.wait_for_selector('.regular-review')
                 assert p.locator('.regular-review').count()==6 and p.locator('.real-review').count()==3
                 assert p.locator('#reviewForm').is_visible()
                 assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
-            p.goto(site+'/')
+            p.goto(site+'/venue.html')
             p.fill('[name=nickname]','테스트')
             p.fill('[name=body]','검증 문구')
             p.select_option('[name=rating]','4')

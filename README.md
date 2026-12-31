@@ -3,12 +3,18 @@
 부산 연제구 연산동 아우디 노래방(연산역 12번 출구 도보 5분 · 우성빌딩 1층)의 공식 안내 정적 웹사이트입니다.
 
 - 라이브 주소: https://jeonyechu.github.io/audi-karaoke/
-- 호스팅은 GitHub Pages입니다. 승인 후 GitHub Actions로 전환하는 절차는 아래에 있습니다.
+- 호스팅은 GitHub Pages입니다. main에 푸시하면 GitHub Actions에서 검사 후 공개합니다.
 
 ## 폴더 구성
 
 ```text
-index.html              한국어 (/)
+index.html              대표 고객 안내와 공유 썸네일 (/)
+men/index.html          남성 고객 안내
+women/index.html        여성 고객 안내
+group/index.html        일반·혼성 고객 안내
+all/index.html          전체 이용 안내
+media/                  고객 안내 스타일시트, 이미지와 공유 카드
+venue.html              한국어 매장 정보, 방문 후기, 요금 안내
 en/index.html           English (/en/)
 ja/index.html           日本語 (/ja/)
 zh/index.html           中文 (/zh/)
@@ -24,7 +30,7 @@ robots.txt              크롤링 허용 + 사이트맵 위치
 
 ## 수정할 때
 
-- 표시되는 내용(전화번호·영업시간·주소·요금·FAQ 등)은 4개 언어 HTML에 각각 들어 있으므로 함께 고치세요.
+- 표시되는 내용(전화번호·영업시간·주소·요금·FAQ 등)은 4개 언어 매장 HTML과 고객 안내 각 페이지에 들어 있으므로 함께 고치세요.
 - 이 사이트는 `https://jeonyechu.github.io/audi-karaoke/` 하위 경로에서 열립니다. 내부 이미지·스타일·스크립트 경로는 상대경로(`assets/...`, `../assets/...`)를 유지하세요. 루트 기준 절대경로(`/assets/...`)를 쓰면 404가 납니다.
 - `404.html`은 어느 깊이의 잘못된 주소에서도 열리므로 `/audi-karaoke/...` 절대경로를 사용합니다.
 
